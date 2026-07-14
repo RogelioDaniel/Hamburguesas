@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Clock, Navigation, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Sticker, JellyWave } from "./primitives";
 
 interface Location {
   id: string;
@@ -45,41 +46,39 @@ export function Locations() {
   return (
     <section
       id="sucursales"
-      className="relative scroll-mt-16 bg-background py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden bg-mustard py-24 sm:py-32"
       aria-label="Sucursales en CDMX"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-oro">
-              <span className="font-mono tabular">04</span>
-              <span className="inline-flex h-px w-10 bg-oro" />
-              <span>Sucursales</span>
+            <div className="mb-4">
+              <Sticker rotate={-7} variant="ink" className="text-2xl sm:text-3xl">
+                TAKE AWAY
+              </Sticker>
             </div>
-            <h2 className="mt-4 font-display text-4xl font-light leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              Cinco puntos en
-              <br />
-              <span className="italic text-oro">la capital.</span>
+            <h2 className="font-display text-cream stroke-mustard-md h-section">
+              <span className="block">CINCO PUNTOS</span>
+              <span className="block">EN LA CAPITAL.</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-foreground/60">
-            De la Roma a Santa Fe. Cada sucursal tiene su propia alma, pero la misma obsesión:
-            servirte la mejor hamburguesa que vas a probar hoy.
+          <p className="max-w-md text-body text-ink/85">
+            De la Roma a Santa Fe. Cada sucursal tiene su propia alma, pero la misma obsesión.
           </p>
         </div>
 
         {locations.length === 0 ? (
           <div className="grid grid-cols-1 gap-6 py-12 lg:grid-cols-5">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-32 animate-pulse rounded-xl bg-muted" />
+              <div key={i} className="h-32 animate-pulse rounded-2xl bg-ink/10" />
             ))}
           </div>
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* List */}
             <div className="lg:col-span-7">
-              <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+              <ul className="divide-y-2 divide-ink/15 overflow-hidden rounded-2xl border-2 border-ink/15 bg-cream">
                 {locations.map((loc, i) => (
                   <motion.li
                     key={loc.id}
@@ -91,34 +90,36 @@ export function Locations() {
                     <button
                       onClick={() => setActive(loc.id)}
                       className={cn(
-                        "group flex w-full items-center gap-4 px-5 py-5 text-left transition-all",
-                        active === loc.id ? "bg-oro/10" : "hover:bg-oro/5"
+                        "group flex w-full items-center gap-4 px-5 py-5 text-left transition-colors",
+                        active === loc.id ? "bg-blood text-cream" : "hover:bg-blood/10"
                       )}
                     >
-                      <span className="font-mono text-xs text-oro/60 tabular">
+                      <span className={cn("font-mono text-sm", active === loc.id ? "text-mustard" : "text-mustard-dark")}>
                         0{i + 1}
                       </span>
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <h3 className="font-serif text-xl font-semibold tracking-tight">
+                          <h3 className="font-display text-2xl leading-none">
                             {loc.name}
                           </h3>
                           {loc.isFlagship && (
-                            <span className="rounded-full bg-oro px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-carbon">
+                            <span className="rounded-full bg-mustard-dark px-2 py-0.5 text-[10px] font-bold uppercase text-ink">
                               Flagship
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 text-xs text-foreground/60">{loc.area}</p>
-                        <p className="mt-2 hidden text-xs text-foreground/50 sm:block">
+                        <p className={cn("mt-1 text-xs", active === loc.id ? "text-cream/70" : "text-ink/60")}>
+                          {loc.area}
+                        </p>
+                        <p className={cn("mt-2 hidden text-xs sm:block", active === loc.id ? "text-cream/70" : "text-ink/50")}>
                           {loc.address}
                         </p>
                       </div>
                       <Navigation
                         className={cn(
-                          "h-4 w-4 shrink-0 transition-all",
+                          "h-5 w-5 shrink-0 transition-all",
                           active === loc.id
-                            ? "text-oro translate-x-0 opacity-100"
+                            ? "translate-x-0 opacity-100"
                             : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-60"
                         )}
                       />
@@ -136,7 +137,7 @@ export function Locations() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="overflow-hidden rounded-2xl border border-border bg-card shadow-warm"
+                  className="overflow-hidden rounded-2xl border-2 border-ink/15 bg-cream"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
@@ -145,47 +146,43 @@ export function Locations() {
                       fill
                       className="object-cover"
                       sizes="(max-width: 1024px) 90vw, 40vw"
+                      style={{ mixBlendMode: "multiply" }}
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-deep/80 via-transparent to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4">
                       <div className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-oro" />
-                        <span className="text-xs uppercase tracking-wider text-amate/80">
-                          {activeLoc.area}
-                        </span>
+                        <MapPin className="h-4 w-4 text-blood" />
+                        <span className="text-xs uppercase tracking-wide text-cream/90">{activeLoc.area}</span>
                       </div>
-                      <h3 className="mt-1 font-serif text-3xl font-semibold text-amate">
+                      <h3 className="mt-1 font-display text-4xl text-cream stroke-white-sm leading-none">
                         {activeLoc.name}
                       </h3>
                     </div>
                   </div>
 
-                  <div className="space-y-4 p-5">
+                  <div className="space-y-3 p-5">
                     <div className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-oro" />
-                      <p className="text-sm text-foreground/80">{activeLoc.address}</p>
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blood" />
+                      <p className="text-sm text-ink/80">{activeLoc.address}</p>
                     </div>
                     <div className="flex items-start gap-3">
-                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-oro" />
-                      <p className="text-sm text-foreground/80">{activeLoc.hours}</p>
+                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-blood" />
+                      <p className="text-sm text-ink/80">{activeLoc.hours}</p>
                     </div>
                     <div className="flex items-start gap-3">
-                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-oro" />
-                      <a
-                        href={`tel:${activeLoc.phone.replace(/\s/g, "")}`}
-                        className="text-sm text-foreground/80 hover:text-oro"
-                      >
+                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blood" />
+                      <a href={`tel:${activeLoc.phone.replace(/\s/g, "")}`} className="text-sm text-ink/80 hover:text-blood">
                         {activeLoc.phone}
                       </a>
                     </div>
-                    <div className="flex items-center gap-3 border-t border-border pt-4">
+
+                    <div className="flex items-center gap-3 border-t-2 border-ink/10 pt-3">
                       <div className="flex items-center gap-1">
-                        <Star className="h-3.5 w-3.5 fill-oro text-oro" />
-                        <span className="text-xs font-semibold tabular">4.9</span>
+                        <Star className="h-3.5 w-3.5 fill-mustard-dark text-mustard-dark" />
+                        <span className="font-mono text-xs font-bold">4.9</span>
                       </div>
-                      <span className="text-border">·</span>
-                      <span className="text-xs text-foreground/60">
-                        Capacidad <span className="tabular text-foreground">{activeLoc.capacity}</span> personas
+                      <span>·</span>
+                      <span className="text-xs text-ink/60">
+                        Capacidad <span className="font-mono">{activeLoc.capacity}</span> personas
                       </span>
                     </div>
 
@@ -194,13 +191,13 @@ export function Locations() {
                         href={`https://www.google.com/maps/search/?api=1&query=${activeLoc.lat},${activeLoc.lng}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 rounded-full border border-border bg-background px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider hover:border-oro hover:text-oro"
+                        className="flex-1 rounded-full border-2 border-ink/20 px-4 py-2.5 text-center text-xs font-bold uppercase text-ink hover:border-blood hover:text-blood"
                       >
                         Cómo llegar
                       </a>
                       <a
                         href="#reservar"
-                        className="flex-1 rounded-full bg-sangre px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-amate shadow-blood hover:bg-sangre-deep"
+                        className="flex-1 rounded-full bg-blood px-4 py-2.5 text-center text-xs font-bold uppercase text-cream hover:bg-ink"
                       >
                         Reservar aquí
                       </a>
@@ -212,6 +209,8 @@ export function Locations() {
           </div>
         )}
       </div>
+
+      <JellyWave position="bottom" fill="#F5E3CD" />
     </section>
   );
 }

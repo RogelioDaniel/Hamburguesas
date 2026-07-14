@@ -4,7 +4,7 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { Mail, Loader2, CheckCircle2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
-import { Marquee } from "./marquee";
+import { Sticker } from "./primitives";
 
 const PERKS = [
   "Acceso anticipado a burgers de temporada",
@@ -15,7 +15,6 @@ const PERKS = [
 
 export function Newsletter() {
   const [email, setEmail] = React.useState("");
-  const [name, setName] = React.useState("");
   const [loading, setLoading] = React.useState(false);
   const [done, setDone] = React.useState(false);
 
@@ -26,7 +25,7 @@ export function Newsletter() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name: name || null, source: "section" }),
+        body: JSON.stringify({ email, source: "section" }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -34,9 +33,7 @@ export function Newsletter() {
         return;
       }
       setDone(true);
-      toast.success("¡Bienvenido a la mesa!", {
-        description: "Te enviaremos novedades pronto.",
-      });
+      toast.success("¡Bienvenido a la mesa!");
     } catch {
       toast.error("Error de red");
     } finally {
@@ -45,10 +42,17 @@ export function Newsletter() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-oro py-16 text-carbon sm:py-20">
-      {/* Marquee top */}
-      <div className="absolute inset-x-0 top-0 border-b border-carbon/20 py-3 text-carbon/70">
-        <Marquee items={PERKS} separator="✦" />
+    <section className="relative overflow-hidden bg-mustard-dark py-20 text-ink sm:py-24">
+      {/* Top marquee */}
+      <div className="absolute inset-x-0 top-0 border-b-2 border-ink/20 py-3 text-ink/80">
+        <div className="flex w-max animate-marquee-x">
+          {[...PERKS, ...PERKS].map((p, i) => (
+            <span key={i} className="mx-6 inline-flex items-center gap-6 text-lg uppercase">
+              {p}
+              <span className="text-blood">✦</span>
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="mx-auto mt-12 max-w-3xl px-4 text-center sm:px-6">
@@ -58,54 +62,48 @@ export function Newsletter() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="mb-4 flex justify-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-carbon/10">
-              <Mail className="h-5 w-5" />
-            </div>
+          <div className="mb-6 flex justify-center">
+            <Sticker rotate={-7} variant="mustard" className="text-2xl sm:text-3xl">
+              NEWSLETTER
+            </Sticker>
           </div>
-          <h2 className="font-display text-3xl font-light leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-            Únete a la mesa de Carne Viva
+          <h2 className="font-display text-ink stroke-mustard-sm h-section">
+            <span className="block">ÚNETE A LA</span>
+            <span className="block">MESA DE</span>
+            <span className="block text-cream">CARNE VIVA</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-sm text-carbon/70">
+          <p className="mx-auto mt-6 max-w-md text-body text-ink/80">
             Suscríbete y recibe promociones, lanzamientos y secretos del chef antes que nadie.
           </p>
 
           {done ? (
-            <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-3 rounded-full bg-carbon px-6 py-4 text-amate">
-              <CheckCircle2 className="h-5 w-5 text-cilantro" />
-              <span className="text-sm font-semibold">¡Suscripción confirmada!</span>
+            <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-3 rounded-full bg-ink px-6 py-4 text-cream">
+              <CheckCircle2 className="h-5 w-5 text-mustard" />
+              <span className="font-bold">¡Suscripción confirmada!</span>
             </div>
           ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
-            >
+            <form onSubmit={handleSubmit} className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="tucorreo@ejemplo.com"
-                className="h-12 flex-1 rounded-full border border-carbon/30 bg-carbon/5 px-5 text-sm text-carbon placeholder:text-carbon/40 focus:border-carbon focus:outline-none focus:ring-2 focus:ring-carbon/30"
+                className="h-12 flex-1 rounded-full border-2 border-ink/30 bg-cream/30 px-5 text-base text-ink placeholder:text-ink/40 focus:border-ink focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-carbon px-6 text-sm font-semibold text-amate shadow-warm transition-all hover:bg-carbon-deep disabled:opacity-60"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-blood px-6 font-bold uppercase text-cream transition-all hover:bg-ink disabled:opacity-60"
               >
-                {loading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <>
-                    Suscribirme
-                    <ArrowRight className="h-4 w-4" />
-                  </>
+                {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : (
+                  <>Suscribirme <ArrowRight className="h-4 w-4" /></>
                 )}
               </button>
             </form>
           )}
-          <p className="mt-4 text-[11px] text-carbon/60">
-            Sin spam. Cancela cuando quieras. Tu correo está seguro con nosotros.
+          <p className="mt-4 text-xs text-ink/60">
+            Sin spam. Cancela cuando quieras.
           </p>
         </motion.div>
       </div>

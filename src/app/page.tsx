@@ -12,7 +12,7 @@ import { CartSheet } from "@/components/site/cart-sheet";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-cream text-ink">
       <Navbar />
       <main className="flex-1">
         <Hero />

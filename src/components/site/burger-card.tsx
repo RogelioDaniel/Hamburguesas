@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Flame, Star, Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { formatCurrency, spiceDots } from "@/lib/format";
 import { useCart } from "@/store/cart";
 import { toast } from "sonner";
+import { Sticker } from "./primitives";
 
 export interface Burger {
   id: string;
@@ -51,99 +51,94 @@ export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
       image: burger.image,
       extras: [],
     });
-    toast.success(`${burger.name} añadida al carrito`, {
+    toast.success(`${burger.name} añadida`, {
       description: formatCurrency(burger.price),
     });
   };
 
+  // alternate tilt for sticker-book feel
+  const tilt = index % 4 === 0 ? -2 : index % 4 === 1 ? 2 : index % 4 === 2 ? -1.5 : 1.5;
+
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.4) }}
+      transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.3) }}
       onClick={() => onOpen(burger)}
-      className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-oro/50 hover:shadow-warm-lg"
+      className="group relative cursor-pointer bg-cream"
+      style={{ transform: `rotate(${tilt}deg)` }}
     >
-      {/* Image */}
-      <div className="relative aspect-square overflow-hidden bg-carbon">
+      {/* Image with cutout multiply effect */}
+      <div className="relative aspect-square overflow-hidden bg-cream">
         {!imgLoaded && (
-          <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-carbon-soft to-humo" />
+          <div className="absolute inset-0 animate-pulse bg-mustard/20" />
         )}
         <Image
           src={burger.image}
-          alt={`Hamburguesa ${burger.name} — ${burger.tagline}`}
+          alt={`Hamburguesa ${burger.name}`}
           fill
           className={cn(
-            "object-cover transition-all duration-700 group-hover:scale-105",
+            "object-cover transition-transform duration-500 group-hover:scale-105",
             imgLoaded ? "opacity-100" : "opacity-0"
           )}
           onLoad={() => setImgLoaded(true)}
           sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 28vw"
+          style={{ mixBlendMode: "multiply" }}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-deep/70 via-transparent to-transparent" />
+      </div>
 
-        {/* Top badges */}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {burger.hero && (
-            <span className="rounded-full bg-oro px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-carbon shadow-sm">
-              La de la casa
-            </span>
-          )}
-          {burger.signature && !burger.hero && (
-            <span className="rounded-full bg-sangre px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amate shadow-sm">
-              De autor
-            </span>
-          )}
-          {burger.spiceLevel > 0 && (
-            <span className="flex items-center gap-1 rounded-full bg-background/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-lava backdrop-blur">
-              <Flame className="h-2.5 w-2.5" />
-              {spiceDots(burger.spiceLevel)}
-            </span>
-          )}
+      {/* Sticker badges */}
+      <div className="absolute left-2 top-2 z-10">
+        {burger.hero ? (
+          <Sticker rotate={-7} variant="mustard-dark" className="text-base">
+            LA DE LA CASA
+          </Sticker>
+        ) : burger.signature ? (
+          <Sticker rotate={-7} variant="red" className="text-base">
+            DE AUTOR
+          </Sticker>
+        ) : null}
+      </div>
+
+      {/* Spice sticker */}
+      {burger.spiceLevel > 0 && (
+        <div className="absolute right-2 top-2 z-10">
+          <Sticker rotate={7} variant="red" className="text-sm">
+            {spiceDots(burger.spiceLevel)}
+          </Sticker>
         </div>
+      )}
 
-        {/* Rating */}
-        <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 backdrop-blur">
-          <Star className="h-3 w-3 fill-oro text-oro" />
-          <span className="text-[11px] font-semibold tabular text-foreground">
-            {burger.rating.toFixed(1)}
+      {/* Body */}
+      <div className="px-2 pt-3 pb-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="font-display text-2xl text-blood stroke-white-sm leading-none">
+            {burger.name}
+          </h3>
+          <span className="font-mono text-lg font-bold text-ink">
+            {formatCurrency(burger.price)}
           </span>
+        </div>
+        <p className="mt-1 text-sm italic text-ink/60">{burger.tagline}</p>
+
+        {/* Meta */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase text-ink/50">
+          <span>{burger.protein}</span>
+          <span>·</span>
+          <span className="font-mono">{burger.kcal} kcal</span>
+          <span>·</span>
+          <span className="font-mono">{burger.weight} g</span>
         </div>
 
         {/* Quick add */}
         <button
           onClick={handleQuickAdd}
-          aria-label={`Añadir ${burger.name} al carrito`}
-          className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-sangre text-amate opacity-0 shadow-blood transition-all duration-300 group-hover:opacity-100 hover:scale-110 hover:bg-sangre-deep focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-oro"
+          aria-label={`Añadir ${burger.name}`}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-blood py-2 text-sm font-bold uppercase text-cream transition-all hover:bg-ink active:scale-95"
         >
-          <Plus className="h-5 w-5" strokeWidth={2.5} />
+          + Añadir
         </button>
-      </div>
-
-      {/* Body */}
-      <div className="p-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-serif text-xl font-semibold leading-tight tracking-tight">
-            {burger.name}
-          </h3>
-          <span className="font-mono text-lg font-semibold text-oro tabular">
-            {formatCurrency(burger.price)}
-          </span>
-        </div>
-        <p className="mt-1 text-sm italic text-foreground/60">{burger.tagline}</p>
-        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-foreground/70">
-          {burger.description}
-        </p>
-
-        {/* Meta */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] uppercase tracking-wider text-foreground/50">
-          <span>{burger.protein}</span>
-          <span className="text-border">·</span>
-          <span className="tabular">{burger.kcal} kcal</span>
-          <span className="text-border">·</span>
-          <span className="tabular">{burger.weight} g</span>
-        </div>
       </div>
     </motion.article>
   );

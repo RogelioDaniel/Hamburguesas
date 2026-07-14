@@ -1,13 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Search, SlidersHorizontal, Loader2 } from "lucide-react";
-import { motion } from "framer-motion";
+import { Search, SlidersHorizontal } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { BurgerCard, type Burger } from "./burger-card";
 import { BurgerDetailDialog } from "./burger-detail-dialog";
+import { Sticker } from "./primitives";
 
 const CATEGORIES = [
   { id: "todas", label: "Todas" },
@@ -40,9 +39,7 @@ export function MenuSection() {
       try {
         const res = await fetch("/api/burgers", { cache: "no-store" });
         const data = await res.json();
-        if (!cancelled && data.burgers) {
-          setBurgers(data.burgers);
-        }
+        if (!cancelled && data.burgers) setBurgers(data.burgers);
       } catch (e) {
         console.error(e);
       } finally {
@@ -83,61 +80,57 @@ export function MenuSection() {
   return (
     <section
       id="menu"
-      className="relative scroll-mt-16 bg-background py-20 sm:py-28"
+      className="relative scroll-mt-20 bg-red py-24 sm:py-32"
       aria-label="Menú de hamburguesas"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-oro">
-              <span className="font-mono tabular">02</span>
-              <span className="inline-flex h-px w-10 bg-oro" />
-              <span>El menú</span>
+            <div className="mb-4">
+              <Sticker rotate={-7} variant="mustard" className="text-2xl sm:text-3xl">
+                EL MENÚ
+              </Sticker>
             </div>
-            <h2 className="mt-4 font-display text-4xl font-light leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              Ocho burgers.
-              <br />
-              <span className="italic text-oro">Una sola obsesión.</span>
+            <h2 className="font-display text-cream stroke-white-md h-section">
+              <span className="block">OCHO BURGERS.</span>
+              <span className="block">UNA OBSESIÓN.</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-foreground/60">
-            Cada pieza es una declaración. Hecha a leña, con producto mexicano de temporada y
-            sin conservadores. Elige tu categoría, busca por ingrediente o déjate llevar.
+          <p className="max-w-md text-body text-cream/85">
+            Cada pieza es una declaración. Hecha a leña, con producto mexicano de temporada y sin
+            conservadores.
           </p>
         </div>
 
         {/* Filters bar */}
-        <div className="sticky top-16 z-30 -mx-4 mt-6 bg-background/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-xl sm:px-4">
+        <div className="sticky top-20 z-30 -mx-4 bg-red/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            {/* Categories */}
-            <div className="flex flex-1 items-center gap-2 overflow-x-auto pb-1 lg:overflow-visible">
+            <div className="flex flex-1 items-center gap-2 overflow-x-auto pb-1">
               {CATEGORIES.map((c) => (
                 <button
                   key={c.id}
                   onClick={() => setActive(c.id)}
                   className={cn(
-                    "shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-all",
+                    "shrink-0 rounded-full border-2 px-4 py-1.5 text-sm font-bold uppercase transition-all",
                     active === c.id
-                      ? "border-sangre bg-sangre text-amate shadow-blood"
-                      : "border-border bg-background hover:border-oro/50 hover:text-oro"
+                      ? "border-cream bg-cream text-blood"
+                      : "border-cream/40 text-cream hover:border-cream"
                   )}
                 >
                   {c.label}
                 </button>
               ))}
             </div>
-
-            {/* Search + sort */}
             <div className="flex items-center gap-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/40" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cream/50" />
                 <Input
                   type="search"
-                  placeholder="Buscar ingrediente..."
+                  placeholder="Buscar..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="h-9 w-full rounded-full border-border bg-background pl-9 pr-4 text-sm sm:w-56"
+                  className="h-9 w-full rounded-full border-2 border-cream/40 bg-transparent pl-9 pr-4 text-sm text-cream placeholder:text-cream/50 sm:w-48"
                 />
               </div>
               <div className="relative">
@@ -145,15 +138,15 @@ export function MenuSection() {
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
                   aria-label="Ordenar"
-                  className="h-9 appearance-none rounded-full border border-border bg-background pl-9 pr-8 text-sm font-medium hover:border-oro/50 hover:text-oro focus:outline-none focus:ring-2 focus:ring-oro"
+                  className="h-9 appearance-none rounded-full border-2 border-cream/40 bg-transparent pl-9 pr-8 text-sm font-bold text-cream focus:outline-none"
                 >
                   {SORTS.map((s) => (
-                    <option key={s.id} value={s.id}>
+                    <option key={s.id} value={s.id} className="text-ink">
                       {s.label}
                     </option>
                   ))}
                 </select>
-                <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/40" />
+                <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cream/50" />
               </div>
             </div>
           </div>
@@ -163,42 +156,27 @@ export function MenuSection() {
         {loading ? (
           <div className="grid grid-cols-1 gap-6 py-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div
-                key={i}
-                className="animate-pulse overflow-hidden rounded-2xl border border-border bg-card"
-              >
-                <div className="aspect-square bg-gradient-to-br from-carbon-soft to-humo" />
-                <div className="space-y-3 p-5">
-                  <div className="h-5 w-2/3 rounded bg-muted" />
-                  <div className="h-3 w-1/2 rounded bg-muted" />
-                  <div className="h-3 w-full rounded bg-muted" />
-                  <div className="h-3 w-2/3 rounded bg-muted" />
-                </div>
-              </div>
+              <div key={i} className="aspect-square animate-pulse rounded-2xl bg-cream/20" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <p className="font-serif text-2xl text-foreground/60">No encontramos esa burger.</p>
-            <p className="mt-2 text-sm text-foreground/50">
-              Prueba con otra categoría o término de búsqueda.
-            </p>
-            <Button
-              variant="outline"
-              className="mt-6 rounded-full"
+            <p className="font-display text-4xl text-cream">No encontramos esa burger.</p>
+            <button
               onClick={() => {
                 setActive("todas");
                 setQuery("");
               }}
+              className="mt-6 rounded-full bg-cream px-6 py-2 font-bold uppercase text-blood"
             >
-              Ver todo el menú
-            </Button>
+              Ver todo
+            </button>
           </div>
         ) : (
           <>
-            <div className="mt-2 flex items-center justify-between text-xs uppercase tracking-wider text-foreground/50">
+            <div className="mt-4 flex items-center justify-between text-xs uppercase text-cream/70">
               <span>
-                <span className="font-semibold text-foreground tabular">{filtered.length}</span> piezas
+                <span className="font-bold text-cream">{filtered.length}</span> piezas
               </span>
               <span className="hidden sm:block">Precios en MXN · IVA incluido</span>
             </div>
@@ -210,8 +188,6 @@ export function MenuSection() {
           </>
         )}
       </div>
-
-      <BurgerDetailDialog burger={selected} open={open} onOpenChange={setOpen} />
     </section>
   );
 }

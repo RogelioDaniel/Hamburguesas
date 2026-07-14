@@ -3,8 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDown, Star, MapPin } from "lucide-react";
-import { Marquee } from "./marquee";
+import { Sticker } from "./primitives";
 
 const INGREDIENTS = [
   "Carne Angus",
@@ -24,187 +23,102 @@ const INGREDIENTS = [
 export function Hero() {
   return (
     <section
-      className="relative min-h-[100svh] w-full overflow-hidden bg-background pt-16 grain"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-cream pt-20"
       aria-label="Carne Viva — hamburguesería de autor en CDMX"
     >
-      {/* Atmosphere */}
-      <div className="pointer-events-none absolute inset-0 bg-radial-blood" aria-hidden />
-      <div className="pointer-events-none absolute inset-0 bg-vignette" aria-hidden />
-
-      {/* Floating grain texture */}
-      <div className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-overlay">
-        <Image
-          src="/images/texture-grain.png"
-          alt=""
-          fill
-          className="object-cover"
-          priority
-        />
-      </div>
-
-      <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl grid-cols-1 items-center gap-8 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:px-8 lg:pb-24 lg:pt-16">
-        {/* Left: typography */}
-        <div className="lg:col-span-7 order-2 lg:order-1">
+      <div className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl flex-col items-center justify-between px-4 pb-8 pt-6 sm:px-6 lg:px-10">
+        {/* Top: eyebrow + headline wrapper */}
+        <div className="relative mt-4 flex w-full flex-col items-center">
+          {/* Sticker top-left */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-foreground/70"
+            initial={{ opacity: 0, scale: 0, rotate: -30 }}
+            animate={{ opacity: 1, scale: 1, rotate: 15 }}
+            transition={{ duration: 0.7, delay: 0.8, type: "spring" }}
+            className="absolute left-2 top-0 z-20 sm:left-8 lg:left-16"
           >
-            <span className="inline-flex h-px w-10 bg-oro" />
-            <MapPin className="h-3 w-3 text-oro" />
-            <span>Ciudad de México · Est. MMXIX</span>
+            <Sticker rotate={15} variant="mustard-dark" className="text-2xl sm:text-3xl">
+              CARNE<br />ANGUS
+            </Sticker>
           </motion.div>
 
-          <h1 className="mt-6 font-display font-light leading-[0.82] tracking-tight">
-            <motion.span
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0)" }}
-              transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="block text-[clamp(3.5rem,11vw,9rem)]"
-            >
-              Carne
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0)" }}
-              transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="block text-[clamp(3.5rem,11vw,9rem)] italic text-oro"
-              style={{ fontVariationSettings: '"opsz" 144, "SOFT" 50' }}
-            >
-              Viva
-            </motion.span>
+          {/* Sticker top-right */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0, rotate: 30 }}
+            animate={{ opacity: 1, scale: 1, rotate: -15 }}
+            transition={{ duration: 0.7, delay: 0.95, type: "spring" }}
+            className="absolute right-2 top-4 z-20 sm:right-8 lg:right-16"
+          >
+            <Sticker rotate={-15} variant="red" className="text-2xl sm:text-3xl">
+              FUEGO<br />A LEÑA
+            </Sticker>
+          </motion.div>
+
+          {/* Headline "LA BURGER" */}
+          <h1 className="relative z-10 mt-8 text-center font-display text-blood stroke-white-lg h-hero">
+            <span className="pop-in inline-block" style={{ animationDelay: "0.1s" }}>LA</span>{" "}
+            <span className="pop-in inline-block" style={{ animationDelay: "0.25s" }}>BURGER</span>
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="mt-8 max-w-md text-base leading-relaxed text-foreground/75 sm:text-lg"
-          >
-            Hamburguesas de autor hechas con fuego a leña, carne Angus y los ingredientes más
-            mexicanos. Del campo al sartén, sin atajos.
-          </motion.p>
-
+          {/* Burger cutout floating over headline */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.65 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            initial={{ opacity: 0, y: 60, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-none absolute left-1/2 top-[35%] z-20 w-[55vw] max-w-md -translate-x-1/2 -translate-y-1/2 sm:w-[40vw] lg:w-[28vw]"
           >
-            <a
-              href="#menu"
-              className="group inline-flex h-12 items-center gap-3 rounded-full bg-sangre px-7 text-sm font-semibold uppercase tracking-wider text-amate shadow-blood transition-all hover:bg-sangre-deep hover:shadow-lg active:scale-95"
-            >
-              Ver el menú
-              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-            </a>
-            <a
-              href="#reservar"
-              className="inline-flex h-12 items-center rounded-full border border-border bg-background/40 px-7 text-sm font-semibold uppercase tracking-wider text-foreground backdrop-blur transition-all hover:border-oro hover:text-oro"
-            >
-              Reservar mesa
-            </a>
-          </motion.div>
-
-          {/* Mini stats */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.85 }}
-            className="mt-12 flex flex-wrap items-center gap-6 border-t border-border/40 pt-6 text-sm"
-          >
-            <div className="flex items-center gap-2">
-              <div className="flex">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="h-4 w-4 fill-oro text-oro" />
-                ))}
-              </div>
-              <span className="text-foreground/70">4.9 · 1,240+ reseñas</span>
-            </div>
-            <div className="hidden h-4 w-px bg-border sm:block" />
-            <div className="text-foreground/70">
-              <span className="font-semibold text-foreground">5</span> sucursales en CDMX
-            </div>
-            <div className="hidden h-4 w-px bg-border sm:block" />
-            <div className="text-foreground/70">
-              <span className="font-semibold text-foreground">25–40 min</span> entrega
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Right: hero image with organic mask */}
-        <div className="lg:col-span-5 order-1 lg:order-2 relative">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto aspect-square w-full max-w-md lg:max-w-none"
-          >
-            {/* Glow */}
-            <div className="absolute inset-6 rounded-full bg-sangre/30 blur-3xl animate-ember" aria-hidden />
-
-            {/* Blob image */}
-            <div className="relative h-full w-full blob-mask-1 overflow-hidden cutout-shadow">
+            <div className="float-slow">
               <Image
                 src="/images/hero-burger.png"
-                alt="Hamburguesa de autor Carne Viva con queso Oaxaca derretido y chile ancho"
-                fill
-                className="object-cover"
+                alt="Hamburguesa de autor Carne Viva con queso Oaxaca derretido"
+                width={600}
+                height={600}
+                className="cutout-strong h-auto w-full"
                 priority
-                sizes="(max-width: 1024px) 90vw, 40vw"
+                sizes="(max-width: 768px) 55vw, 28vw"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-deep/40 via-transparent to-transparent" />
             </div>
-
-            {/* Floating sticker badges */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0, rotate: -30 }}
-              animate={{ opacity: 1, scale: 1, rotate: -8 }}
-              transition={{ duration: 0.6, delay: 1, type: "spring" }}
-              className="absolute -left-3 top-8 z-20 sticker-tilt-1 sm:-left-6"
-            >
-              <div className="flex flex-col items-center justify-center rounded-full bg-oro px-4 py-3 text-center shadow-warm-lg">
-                <span className="font-serif text-2xl font-bold leading-none text-carbon tabular">100%</span>
-                <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-carbon/70">
-                  Carne Angus
-                </span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0, rotate: 30 }}
-              animate={{ opacity: 1, scale: 1, rotate: 6 }}
-              transition={{ duration: 0.6, delay: 1.15, type: "spring" }}
-              className="absolute -right-2 top-1/3 z-20 sticker-tilt-2 sm:-right-4"
-            >
-              <div className="rounded-full bg-sangre px-4 py-2 text-center shadow-blood">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amate">
-                  Fuego a leña
-                </span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 1.3, type: "spring" }}
-              className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2"
-            >
-              <div className="flex items-center gap-2 rounded-full bg-background/90 px-4 py-2 shadow-warm-lg backdrop-blur border border-oro/30">
-                <span className="h-2 w-2 rounded-full bg-cilantro animate-pulse" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                  Sucursales abiertas ahora
-                </span>
-              </div>
-            </motion.div>
           </motion.div>
+
+          {/* "CARNE VIVA" wordmark below burger */}
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="relative z-10 -mt-[8vw] text-center font-display text-mustard-dark stroke-white-lg h-section"
+          >
+            <span className="pop-in inline-block" style={{ animationDelay: "0.7s" }}>CARNE</span>{" "}
+            <span className="pop-in inline-block" style={{ animationDelay: "0.85s" }}>VIVA</span>
+          </motion.h2>
         </div>
+
+        {/* Bottom row: body text left + right */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1.1 }}
+          className="grid w-full grid-cols-1 gap-4 border-t-2 border-ink/10 pt-6 sm:grid-cols-2 lg:gap-12"
+        >
+          <p className="text-body max-w-xs text-ink sm:max-w-sm">
+            Smashed al fuego, nuestras hamburguesas de res Angus sellan la jugosidad bajo una costra
+            caramelizada.
+          </p>
+          <p className="text-body max-w-xs text-right text-ink sm:ml-auto sm:max-w-sm">
+            Coronadas con queso Oaxaca derretido y nuestro glaseado de chile ancho. Hechas en CDMX
+            desde 2019.
+          </p>
+        </motion.div>
       </div>
 
       {/* Bottom marquee */}
-      <div className="relative border-y border-border/40 bg-carbon/60 py-4 text-amate backdrop-blur">
-        <Marquee items={INGREDIENTS} />
+      <div className="relative border-y-2 border-ink/10 bg-cream py-3 overflow-hidden">
+        <div className="flex w-max animate-marquee-x">
+          {[...INGREDIENTS, ...INGREDIENTS].map((ing, i) => (
+            <span key={i} className="mx-6 inline-flex items-center gap-6 text-lg uppercase text-ink">
+              {ing}
+              <span className="text-blood">✦</span>
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { Menu, ShoppingBag, Flame } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -12,7 +11,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useCart } from "@/store/cart";
-import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -26,11 +24,23 @@ const NAV_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [hidden, setHidden] = React.useState(false);
   const count = useCart((s) => s.count());
   const openCart = useCart((s) => s.open);
+  const lastY = React.useRef(0);
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // auto-hide past hero (like crav)
+      if (y > window.innerHeight * 0.9 && y > lastY.current) {
+        setHidden(true);
+      } else {
+        setHidden(false);
+      }
+      lastY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -39,104 +49,100 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled
-          ? "bg-background/85 backdrop-blur-xl border-b border-border/60 shadow-warm"
-          : "bg-transparent border-b border-transparent"
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-500",
+        hidden ? "-translate-y-full" : "translate-y-0"
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <nav
+        className={cn(
+          "flex h-20 items-center justify-between px-4 transition-colors duration-300 sm:px-6 lg:px-10",
+          scrolled ? "bg-cream/95 backdrop-blur-md shadow-[0_4px_20px_rgba(27,27,27,0.08)]" : "bg-transparent"
+        )}
+      >
         {/* Logo */}
-        <Link href="/" className="group flex items-center gap-2" aria-label="Carne Viva inicio">
-          <span className="relative flex h-9 w-9 items-center justify-center">
-            <Flame className="h-6 w-6 text-sangre transition-transform duration-500 group-hover:scale-110" strokeWidth={2.4} />
-            <span className="absolute inset-0 -z-10 rounded-full bg-sangre/20 blur-md animate-ember" />
+        <Link href="/" className="group flex items-center" aria-label="Carne Viva inicio">
+          <span className="font-display text-4xl text-blood stroke-white-sm leading-none transition-transform duration-300 group-hover:scale-105">
+            Carne
           </span>
-          <span className="font-serif text-xl font-semibold leading-none tracking-tight">
-            Carne<span className="text-oro">Viva</span>
+          <span className="font-display text-4xl text-blood stroke-white-sm leading-none ml-1 transition-transform duration-300 group-hover:scale-105">
+            Viva
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-8 lg:flex">
-          {NAV_LINKS.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="group relative text-sm font-medium tracking-wide text-foreground/80 transition-colors hover:text-foreground"
-              >
+        <div className="hidden items-center gap-3 lg:flex">
+          <a
+            href="#menu"
+            className="rounded-full bg-blood px-5 py-2 text-sm font-bold uppercase tracking-wide text-cream transition-colors hover:bg-ink"
+          >
+            Burgers
+          </a>
+          {NAV_LINKS.slice(1).map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="group relative overflow-hidden px-3 py-2 text-sm uppercase tracking-wide text-ink"
+            >
+              <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                 {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-oro transition-all duration-300 group-hover:w-full" />
-              </a>
-            </li>
+              </span>
+              <span className="absolute inset-0 block translate-y-full px-3 py-2 transition-transform duration-300 group-hover:translate-y-0">
+                {l.label}
+              </span>
+            </a>
           ))}
-        </ul>
+        </div>
 
         {/* Right actions */}
         <div className="flex items-center gap-2">
-          <ThemeToggle />
-
-          <Button
-            variant="ghost"
-            size="icon"
+          <button
             onClick={openCart}
-            className="relative h-9 w-9 rounded-full border border-border/60 bg-background/40 backdrop-blur hover:bg-oro/10 hover:text-oro"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/15 bg-cream/50 backdrop-blur transition-all hover:border-blood hover:bg-blood hover:text-cream"
             aria-label={`Abrir carrito con ${count} artículos`}
           >
-            <ShoppingBag className="h-4 w-4" />
+            <ShoppingBag className="h-5 w-5" />
             {count > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-sangre px-1 text-[10px] font-bold text-amate tabular">
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-mustard px-1 text-[11px] font-bold text-ink">
                 {count}
               </span>
             )}
-          </Button>
-
-          <a
-            href="#reservar"
-            className="hidden sm:inline-flex h-9 items-center rounded-full bg-sangre px-5 text-sm font-semibold text-amate shadow-blood transition-all hover:bg-sangre-deep hover:shadow-lg active:scale-95"
-          >
-            Reservar
-          </a>
+          </button>
 
           {/* Mobile menu */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="lg:hidden h-9 w-9 rounded-full border border-border/60"
+              <button
+                className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/15 bg-cream/50 backdrop-blur lg:hidden"
                 aria-label="Abrir menú"
               >
-                <Menu className="h-4 w-4" />
-              </Button>
+                <Menu className="h-5 w-5" />
+              </button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full max-w-sm bg-background border-l-2 border-oro/30">
-              <SheetHeader>
-                <SheetTitle className="font-serif text-2xl">
-                  Carne<span className="text-oro">Viva</span>
+            <SheetContent side="right" className="w-full max-w-sm border-l-2 border-blood/20 bg-cream p-0">
+              <SheetHeader className="px-6 pt-6">
+                <SheetTitle className="font-display text-5xl text-blood stroke-white-sm">
+                  Menú
                 </SheetTitle>
               </SheetHeader>
-              <ul className="mt-8 flex flex-col gap-1">
+              <ul className="mt-8 flex flex-col gap-1 px-4">
                 {NAV_LINKS.map((l, i) => (
                   <li key={l.href}>
                     <a
                       href={l.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-baseline gap-4 rounded-lg px-3 py-4 text-lg font-medium transition-colors hover:bg-oro/10 hover:text-oro"
+                      className="flex items-baseline gap-4 rounded-2xl px-4 py-4 text-2xl uppercase text-ink transition-colors hover:bg-blood hover:text-cream"
                     >
-                      <span className="font-mono text-xs text-oro/60 tabular">
-                        0{i + 1}
-                      </span>
+                      <span className="font-mono text-xs text-mustard-dark">0{i + 1}</span>
                       <span>{l.label}</span>
                     </a>
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 border-t border-border/60 pt-6">
+              <div className="mt-8 px-6">
                 <a
                   href="#reservar"
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-12 items-center justify-center rounded-full bg-sangre px-5 text-base font-semibold text-amate shadow-blood"
+                  className="flex h-14 items-center justify-center rounded-full bg-blood text-lg font-bold uppercase text-cream"
                 >
                   Reservar mesa
                 </a>

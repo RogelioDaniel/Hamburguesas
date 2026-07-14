@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { Sticker } from "./primitives";
 
 interface Location {
   id: string;
@@ -76,7 +77,7 @@ export function Reservation() {
         description: `${data.reservation.location.name} · ${payload.date} ${payload.time}`,
       });
     } catch {
-      toast.error("Error de red. Intenta nuevamente.");
+      toast.error("Error de red");
     } finally {
       setSubmitting(false);
     }
@@ -85,16 +86,10 @@ export function Reservation() {
   return (
     <section
       id="reservar"
-      className="relative scroll-mt-16 overflow-hidden bg-sangre-deep py-20 text-amate sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden bg-cream py-24 sm:py-32"
       aria-label="Reservaciones"
     >
-      {/* Atmosphere */}
-      <div className="pointer-events-none absolute inset-0 bg-radial-gold opacity-20" aria-hidden />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-overlay">
-        <div className="h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.4),transparent_50%)]" />
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left: copy */}
           <motion.div
@@ -103,19 +98,18 @@ export function Reservation() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-oro">
-              <span className="font-mono tabular">05</span>
-              <span className="inline-flex h-px w-10 bg-oro" />
-              <span>Reservaciones</span>
+            <div className="mb-4">
+              <Sticker rotate={-7} variant="mustard-dark" className="text-2xl sm:text-3xl">
+                RESERVA
+              </Sticker>
             </div>
-            <h2 className="mt-6 font-display text-4xl font-light leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              Aparta tu lugar
-              <br />
-              <span className="italic text-oro">junto al fuego.</span>
+            <h2 className="font-display text-blood stroke-white-md h-section">
+              <span className="block">APARTA TU</span>
+              <span className="block text-mustard-dark">LUGAR JUNTO</span>
+              <span className="block">AL FUEGO.</span>
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-amate/70">
-              Mesas limitadas cada turno. Confirma tu reserva en menos de un minuto. Te
-              enviaremos la confirmación por correo y WhatsApp.
+            <p className="mt-6 max-w-md text-body text-ink/80">
+              Mesas limitadas cada turno. Confirma tu reserva en menos de un minuto.
             </p>
 
             <div className="mt-10 space-y-3">
@@ -125,12 +119,12 @@ export function Reservation() {
                 { icon: MapPin, t: "5 sucursales en CDMX", s: "Elige la más cercana" },
               ].map((f) => (
                 <div key={f.t} className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-oro/15">
-                    <f.icon className="h-4 w-4 text-oro" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blood/10">
+                    <f.icon className="h-5 w-5 text-blood" />
                   </div>
                   <div>
-                    <div className="text-sm font-semibold">{f.t}</div>
-                    <div className="text-xs text-amate/60">{f.s}</div>
+                    <div className="font-bold">{f.t}</div>
+                    <div className="text-sm text-ink/60">{f.s}</div>
                   </div>
                 </div>
               ))}
@@ -143,20 +137,20 @@ export function Reservation() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="rounded-2xl border border-oro/30 bg-carbon/40 p-6 backdrop-blur-xl sm:p-8"
+            className="rounded-3xl border-2 border-blood/20 bg-white/60 p-6 backdrop-blur sm:p-8"
           >
             {success ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
-                <CheckCircle2 className="h-16 w-16 text-cilantro" strokeWidth={1.5} />
-                <h3 className="mt-6 font-serif text-3xl font-semibold text-amate">
+                <CheckCircle2 className="h-20 w-20 text-blood" strokeWidth={1.5} />
+                <h3 className="mt-6 font-display text-4xl text-blood stroke-white-sm">
                   ¡Reserva confirmada!
                 </h3>
-                <p className="mt-3 max-w-xs text-sm text-amate/70">
-                  Recibirás un correo con los detalles. Te esperamos en la sucursal elegida.
+                <p className="mt-3 max-w-xs text-sm text-ink/70">
+                  Recibirás un correo con los detalles.
                 </p>
                 <Button
                   variant="outline"
-                  className="mt-8 rounded-full border-oro/40 text-amate hover:bg-oro/10 hover:text-oro"
+                  className="mt-8 rounded-full border-2 border-blood text-blood hover:bg-blood hover:text-cream"
                   onClick={() => setSuccess(false)}
                 >
                   Hacer otra reserva
@@ -166,169 +160,76 @@ export function Reservation() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="name" className="text-xs uppercase tracking-wider text-amate/70">
+                    <Label htmlFor="name" className="text-xs uppercase tracking-wide text-ink/70">
                       Nombre
                     </Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      required
-                      minLength={2}
-                      placeholder="Tu nombre"
-                      className="border-oro/20 bg-carbon/40 text-amate placeholder:text-amate/30"
-                    />
+                    <Input id="name" name="name" required minLength={2} placeholder="Tu nombre" className="rounded-xl border-2 border-ink/15 bg-cream/50" />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="phone" className="text-xs uppercase tracking-wider text-amate/70">
+                    <Label htmlFor="phone" className="text-xs uppercase tracking-wide text-ink/70">
                       Teléfono
                     </Label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      required
-                      placeholder="+52 55 ..."
-                      className="border-oro/20 bg-carbon/40 text-amate placeholder:text-amate/30"
-                    />
+                    <Input id="phone" name="phone" type="tel" required placeholder="+52 55 ..." className="rounded-xl border-2 border-ink/15 bg-cream/50" />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="email" className="text-xs uppercase tracking-wider text-amate/70">
+                  <Label htmlFor="email" className="text-xs uppercase tracking-wide text-ink/70">
                     Correo
                   </Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="tucorreo@ejemplo.com"
-                    className="border-oro/20 bg-carbon/40 text-amate placeholder:text-amate/30"
-                  />
+                  <Input id="email" name="email" type="email" required placeholder="tucorreo@ejemplo.com" className="rounded-xl border-2 border-ink/15 bg-cream/50" />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="locationId" className="text-xs uppercase tracking-wider text-amate/70">
+                  <Label htmlFor="locationId" className="text-xs uppercase tracking-wide text-ink/70">
                     Sucursal
                   </Label>
-                  <select
-                    id="locationId"
-                    name="locationId"
-                    required
-                    defaultValue=""
-                    className="h-10 w-full rounded-md border border-oro/20 bg-carbon/40 px-3 text-amate focus:outline-none focus:ring-2 focus:ring-oro"
-                  >
-                    <option value="" disabled className="text-amate/50">
-                      Elige sucursal
-                    </option>
+                  <select id="locationId" name="locationId" required defaultValue="" className="h-10 w-full rounded-xl border-2 border-ink/15 bg-cream/50 px-3 focus:outline-none focus:border-blood">
+                    <option value="" disabled>Elige sucursal</option>
                     {locations.map((l) => (
-                      <option key={l.id} value={l.id} className="text-carbon">
-                        {l.name} — {l.area}
-                      </option>
+                      <option key={l.id} value={l.id}>{l.name} — {l.area}</option>
                     ))}
                   </select>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                   <div className="space-y-1.5">
-                    <Label htmlFor="date" className="text-xs uppercase tracking-wider text-amate/70">
-                      Fecha
-                    </Label>
-                    <Input
-                      id="date"
-                      name="date"
-                      type="date"
-                      required
-                      min={today}
-                      defaultValue={today}
-                      className="border-oro/20 bg-carbon/40 text-amate"
-                    />
+                    <Label htmlFor="date" className="text-xs uppercase tracking-wide text-ink/70">Fecha</Label>
+                    <Input id="date" name="date" type="date" required min={today} defaultValue={today} className="rounded-xl border-2 border-ink/15 bg-cream/50" />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="time" className="text-xs uppercase tracking-wider text-amate/70">
-                      Hora
-                    </Label>
-                    <select
-                      id="time"
-                      name="time"
-                      required
-                      defaultValue="19:00"
-                      className="h-10 w-full rounded-md border border-oro/20 bg-carbon/40 px-3 text-amate focus:outline-none focus:ring-2 focus:ring-oro"
-                    >
-                      {TIMES.map((t) => (
-                        <option key={t} value={t} className="text-carbon">
-                          {t}
-                        </option>
-                      ))}
+                    <Label htmlFor="time" className="text-xs uppercase tracking-wide text-ink/70">Hora</Label>
+                    <select id="time" name="time" required defaultValue="19:00" className="h-10 w-full rounded-xl border-2 border-ink/15 bg-cream/50 px-3 focus:outline-none focus:border-blood">
+                      {TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="partySize" className="text-xs uppercase tracking-wider text-amate/70">
-                      Personas
-                    </Label>
-                    <Input
-                      id="partySize"
-                      name="partySize"
-                      type="number"
-                      min={1}
-                      max={20}
-                      defaultValue={2}
-                      required
-                      className="border-oro/20 bg-carbon/40 text-amate tabular"
-                    />
+                    <Label htmlFor="partySize" className="text-xs uppercase tracking-wide text-ink/70">Personas</Label>
+                    <Input id="partySize" name="partySize" type="number" min={1} max={20} defaultValue={2} required className="rounded-xl border-2 border-ink/15 bg-cream/50 font-mono" />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="occasion" className="text-xs uppercase tracking-wider text-amate/70">
-                    Ocasión
-                  </Label>
-                  <select
-                    id="occasion"
-                    name="occasion"
-                    defaultValue="Cena casual"
-                    className="h-10 w-full rounded-md border border-oro/20 bg-carbon/40 px-3 text-amate focus:outline-none focus:ring-2 focus:ring-oro"
-                  >
-                    {OCCASIONS.map((o) => (
-                      <option key={o} value={o} className="text-carbon">
-                        {o}
-                      </option>
-                    ))}
+                  <Label htmlFor="occasion" className="text-xs uppercase tracking-wide text-ink/70">Ocasión</Label>
+                  <select id="occasion" name="occasion" defaultValue="Cena casual" className="h-10 w-full rounded-xl border-2 border-ink/15 bg-cream/50 px-3 focus:outline-none focus:border-blood">
+                    {OCCASIONS.map((o) => <option key={o} value={o}>{o}</option>)}
                   </select>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="notes" className="text-xs uppercase tracking-wider text-amate/70">
-                    Notas (alergias, silla para bebé, etc.)
-                  </Label>
-                  <Textarea
-                    id="notes"
-                    name="notes"
-                    rows={2}
-                    placeholder="Opcional"
-                    className="resize-none border-oro/20 bg-carbon/40 text-amate placeholder:text-amate/30"
-                  />
+                  <Label htmlFor="notes" className="text-xs uppercase tracking-wide text-ink/70">Notas</Label>
+                  <Textarea id="notes" name="notes" rows={2} placeholder="Alergias, silla para bebé..." className="resize-none rounded-xl border-2 border-ink/15 bg-cream/50" />
                 </div>
 
-                <Button
-                  type="submit"
-                  disabled={submitting}
-                  className="h-12 w-full rounded-full bg-oro text-carbon shadow-gold hover:bg-oro-soft disabled:opacity-60"
-                >
+                <Button type="submit" disabled={submitting} className="h-14 w-full rounded-full bg-blood text-cream hover:bg-ink">
                   {submitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Procesando...
-                    </>
+                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" />Procesando...</>
                   ) : (
-                    <>
-                      <CalendarCheck className="mr-2 h-4 w-4" />
-                      Confirmar reserva
-                    </>
+                    <><CalendarCheck className="mr-2 h-5 w-5" />Confirmar reserva</>
                   )}
                 </Button>
-                <p className="text-center text-[11px] text-amate/50">
-                  Al reservar aceptas nuestra política de cancelación (24 h de anticipación).
+                <p className="text-center text-xs text-ink/50">
+                  Al reservar aceptas nuestra política de cancelación (24h).
                 </p>
               </form>
             )}

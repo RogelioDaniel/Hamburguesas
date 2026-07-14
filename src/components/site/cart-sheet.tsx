@@ -4,23 +4,10 @@ import * as React from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ShoppingBag,
-  X,
-  Plus,
-  Minus,
-  Trash2,
-  Loader2,
-  CheckCircle2,
-  Tag,
-  Clock,
-  MapPin,
+  ShoppingBag, X, Plus, Minus, Trash2, Loader2, CheckCircle2, Tag, Clock, MapPin,
 } from "lucide-react";
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
+  Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -60,7 +47,6 @@ export function CartSheet() {
     })();
   }, []);
 
-  // Reset step when cart opens/closes
   React.useEffect(() => {
     if (!isOpen) {
       const t = setTimeout(() => setStep("cart"), 300);
@@ -76,9 +62,7 @@ export function CartSheet() {
     if (!promoCode.trim()) return;
     setPromoChecking(true);
     try {
-      const res = await fetch(`/api/promo?code=${encodeURIComponent(promoCode.toUpperCase())}`, {
-        cache: "no-store",
-      });
+      const res = await fetch(`/api/promo?code=${encodeURIComponent(promoCode.toUpperCase())}`, { cache: "no-store" });
       const data = await res.json();
       if (!res.ok) {
         toast.error(data.error || "Código no válido");
@@ -106,11 +90,7 @@ export function CartSheet() {
       locationId: fd.get("locationId"),
       type: fd.get("type"),
       notes: fd.get("notes") || null,
-      items: items.map((i) => ({
-        burgerId: i.burgerId,
-        quantity: i.quantity,
-        extras: i.extras,
-      })),
+      items: items.map((i) => ({ burgerId: i.burgerId, quantity: i.quantity, extras: i.extras })),
     };
 
     try {
@@ -128,9 +108,7 @@ export function CartSheet() {
       setEta(data.order.eta);
       setStep("done");
       clear();
-      toast.success("Orden recibida", {
-        description: `Código ${data.order.code}`,
-      });
+      toast.success("Orden recibida", { description: `Código ${data.order.code}` });
     } catch {
       toast.error("Error de red");
     } finally {
@@ -142,29 +120,21 @@ export function CartSheet() {
     <Sheet open={isOpen} onOpenChange={close}>
       <SheetContent
         side="right"
-        className="flex w-full flex-col gap-0 border-l-2 border-oro/30 p-0 sm:max-w-md"
+        className="flex w-full flex-col gap-0 border-l-2 border-blood/30 bg-cream p-0 sm:max-w-md"
       >
-        <SheetHeader className="border-b border-border bg-background px-5 py-4">
+        <SheetHeader className="border-b-2 border-ink/15 bg-cream px-5 py-4">
           <div className="flex items-center justify-between">
-            <SheetTitle className="flex items-center gap-2 font-serif text-xl">
-              <ShoppingBag className="h-5 w-5 text-oro" />
+            <SheetTitle className="flex items-center gap-2 font-display text-3xl text-blood stroke-white-sm">
+              <ShoppingBag className="h-6 w-6 text-blood" />
               {step === "cart" && "Tu carrito"}
               {step === "checkout" && "Checkout"}
-              {step === "done" && "Orden confirmada"}
+              {step === "done" && "¡Listo!"}
             </SheetTitle>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={close}
-              className="h-8 w-8 rounded-full"
-              aria-label="Cerrar carrito"
-            >
-              <X className="h-4 w-4" />
+            <Button variant="ghost" size="icon" onClick={close} className="h-9 w-9 rounded-full" aria-label="Cerrar">
+              <X className="h-5 w-5" />
             </Button>
           </div>
-          <SheetDescription className="sr-only">
-            Revisa tus artículos y completa tu pedido
-          </SheetDescription>
+          <SheetDescription className="sr-only">Carrito de compras</SheetDescription>
         </SheetHeader>
 
         {/* CART STEP */}
@@ -173,22 +143,17 @@ export function CartSheet() {
             <div className="flex-1 overflow-y-auto">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center px-8 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted">
-                    <ShoppingBag className="h-7 w-7 text-foreground/40" />
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-blood/10">
+                    <ShoppingBag className="h-9 w-9 text-blood/50" />
                   </div>
-                  <h3 className="mt-6 font-serif text-xl">Tu carrito está vacío</h3>
-                  <p className="mt-2 text-sm text-foreground/60">
-                    Explora el menú y añade tus burgers favoritas.
-                  </p>
-                  <Button
-                    onClick={close}
-                    className="mt-6 rounded-full bg-sangre text-amate shadow-blood hover:bg-sangre-deep"
-                  >
+                  <h3 className="mt-6 font-display text-3xl text-blood">Tu carrito está vacío</h3>
+                  <p className="mt-2 text-sm text-ink/60">Explora el menú y añade tus burgers favoritas.</p>
+                  <Button onClick={close} className="mt-6 rounded-full bg-blood text-cream hover:bg-ink">
                     Ver el menú
                   </Button>
                 </div>
               ) : (
-                <ul className="divide-y divide-border">
+                <ul className="divide-y-2 divide-ink/10">
                   <AnimatePresence>
                     {items.map((item) => (
                       <motion.li
@@ -199,54 +164,37 @@ export function CartSheet() {
                         exit={{ opacity: 0, x: -20, height: 0 }}
                         className="flex gap-3 p-4"
                       >
-                        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-carbon">
+                        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-white">
                           <Image
                             src={item.image}
                             alt={item.name}
                             fill
                             className="object-cover"
-                            sizes="80px"
+                            sizes="96px"
+                            style={{ mixBlendMode: "multiply" }}
                           />
                         </div>
                         <div className="flex flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">
-                            <h4 className="font-serif text-base font-semibold leading-tight">
-                              {item.name}
-                            </h4>
-                            <button
-                              onClick={() => remove(item.id)}
-                              aria-label={`Eliminar ${item.name}`}
-                              className="text-foreground/40 hover:text-sangre"
-                            >
+                            <h4 className="font-display text-xl text-blood leading-none">{item.name}</h4>
+                            <button onClick={() => remove(item.id)} aria-label={`Eliminar ${item.name}`} className="text-ink/40 hover:text-blood">
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
                           {item.extras.length > 0 && (
-                            <p className="mt-0.5 text-[11px] text-foreground/50">
-                              + {item.extras.length} extra{item.extras.length > 1 ? "s" : ""}
-                            </p>
+                            <p className="mt-0.5 text-xs text-ink/50">+ {item.extras.length} extra{item.extras.length > 1 ? "s" : ""}</p>
                           )}
                           <div className="mt-auto flex items-center justify-between pt-2">
                             <div className="flex items-center gap-2">
-                              <button
-                                onClick={() => updateQty(item.id, item.quantity - 1)}
-                                aria-label="Disminuir"
-                                className="flex h-7 w-7 items-center justify-center rounded-full border border-border hover:border-oro hover:text-oro"
-                              >
+                              <button onClick={() => updateQty(item.id, item.quantity - 1)} aria-label="Disminuir" className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink/20 hover:border-blood hover:text-blood">
                                 <Minus className="h-3 w-3" />
                               </button>
-                              <span className="w-6 text-center font-mono text-sm font-semibold tabular">
-                                {item.quantity}
-                              </span>
-                              <button
-                                onClick={() => updateQty(item.id, item.quantity + 1)}
-                                aria-label="Aumentar"
-                                className="flex h-7 w-7 items-center justify-center rounded-full border border-border hover:border-oro hover:text-oro"
-                              >
+                              <span className="w-6 text-center font-mono font-bold">{item.quantity}</span>
+                              <button onClick={() => updateQty(item.id, item.quantity + 1)} aria-label="Aumentar" className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink/20 hover:border-blood hover:text-blood">
                                 <Plus className="h-3 w-3" />
                               </button>
                             </div>
-                            <span className="font-mono text-sm font-semibold text-oro tabular">
+                            <span className="font-mono text-lg font-bold text-blood">
                               {formatCurrency(item.price * item.quantity)}
                             </span>
                           </div>
@@ -259,51 +207,40 @@ export function CartSheet() {
             </div>
 
             {items.length > 0 && (
-              <div className="border-t border-border bg-background p-4">
-                {/* Promo */}
+              <div className="border-t-2 border-ink/15 bg-cream p-4">
                 <div className="mb-4 flex gap-2">
                   <div className="relative flex-1">
-                    <Tag className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground/40" />
+                    <Tag className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" />
                     <Input
                       placeholder="Código de promoción"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
-                      className="h-9 rounded-full border-border pl-9 text-sm"
+                      className="h-9 rounded-full border-2 border-ink/15 pl-9 text-sm"
                     />
                   </div>
-                  <Button
-                    onClick={applyPromo}
-                    disabled={promoChecking || !promoCode.trim()}
-                    variant="outline"
-                    size="sm"
-                    className="h-9 rounded-full"
-                  >
-                    {promoChecking ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Aplicar"}
+                  <Button onClick={applyPromo} disabled={promoChecking || !promoCode.trim()} variant="outline" size="sm" className="h-9 rounded-full border-2 border-ink/20">
+                    {promoChecking ? <Loader2 className="h-4 w-4 animate-spin" /> : "Aplicar"}
                   </Button>
                 </div>
 
-                {/* Totals */}
                 <div className="space-y-1.5 text-sm">
-                  <div className="flex justify-between text-foreground/70">
+                  <div className="flex justify-between text-ink/70">
                     <span>Subtotal</span>
-                    <span className="tabular">{formatCurrency(subtotal)}</span>
+                    <span className="font-mono">{formatCurrency(subtotal)}</span>
                   </div>
                   {promoApplied && (
-                    <div className="flex justify-between text-cilantro">
+                    <div className="flex justify-between text-blood">
                       <span>Descuento ({promoApplied}%)</span>
-                      <span className="tabular">-{formatCurrency(discount)}</span>
+                      <span className="font-mono">-{formatCurrency(discount)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between border-t border-border pt-2 text-base font-semibold">
+                  <div className="flex justify-between border-t-2 border-ink/10 pt-2 text-lg font-bold">
                     <span>Total</span>
-                    <span className="font-mono text-oro tabular">{formatCurrency(finalTotal)}</span>
+                    <span className="font-mono text-blood">{formatCurrency(finalTotal)}</span>
                   </div>
                 </div>
 
-                <Button
-                  onClick={() => setStep("checkout")}
-                  className="mt-4 h-12 w-full rounded-full bg-sangre text-amate shadow-blood hover:bg-sangre-deep"
-                >
+                <Button onClick={() => setStep("checkout")} className="mt-4 h-12 w-full rounded-full bg-blood text-cream hover:bg-ink">
                   Continuar al checkout
                 </Button>
               </div>
@@ -316,108 +253,74 @@ export function CartSheet() {
           <form onSubmit={handleCheckout} className="flex flex-1 flex-col overflow-hidden">
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
               <div className="space-y-1.5">
-                <Label htmlFor="customerName" className="text-xs uppercase tracking-wider text-foreground/70">
-                  Nombre
-                </Label>
-                <Input id="customerName" name="customerName" required minLength={2} placeholder="Tu nombre" />
+                <Label htmlFor="customerName" className="text-xs uppercase tracking-wide text-ink/70">Nombre</Label>
+                <Input id="customerName" name="customerName" required minLength={2} placeholder="Tu nombre" className="rounded-xl border-2 border-ink/15 bg-white/50" />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="customerPhone" className="text-xs uppercase tracking-wider text-foreground/70">
-                  Teléfono
-                </Label>
-                <Input id="customerPhone" name="customerPhone" type="tel" required placeholder="+52 55 ..." />
+                <Label htmlFor="customerPhone" className="text-xs uppercase tracking-wide text-ink/70">Teléfono</Label>
+                <Input id="customerPhone" name="customerPhone" type="tel" required placeholder="+52 55 ..." className="rounded-xl border-2 border-ink/15 bg-white/50" />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="locationId" className="text-xs uppercase tracking-wider text-foreground/70">
-                  <MapPin className="mr-1 inline h-3 w-3" />
-                  Sucursal
+                <Label htmlFor="locationId" className="text-xs uppercase tracking-wide text-ink/70">
+                  <MapPin className="mr-1 inline h-3 w-3" />Sucursal
                 </Label>
-                <select
-                  id="locationId"
-                  name="locationId"
-                  required
-                  defaultValue=""
-                  className="h-10 w-full rounded-md border border-border bg-background px-3 focus:outline-none focus:ring-2 focus:ring-oro"
-                >
-                  <option value="" disabled>
-                    Elige sucursal
-                  </option>
-                  {locations.map((l) => (
-                    <option key={l.id} value={l.id}>
-                      {l.name} — {l.area}
-                    </option>
-                  ))}
+                <select id="locationId" name="locationId" required defaultValue="" className="h-10 w-full rounded-xl border-2 border-ink/15 bg-white/50 px-3 focus:outline-none focus:border-blood">
+                  <option value="" disabled>Elige sucursal</option>
+                  {locations.map((l) => <option key={l.id} value={l.id}>{l.name} — {l.area}</option>)}
                 </select>
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs uppercase tracking-wider text-foreground/70">
-                  Tipo de entrega
-                </Label>
+                <Label className="text-xs uppercase tracking-wide text-ink/70">Tipo de entrega</Label>
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-border p-3 has-[:checked]:border-oro has-[:checked]:bg-oro/10">
-                    <input type="radio" name="type" value="pickup" defaultChecked className="accent-oro" />
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-ink/15 bg-white/50 p-3 has-[:checked]:border-blood has-[:checked]:bg-blood/10">
+                    <input type="radio" name="type" value="pickup" defaultChecked className="accent-blood" />
                     <div>
-                      <div className="text-sm font-semibold">Recoger</div>
-                      <div className="text-[11px] text-foreground/60">25 min · sin costo</div>
+                      <div className="text-sm font-bold">Recoger</div>
+                      <div className="text-[11px] text-ink/60">25 min · sin costo</div>
                     </div>
                   </label>
-                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-border p-3 has-[:checked]:border-oro has-[:checked]:bg-oro/10">
-                    <input type="radio" name="type" value="delivery" className="accent-oro" />
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-ink/15 bg-white/50 p-3 has-[:checked]:border-blood has-[:checked]:bg-blood/10">
+                    <input type="radio" name="type" value="delivery" className="accent-blood" />
                     <div>
-                      <div className="text-sm font-semibold">Domicilio</div>
-                      <div className="text-[11px] text-foreground/60">40 min · $35</div>
+                      <div className="text-sm font-bold">Domicilio</div>
+                      <div className="text-[11px] text-ink/60">40 min · $35</div>
                     </div>
                   </label>
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="notes" className="text-xs uppercase tracking-wider text-foreground/70">
-                  Notas del pedido
-                </Label>
-                <Input id="notes" name="notes" placeholder="Cocción, alergias, etc." />
+                <Label htmlFor="notes" className="text-xs uppercase tracking-wide text-ink/70">Notas</Label>
+                <Input id="notes" name="notes" placeholder="Cocción, alergias..." className="rounded-xl border-2 border-ink/15 bg-white/50" />
               </div>
 
-              {/* Summary */}
-              <div className="rounded-xl bg-muted p-4">
+              <div className="rounded-2xl bg-blood/10 p-4">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-foreground/70">Artículos</span>
-                  <span className="tabular">{items.reduce((s, i) => s + i.quantity, 0)}</span>
+                  <span className="text-ink/70">Artículos</span>
+                  <span className="font-mono">{items.reduce((s, i) => s + i.quantity, 0)}</span>
                 </div>
                 {promoApplied && (
-                  <div className="mt-1 flex items-center justify-between text-sm text-cilantro">
+                  <div className="mt-1 flex items-center justify-between text-sm text-blood">
                     <span>Descuento ({promoApplied}%)</span>
-                    <span className="tabular">-{formatCurrency(discount)}</span>
+                    <span className="font-mono">-{formatCurrency(discount)}</span>
                   </div>
                 )}
-                <div className="mt-2 flex items-center justify-between border-t border-border pt-2 text-base font-semibold">
+                <div className="mt-2 flex items-center justify-between border-t-2 border-blood/20 pt-2 text-lg font-bold">
                   <span>Total</span>
-                  <span className="font-mono text-oro tabular">{formatCurrency(finalTotal)}</span>
+                  <span className="font-mono text-blood">{formatCurrency(finalTotal)}</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex gap-2 border-t border-border p-4">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setStep("cart")}
-                className="h-12 rounded-full"
-              >
+            <div className="flex gap-2 border-t-2 border-ink/15 p-4">
+              <Button type="button" variant="outline" onClick={() => setStep("cart")} className="h-12 rounded-full border-2 border-ink/20">
                 Volver
               </Button>
-              <Button
-                type="submit"
-                disabled={submitting}
-                className="h-12 flex-1 rounded-full bg-sangre text-amate shadow-blood hover:bg-sangre-deep"
-              >
+              <Button type="submit" disabled={submitting} className="h-12 flex-1 rounded-full bg-blood text-cream hover:bg-ink">
                 {submitting ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Enviando...
-                  </>
+                  <><Loader2 className="mr-2 h-5 w-5 animate-spin" />Enviando...</>
                 ) : (
                   `Confirmar · ${formatCurrency(finalTotal)}`
                 )}
@@ -429,39 +332,29 @@ export function CartSheet() {
         {/* DONE STEP */}
         {step === "done" && (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", duration: 0.6 }}
-            >
-              <CheckCircle2 className="h-20 w-20 text-cilantro" strokeWidth={1.5} />
+            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", duration: 0.6 }}>
+              <CheckCircle2 className="h-24 w-24 text-blood" strokeWidth={1.5} />
             </motion.div>
-            <h3 className="mt-6 font-serif text-3xl font-semibold">¡Orden confirmada!</h3>
-            <p className="mt-3 text-sm text-foreground/70">
+            <h3 className="mt-6 font-display text-4xl text-blood stroke-white-sm">¡Orden confirmada!</h3>
+            <p className="mt-3 text-sm text-ink/70">
               Tu pedido ha sido recibido. Te avisaremos por WhatsApp cuando esté listo.
             </p>
 
-            <div className="mt-6 w-full space-y-2 rounded-xl border border-border bg-muted p-4 text-left">
+            <div className="mt-6 w-full space-y-2 rounded-2xl border-2 border-ink/15 bg-white/50 p-4 text-left">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-foreground/60">Código</span>
-                <span className="font-mono font-semibold text-oro tabular">{orderCode}</span>
+                <span className="text-ink/60">Código</span>
+                <span className="font-mono font-bold text-blood">{orderCode}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-foreground/60">Tiempo estimado</span>
-                <span className="flex items-center gap-1 font-semibold tabular">
-                  <Clock className="h-3.5 w-3.5 text-oro" />
+                <span className="text-ink/60">Tiempo estimado</span>
+                <span className="flex items-center gap-1 font-bold">
+                  <Clock className="h-4 w-4 text-blood" />
                   {eta} min
                 </span>
               </div>
             </div>
 
-            <Button
-              onClick={() => {
-                setStep("cart");
-                close();
-              }}
-              className="mt-8 rounded-full bg-sangre text-amate shadow-blood hover:bg-sangre-deep"
-            >
+            <Button onClick={() => { setStep("cart"); close(); }} className="mt-8 rounded-full bg-blood text-cream hover:bg-ink">
               Seguir explorando
             </Button>
           </div>

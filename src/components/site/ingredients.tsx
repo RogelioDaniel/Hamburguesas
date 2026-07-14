@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { JellyWave, Sticker } from "./primitives";
 
 const INGREDIENTS = [
   {
@@ -11,40 +12,40 @@ const INGREDIENTS = [
     origin: "Puebla",
     note: "Secado al sol, glaseado en miel de agave",
     image: "/images/ing-chile-ancho.png",
-    color: "text-lava",
-    tilt: "sticker-tilt-1",
+    tilt: -8,
+    pos: { top: "8%", right: "8%", width: "26vw", maxWidth: "320px" },
   },
   {
     name: "Aguacate hass",
     origin: "Michoacán",
     note: "Cosechado en punto, nunca congelado",
     image: "/images/ing-aguacate.png",
-    color: "text-cilantro",
-    tilt: "sticker-tilt-2",
+    tilt: 6,
+    pos: { top: "40%", left: "6%", width: "28vw", maxWidth: "340px" },
   },
   {
     name: "Queso Oaxaca",
     origin: "Oaxaca",
     note: "Deshilachado a mano, fundido al momento",
     image: "/images/ing-queso-oaxaca.png",
-    color: "text-oro",
-    tilt: "sticker-tilt-3",
+    tilt: -5,
+    pos: { bottom: "10%", right: "10%", width: "30vw", maxWidth: "360px" },
   },
   {
     name: "Cilantro fresco",
     origin: "CDMX",
     note: "Hidropónico, cosecha del día",
     image: "/images/ing-cilantro.png",
-    color: "text-cilantro",
-    tilt: "sticker-tilt-4",
+    tilt: 10,
+    pos: { top: "55%", right: "20%", width: "24vw", maxWidth: "290px" },
   },
   {
     name: "Tomate riñón",
     origin: "Puebla",
     note: "Asado a la llama, salsa cruda",
     image: "/images/ing-tomate.png",
-    color: "text-sangre",
-    tilt: "sticker-tilt-2",
+    tilt: -12,
+    pos: { top: "20%", left: "18%", width: "22vw", maxWidth: "270px" },
   },
 ];
 
@@ -54,94 +55,116 @@ export function Ingredients() {
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y1 = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const y1 = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [70, -70]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [30, -30]);
 
   return (
     <section
       id="ingredientes"
       ref={ref}
-      className="relative overflow-hidden bg-carbon py-24 text-amate sm:py-32"
+      className="relative scroll-mt-20 overflow-hidden bg-cream py-28 sm:py-36"
       aria-label="Ingredientes mexicanos"
     >
-      {/* Ambient glow */}
-      <div className="pointer-events-none absolute inset-0 bg-radial-blood opacity-40" aria-hidden />
-      <div className="pointer-events-none absolute inset-0 bg-radial-gold opacity-20" aria-hidden />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-oro">
-            <span className="inline-flex h-px w-10 bg-oro" />
-            <span className="font-mono tabular">03</span>
-            <span>Ingredientes</span>
-            <span className="inline-flex h-px w-10 bg-oro" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        {/* Center text */}
+        <div className="relative mx-auto max-w-4xl text-center">
+          <div className="mb-6 flex justify-center">
+            <Sticker rotate={-7} variant="red" className="text-2xl sm:text-3xl">
+              PURE QUALITY
+            </Sticker>
           </div>
-          <h2 className="mt-6 font-display text-4xl font-light leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Cada capa tiene
-            <br />
-            <span className="italic text-oro">nombre y origen.</span>
+          <h2 className="font-display text-blood stroke-white-md h-section">
+            <span className="block">CADA CAPA</span>
+            <span className="block">TIENE NOMBRE</span>
+            <span className="block text-mustard-dark">Y ORIGEN.</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-amate/70">
-            No usamos conservadores, ni saborizantes, ni atajos. Si un ingrediente no proviene de
-            un productor con nombre, no entra a nuestra cocina.
+          <p className="mx-auto mt-8 max-w-xl text-body text-ink/75">
+            No usamos conservadores, ni saborizantes, ni atajos. Si un ingrediente no proviene de un
+            productor con nombre, no entra a nuestra cocina.
           </p>
         </div>
 
-        {/* Cutouts */}
-        <div className="relative mt-20 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+        {/* Floating cutouts */}
+        <div className="pointer-events-none absolute inset-0 hidden lg:block">
           {INGREDIENTS.map((ing, i) => (
             <motion.div
               key={ing.name}
-              style={{ y: i % 3 === 0 ? y1 : i % 3 === 1 ? y2 : y3 }}
+              style={{
+                ...(i % 3 === 0 ? { y: y1 } : i % 3 === 1 ? { y: y2 } : { y: y3 }),
+                position: "absolute",
+                ...ing.pos,
+              }}
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className={`group relative ${ing.tilt}`}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
+              className="float-idle"
             >
-              <div className="relative aspect-square overflow-hidden rounded-3xl blob-mask-1 cutout-shadow transition-transform duration-500 hover:scale-105">
+              <div style={{ transform: `rotate(${ing.tilt}deg)` }} className="relative">
                 <Image
                   src={ing.image}
                   alt={`${ing.name} — ${ing.note}`}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  sizes="(max-width: 640px) 45vw, 20vw"
+                  width={300}
+                  height={300}
+                  className="cutout h-auto w-full"
+                  sizes="30vw"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-deep/85 via-carbon-deep/20 to-transparent" />
-              </div>
-
-              <div className="absolute bottom-0 left-0 right-0 p-4">
-                <div className={`text-[10px] font-bold uppercase tracking-wider ${ing.color}`}>
-                  {ing.origin}
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap">
+                  <Sticker rotate={ing.tilt / 2} variant="mustard-dark" className="text-base">
+                    {ing.name.toUpperCase()}
+                  </Sticker>
                 </div>
-                <h3 className="mt-0.5 font-serif text-lg font-semibold leading-tight text-amate">
-                  {ing.name}
-                </h3>
-                <p className="mt-1 text-[11px] leading-snug text-amate/60">{ing.note}</p>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Producer quote */}
+        {/* Mobile grid */}
+        <div className="mt-16 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:hidden">
+          {INGREDIENTS.map((ing, i) => (
+            <motion.div
+              key={ing.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="text-center"
+            >
+              <div style={{ transform: `rotate(${ing.tilt}deg)` }} className="mx-auto w-full max-w-[180px]">
+                <Image
+                  src={ing.image}
+                  alt={ing.name}
+                  width={200}
+                  height={200}
+                  className="cutout h-auto w-full"
+                  sizes="45vw"
+                />
+              </div>
+              <h3 className="mt-3 font-display text-xl text-blood">{ing.name}</h3>
+              <p className="text-xs text-ink/60">{ing.origin}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Quote */}
         <motion.blockquote
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mx-auto mt-24 max-w-3xl text-center"
+          className="mx-auto mt-20 max-w-3xl text-center lg:mt-32"
         >
-          <p className="font-display text-2xl font-light italic leading-relaxed text-amate/90 sm:text-3xl">
-            &ldquo;Conocemos a cada productor por su nombre. La cadena más corta entre el campo
-            y tu mesa es la única que merece la pena.&rdquo;
+          <p className="font-display text-3xl text-blood stroke-white-sm leading-tight sm:text-4xl">
+            &ldquo;Conocemos a cada productor por su nombre.&rdquo;
           </p>
-          <footer className="mt-4 text-xs uppercase tracking-[0.2em] text-oro">
+          <footer className="mt-4 text-sm uppercase tracking-wide text-mustard-dark">
             — Equipo Carne Viva
           </footer>
         </motion.blockquote>
       </div>
+
+      <JellyWave position="bottom" fill="#FFD750" />
     </section>
   );
 }

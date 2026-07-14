@@ -3,32 +3,29 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { JellyWave, Sticker, useReveal } from "./primitives";
 
 export function Manifesto() {
+  const ref = useReveal<HTMLDivElement>();
+
   return (
     <section
       id="filosofia"
-      className="relative overflow-hidden bg-background py-20 sm:py-28 lg:py-32"
+      className="relative bg-cream pt-20 pb-32 sm:pt-28"
       aria-label="Filosofía Carne Viva"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: eyebrow + image */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div ref={ref} className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left: chef image + sticker */}
           <div className="lg:col-span-5">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="sticky top-24"
+              className="relative"
             >
-              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-oro">
-                <span className="font-mono tabular">01</span>
-                <span className="inline-flex h-px w-10 bg-oro" />
-                <span>Filosofía</span>
-              </div>
-
-              <div className="relative mt-8 aspect-[4/5] overflow-hidden rounded-lg blob-mask-2 cutout-shadow">
+              <div className="relative aspect-[4/5] photo-card">
                 <Image
                   src="/images/chef-portrait.png"
                   alt="Chef de Carne Viva junto a la parrilla de leña"
@@ -36,82 +33,70 @@ export function Manifesto() {
                   className="object-cover"
                   sizes="(max-width: 1024px) 90vw, 40vw"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-deep/70 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5">
-                  <p className="font-serif text-lg italic text-amate">
-                    &ldquo;La carne no se cocina. Se respeta.&rdquo;
-                  </p>
-                  <p className="mt-1 text-xs uppercase tracking-wider text-oro">
-                    — Chef Mateo Olvera
-                  </p>
-                </div>
+              </div>
+              {/* Floating sticker */}
+              <div className="absolute -right-4 -top-6 z-10 sm:-right-8">
+                <Sticker rotate={-7} variant="red" className="text-2xl sm:text-3xl">
+                  DESDE<br />MMXIX
+                </Sticker>
               </div>
             </motion.div>
           </div>
 
-          {/* Right: manifesto text */}
+          {/* Right: manifesto */}
           <div className="lg:col-span-7">
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7 }}
-              className="font-display text-4xl font-light leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
-            >
-              Del campo al sartén.
-              <br />
-              <span className="italic text-oro">Sin atajos, sin pretextos.</span>
-            </motion.h2>
+            <div className="mb-6 flex items-center gap-3">
+              <span className="font-mono text-sm text-mustard-dark">01</span>
+              <span className="inline-flex h-px w-12 bg-blood" />
+              <span className="text-sm uppercase tracking-wide text-ink/70">Filosofía</span>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="mt-8 space-y-6 text-base leading-relaxed text-foreground/75 sm:text-lg"
-            >
-              <p>
-                Nacimos en 2019 en un local de la Roma Norte con una obsesión: hacer la mejor
-                hamburguesa de México. No la más grande, no la más cara. La más{" "}
-                <span className="font-semibold text-foreground">honesta</span>.
-              </p>
-              <p>
-                Trabajar con productores de Puebla, Oaxaca, Yucatán y Michoacán no es marketing.
-                Es la única forma de conseguir el chile ancho que merece tu burger, el quesillo que
-                se deshilacha con el calor y el aguacate que sabe a aguacate.
-              </p>
-              <p>
-                Cada pieza se cocina a leña de encino, en parrilla abierta. El sartén lleva el
-                ritmo del fuego, no del reloj. Por eso tarda 9 minutos en llegar a tu mesa. Y por
-                eso vale la pena esperarlo.
-              </p>
-            </motion.div>
+            <h2 className="font-display text-blood stroke-white-md h-section">
+              <span className="block">DEL CAMPO</span>
+              <span className="block">AL SARTÉN.</span>
+              <span className="block text-mustard-dark">SIN ATAJOS.</span>
+            </h2>
 
-            {/* Stat grid */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4"
-            >
+            <div className="mt-8 space-y-5 text-body text-ink/85">
+              <p className="line-mask is-visible">
+                <span>Nacimos en 2019 en un local de la Roma Norte con una obsesión: hacer la mejor hamburguesa de México.</span>
+              </p>
+              <p className="line-mask is-visible">
+                <span>Trabajar con productores de Puebla, Oaxaca, Yucatán y Michoacán no es marketing. Es la única forma de conseguir el chile ancho que merece tu burger.</span>
+              </p>
+              <p className="line-mask is-visible">
+                <span>Cada pieza se cocina a leña de encino, en parrilla abierta. Por eso tarda 9 minutos en llegar a tu mesa. Y por eso vale la pena esperarlo.</span>
+              </p>
+            </div>
+
+            {/* Stats */}
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 { n: "100%", l: "Carne Angus" },
                 { n: "9 min", l: "Tiempo de fuego" },
-                { n: "32", l: "Productores locales" },
-                { n: "MMXIX", l: "Año de fundación" },
-              ].map((s) => (
-                <div key={s.l} className="bg-background p-5">
-                  <div className="font-serif text-3xl font-light text-oro tabular">{s.n}</div>
-                  <div className="mt-1 text-[11px] font-medium uppercase tracking-wider text-foreground/60">
-                    {s.l}
-                  </div>
-                </div>
+                { n: "32", l: "Productores" },
+                { n: "5", l: "Sucursales" },
+              ].map((s, i) => (
+                <motion.div
+                  key={s.l}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="border-2 border-ink/15 bg-white/50 p-4"
+                  style={{ transform: `rotate(${i % 2 === 0 ? -2 : 2}deg)` }}
+                >
+                  <div className="font-display text-3xl text-blood">{s.n}</div>
+                  <div className="mt-1 text-xs uppercase tracking-wide text-ink/60">{s.l}</div>
+                </motion.div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Jelly transition to red section */}
+      <JellyWave position="bottom" fill="#F91814" />
     </section>
   );
 }

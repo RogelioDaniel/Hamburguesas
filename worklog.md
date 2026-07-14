@@ -97,3 +97,107 @@ Unresolved issues / risks:
 - texture-grain.png quedó en 1344x768 (la API no soporta 1440x720) — funcional pero no es la dimensión ideal.
 - No hay tests automatizados (por política del proyecto).
 - Próxima fase sugerida: agregar más detalles de styling (animaciones de scroll reveal con IntersectionObserver, micro-interacciones en cards), sección de promociones del día, sistema de favoritos, integración con WhatsApp para pedidos, mapa interactivo embebido.
+
+---
+Task ID: 1-redesign
+Agent: image-generation (white-bg regeneration)
+Task: Regenerar 14 imágenes clave con FONDO BLANCO PURO para rediseño estilo cravburgers (cutouts con CSS mix-blend-mode: multiply)
+
+Work Log:
+- Leí el worklog previo para entender el contexto: sitio en rediseño hacia look "diner cartoon retro luminoso" con fondo crema (ref: cravburgers.shop). Las imágenes anteriores (Task 3) tenían fondo negro carbón y ya no sirven para el nuevo look.
+- Verifiqué el directorio `/home/z/my-project/public/images/` (19 archivos preexistentes) y la CLI `z-ai image` (sigue en `/usr/local/bin/z-ai`).
+- Confirmé el tamaño 1024x1024 está soportado y procedí a regenerar en pares (2 en paralelo con sleep 5 entre lanzamientos, sleep 8 entre pares) — estrategia ya probada en Task 3 para evitar HTTP 429.
+- Batch 1 (Pair 1): hero-burger + burger-toreada → 2/2 OK.
+- Batch 2 (Pair 2): burger-cochinita + burger-chapultepec → 2/2 OK.
+- Batch 3 (Pair 3): burger-volcan + burger-milpa → 2/2 OK.
+- Batch 4 (Pair 4): burger-negra + burger-oaxaquena → 2/2 OK.
+- Batch 5 (Pair 5): burger-azteca + ing-chile-ancho → 2/2 OK.
+- Batch 6 (Pair 6): ing-aguacate + ing-queso-oaxaca → 2/2 OK.
+- Batch 7 (Pair 7): ing-cilantro + ing-tomate → 2/2 OK.
+- Sin un solo 429/400 en toda la corrida — la cadencia sleep 5/sleep 8 fue suficiente.
+- Verificación final con `file *.png`: los 14 archivos están presentes, todos con dimensiones 1024x1024, todos sobreescritos correctamente (mtimes 22:27–22:35 vs 21:51–22:00 de los no-regenerados).
+- Nota técnica: el contenido binario es JPEG/JFIF (mismo comportamiento del SDK ya documentado en Task 3) aunque la extensión sea `.png`. Los navegadores detectan formato por magic bytes, así que funcionan correctamente con `<img>` y `mix-blend-mode: multiply`.
+
+Stage Summary:
+- 14/14 imágenes regeneradas con éxito en `/home/z/my-project/public/images/` (sobreescritas, mismos nombres).
+- Estilo visual aplicado: fotografía editorial de comida premium, **fondo blanco puro seamless (#FFFFFF)**, iluminación de estudio frontal+lateral suave (no chiaroscuro), producto centrado llenando ~80% del frame, colores vibrantes y saturados mexicanos, hiper-detallado, sin texto/personas/marcos. Listas para usar como cutouts con `mix-blend-mode: multiply` sobre fondo crema del nuevo look.
+- Lista final de archivos regenerados (con tamaño en bytes y dimensiones):
+  - hero-burger.png            (130 KB, 1024x1024)  ← HERO
+  - burger-toreada.png         (137 KB, 1024x1024)  ← MENÚ
+  - burger-cochinita.png       (141 KB, 1024x1024)
+  - burger-chapultepec.png     (122 KB, 1024x1024)
+  - burger-volcan.png          (183 KB, 1024x1024)
+  - burger-milpa.png           (142 KB, 1024x1024)
+  - burger-negra.png           (161 KB, 1024x1024)
+  - burger-oaxaquena.png       (125 KB, 1024x1024)
+  - burger-azteca.png          (146 KB, 1024x1024)
+  - ing-chile-ancho.png         (84 KB, 1024x1024)  ← INGREDIENTES CUTOUTS
+  - ing-aguacate.png            (77 KB, 1024x1024)
+  - ing-queso-oaxaca.png       (137 KB, 1024x1024)
+  - ing-cilantro.png           (126 KB, 1024x1024)
+  - ing-tomate.png              (60 KB, 1024x1024)
+- Archivos NO tocados (siguen con estilo carbón, podrían necesitar regeneración si se quieren adaptar al nuevo look):
+  - ambient-counter.png, ambient-kitchen.png, ambient-roma.png (3 ambientes)
+  - chef-portrait.png (retrato)
+  - texture-grain.png (textura — esta probablemente se descarta en el nuevo look crema)
+- Próximos pasos sugeridos: (1) Integrar las 14 imágenes nuevas en los componentes (Hero, MenuSection, BurgerCard, Ingredients) con CSS `mix-blend-mode: multiply` sobre fondo crema. (2) Evaluar si los 3 `ambient-*.png` y `chef-portrait.png` necesitan regeneración a look luminoso — son fotos ambientales, no cutouts, así que no necesariamente requieren fondo blanco, pero sí un cambio de mood (claro en lugar de oscuro). (3) `texture-grain.png` probablemente se elimina del rediseño (el look crema de cravburgers no usa grain). (4) Validar visualmente en el dev server con agent-browser que el `mix-blend-mode: multiply` realmente deja solo el producto flotando sobre el crema.
+
+---
+Task ID: REDESIGN-crav-look
+Agent: main (orchestrator)
+Task: Rediseño COMPLETO del sitio con estética cravburgers (diner cartoon retro luminoso)
+
+Work Log:
+- Usuario rechazó la primera versión: "nada que ver" comparado con cravburgers.shop
+- Análisis visual profundo de cravburgers con agent-browser: extraje paleta exacta (#F5E3CD crema, #F91814 rojo, #FFD750 mustard, #F4A804 mustard-dark, #1B1B1B ink), tipografía (Mouse Memoirs + Modak, ambas weight 400), strokes blancos con paint-order: stroke fill, layout sección por sección, elementos premium (sticker peel, blob buttons SVG, jelly wave dividers, PNG cutouts transparentes, rotaciones de stickers).
+- Diagnóstico: mi v1 era "luxury editorial oscuro" (Fraunces serif + carbón). Crav es "diner cartoon retro luminoso" (Mouse Memoirs + crema). Opuestos en CADA dimensión.
+- Regeneré 14 imágenes con fondo blanco puro (hero, 8 burgers, 5 ingredientes) para usar como cutouts con CSS mix-blend-mode: multiply (el blanco se vuelve transparente sobre el crema).
+- Reescribí globals.css completamente: paleta crema/rojo/mustard, NO dark mode, stroke utilities (stroke-white-sm/md/lg/xl con paint-order: stroke fill), cutout/cutout-strong (mix-blend-mode multiply + drop-shadow), sticker tilts (-15° a +15°), jelly wave dividers, blob button CSS, pop-in animation, line-mask reveal, float-idle, marquee, photo-card (border-radius 4%), heading scale vw-based.
+- Reescribí layout.tsx: Mouse Memoirs (font-body) + Modak (font-display) + Inter. Sin theme provider (no dark mode para este look). SonnerToaster.
+- Creé primitives.tsx con JellyWave (SVG path curvo), BlobButton (SVG path orgánico con stroke), Sticker (badge rotado con stroke), useReveal hook (IntersectionObserver).
+- Reescribí navbar: logo CarneViva con stroke blanco, nav auto-hide past hero, links con mask-reveal hover, carrito badge mustard, menú mobile con Sheet.
+- Reescribí hero: headline "LA BURGER" gigante con stroke blanco + burger cutout flotando encima (mix-blend multiply) + "CARNE VIVA" mustard debajo + stickers "CARNE ANGUS"/"FUEGO A LEÑA" rotados ±15° + body text izquierda/derecha + marquee de ingredientes.
+- Reescribí manifesto: chef portrait con sticker "DESDE MMXIX", headline "DEL CAMPO AL SARTÉN SIN ATAJOS" con strokes, stats cards rotadas ±2°, jelly wave al final (transición a sección roja).
+- Reescribió menu-section: sección ROJA completa (color blocking), stickers "EL MENÚ", headline "OCHO BURGERS UNA OBSESIÓN" con stroke, filtros con border-2, grid de cards.
+- Reescribió burger-card: imagen con mix-blend multiply, stickers rotados (LA DE LA CASA / DE AUTOR / spice dots), tilt ±2° por card, botón "+ Añadir" rojo.
+- Reescribió burger-detail-dialog: imagen con multiply, strokes en títulos, extras con border-2, blob visual.
+- Reescribió ingredients: sección crema con cutouts flotantes en desktop (parallax scroll con y-transform), grid en mobile, stickers de nombre, jelly wave a mustard.
+- Reescribió locations: sección MUSTARD (color blocking), lista con bg-blood al activo, card detalle con multiply, jelly wave a crema.
+- Reescribió reservation: sticker "RESERVA", headline con strokes, form con border-2, button rojo.
+- Reescribió testimonials: cards rotadas ±1.5°, stickers, jelly wave a mustard-dark.
+- Reescribió newsletter: sección mustard-dark, marquee de perks, form con button rojo.
+- Reescribió footer: marquee, links, horario, "ABIERTO AHORA" rojo, wordmark "CARNEVIVA" GIGANTE con stroke-xl blanco, bottom bar.
+- Reescribió cart-sheet: 3 pasos (cart→checkout→done), bg-cream, border-2, multiply en imágenes, blob visual con Button nativo type=submit (arreglado tras detectar que BlobButton no enviaba el form).
+- Bug fix: BlobButton como <span> no disparaba onSubmit. Cambié a Button nativo type="submit" en cart-sheet y reservation.
+
+Verificación con agent-browser (golden path completo):
+- ✓ Página carga sin errores (title "CARNE VIVA · Hamburguesas de autor · CDMX")
+- ✓ Hero: headline "LA BURGER" con stroke, burger cutout flotando, "CARNE VIVA" mustard, stickers rotados
+- ✓ Color blocking visible: crema (hero/manifesto/ingredients/reservation) → rojo (menú) → mustard (sucursales) → mustard-dark (newsletter)
+- ✓ Menú carga 8 burgers con imágenes cutout (mix-blend multiply funciona), stickers, precios
+- ✓ Filtros + búsqueda + sort funcionan
+- ✓ Quick-add al carrito → toast "La Toreada añadida $219"
+- ✓ Checkout: form completo, botón "Confirmar · $219"
+- ✓ Orden confirmada: código CV-2026-16858 + ETA 25 min
+- ✓ Reserva: form completo → "¡Reserva confirmada!" en Polanco
+- ✓ Footer: wordmark "CARNEVIVA" gigante con stroke, "ABIERTO AHORA"
+- ✓ Mobile responsive (iPhone 14): navbar adapta, secciones reorganizan
+- ✓ Lint limpio
+- ✓ Sin errores de runtime
+
+Stage Summary:
+- Sitio rediseñado COMPLETAMENTE con estética cravburgers: fondo crema, tipografía Mouse Memoirs + Modak, strokes blancos en headlines, color blocking (crema→rojo→mustard→mustard-dark), PNG cutouts con mix-blend multiply, stickers rotados, jelly wave dividers, blob buttons SVG.
+- Funcionalidades intactas: menú con filtros, carrito con promos, checkout con código de orden, reservas, reseñas, newsletter, 5 sucursales.
+- 14 imágenes regeneradas con fondo blanco para cutouts.
+- Dev server corre, lint limpio, sin errores.
+
+Diferencias vs v1:
+- Fondo: carbón oscuro → crema #F5E3CD
+- Tipografía: Fraunces serif elegante → Mouse Memoirs + Modak (cartoon display)
+- Color texto: claro-sobre-oscuro → oscuro-sobre-claro
+- Headlines: sin stroke → stroke blanco grueso con paint-order: stroke fill
+- Secciones: todo carbón → color blocking vibrante
+- Imágenes: fotos con bg oscuro → cutouts transparentes (mix-blend multiply)
+- Botones: pills → SVG blob orgánicos
+- Sombras: shadow-2xl suaves → drop-shadow pegada en cutouts, sin sombras en cards
+- Tono: serio/lujoso → juguetón/vibrante/retro

@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { Flame, Instagram, Facebook, Twitter, MapPin, Phone, Mail } from "lucide-react";
-import { Marquee } from "./marquee";
 
 const FOOTER_LINKS = [
   {
@@ -38,53 +37,45 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-auto overflow-hidden bg-carbon text-amate">
+    <footer className="relative mt-auto overflow-hidden bg-cream text-ink">
       {/* Top marquee */}
-      <div className="border-y border-amate/10 py-4 text-amate/70">
-        <Marquee
-          items={[
-            "Carne Angus",
-            "Fuego a leña",
-            "Producto mexicano",
-            "Sin conservadores",
-            "Hecho en CDMX",
-            "Desde MMXIX",
-          ]}
-          separator="✦"
-        />
+      <div className="border-y-2 border-ink/15 py-3 text-ink/80">
+        <div className="flex w-max animate-marquee-x">
+          {["Carne Angus", "Fuego a leña", "Producto mexicano", "Sin conservadores", "Hecho en CDMX", "Desde MMXIX"].map((t, i) => (
+            <span key={i} className="mx-6 inline-flex items-center gap-6 text-lg uppercase">
+              {t}
+              <span className="text-blood">✦</span>
+            </span>
+          ))}
+        </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2">
-              <Flame className="h-7 w-7 text-sangre" strokeWidth={2.4} />
-              <span className="font-serif text-2xl font-semibold">
-                Carne<span className="text-oro">Viva</span>
+              <Flame className="h-8 w-8 text-blood" strokeWidth={2.4} />
+              <span className="font-display text-4xl text-blood stroke-white-sm">
+                CarneViva
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-amate/60">
-              Hamburguesería mexicana de autor. Carne Angus, fuego a leña y producto local.
-              Hecho en la Ciudad de México desde 2019.
+            <p className="mt-4 max-w-xs text-body text-ink/70">
+              Hamburguesería mexicana de autor. Carne Angus, fuego a leña y producto local. Hecho en CDMX desde 2019.
             </p>
 
-            <div className="mt-6 space-y-2 text-sm text-amate/70">
+            <div className="mt-6 space-y-2 text-sm text-ink/70">
               <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-oro" />
+                <MapPin className="h-4 w-4 text-blood" />
                 <span>Av. Álvaro Obregón 158, Roma Norte, CDMX</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-oro" />
-                <a href="tel:+525555110404" className="hover:text-oro">
-                  +52 55 5511 0404
-                </a>
+                <Phone className="h-4 w-4 text-blood" />
+                <a href="tel:+525555110404" className="hover:text-blood">+52 55 5511 0404</a>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-oro" />
-                <a href="mailto:hola@carneviva.mx" className="hover:text-oro">
-                  hola@carneviva.mx
-                </a>
+                <Mail className="h-4 w-4 text-blood" />
+                <a href="mailto:hola@carneviva.mx" className="hover:text-blood">hola@carneviva.mx</a>
               </div>
             </div>
 
@@ -98,7 +89,7 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-amate/20 text-amate/70 transition-all hover:border-oro hover:bg-oro/10 hover:text-oro"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink/20 text-ink/70 transition-all hover:border-blood hover:bg-blood hover:text-cream"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -110,16 +101,11 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 lg:col-span-6 lg:grid-cols-3">
             {FOOTER_LINKS.map((col) => (
               <div key={col.title}>
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-oro">
-                  {col.title}
-                </h4>
-                <ul className="mt-4 space-y-2.5">
+                <h4 className="font-display text-xl text-blood">{col.title}</h4>
+                <ul className="mt-4 space-y-2">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <a
-                        href={l.href}
-                        className="text-sm text-amate/70 transition-colors hover:text-oro"
-                      >
+                      <a href={l.href} className="text-sm uppercase text-ink/70 transition-colors hover:text-blood">
                         {l.label}
                       </a>
                     </li>
@@ -131,55 +117,45 @@ export function Footer() {
 
           {/* Hours */}
           <div className="lg:col-span-2">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-oro">
-              Horario
-            </h4>
-            <ul className="mt-4 space-y-2 text-sm text-amate/70">
+            <h4 className="font-display text-xl text-blood">Horario</h4>
+            <ul className="mt-4 space-y-2 text-sm text-ink/70">
               <li className="flex justify-between gap-2">
                 <span>Lun–Jue</span>
-                <span className="tabular text-amate/90">13:00–24:00</span>
+                <span className="font-mono text-ink/90">13:00–24:00</span>
               </li>
               <li className="flex justify-between gap-2">
                 <span>Vie–Sáb</span>
-                <span className="tabular text-amate/90">13:00–02:00</span>
+                <span className="font-mono text-ink/90">13:00–02:00</span>
               </li>
               <li className="flex justify-between gap-2">
                 <span>Domingo</span>
-                <span className="tabular text-amate/90">13:00–23:00</span>
+                <span className="font-mono text-ink/90">13:00–23:00</span>
               </li>
             </ul>
-            <div className="mt-4 flex items-center gap-2 rounded-full bg-cilantro/15 px-3 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-cilantro animate-pulse" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-cilantro">
-                Abierto ahora
-              </span>
+            <div className="mt-4 flex items-center gap-2 rounded-full bg-blood px-3 py-1.5">
+              <span className="h-2 w-2 rounded-full bg-mustard animate-pulse" />
+              <span className="text-xs font-bold uppercase text-cream">Abierto ahora</span>
             </div>
           </div>
         </div>
 
-        {/* Big logo */}
-        <div className="mt-16 border-t border-amate/10 pt-12">
+        {/* Big wordmark */}
+        <div className="mt-16 border-t-2 border-ink/15 pt-12">
           <div
-            className="font-display text-[clamp(4rem,18vw,16rem)] font-light leading-[0.8] tracking-tighter text-amate/[0.04]"
+            className="font-display text-blood stroke-white-xl text-center h-mega"
             aria-hidden
           >
-            CarneViva
+            CARNEVIVA
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-amate/10 pt-6 text-xs text-amate/50 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t-2 border-ink/15 pt-6 text-xs uppercase text-ink/50 sm:flex-row">
           <p>© {new Date().getFullYear()} Carne Viva. Todos los derechos reservados.</p>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-oro">
-              Aviso de privacidad
-            </a>
-            <a href="#" className="hover:text-oro">
-              Términos
-            </a>
-            <a href="#" className="hover:text-oro">
-              Cookies
-            </a>
+            <a href="#" className="hover:text-blood">Privacidad</a>
+            <a href="#" className="hover:text-blood">Términos</a>
+            <a href="#" className="hover:text-blood">Cookies</a>
           </div>
         </div>
       </div>
