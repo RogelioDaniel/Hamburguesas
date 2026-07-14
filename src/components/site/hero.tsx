@@ -27,14 +27,14 @@ export function Hero() {
       aria-label="Carne Viva — hamburguesería de autor en CDMX"
     >
       <div className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl flex-col items-center justify-between px-4 pb-8 pt-6 sm:px-6 lg:px-10">
-        {/* Top: eyebrow + headline wrapper */}
+        {/* Top: headline + stickers */}
         <div className="relative mt-4 flex w-full flex-col items-center">
           {/* Sticker top-left */}
           <motion.div
             initial={{ opacity: 0, scale: 0, rotate: -30 }}
             animate={{ opacity: 1, scale: 1, rotate: 15 }}
             transition={{ duration: 0.7, delay: 0.8, type: "spring" }}
-            className="absolute left-2 top-0 z-20 sm:left-8 lg:left-16"
+            className="absolute left-2 top-0 z-30 sm:left-8 lg:left-16"
           >
             <Sticker rotate={15} variant="mustard-dark" className="text-2xl sm:text-3xl">
               CARNE<br />ANGUS
@@ -46,25 +46,25 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0, rotate: 30 }}
             animate={{ opacity: 1, scale: 1, rotate: -15 }}
             transition={{ duration: 0.7, delay: 0.95, type: "spring" }}
-            className="absolute right-2 top-4 z-20 sm:right-8 lg:right-16"
+            className="absolute right-2 top-4 z-30 sm:right-8 lg:right-16"
           >
             <Sticker rotate={-15} variant="red" className="text-2xl sm:text-3xl">
               FUEGO<br />A LEÑA
             </Sticker>
           </motion.div>
 
-          {/* Headline "LA BURGER" */}
-          <h1 className="relative z-10 mt-8 text-center font-display text-blood stroke-white-lg h-hero">
+          {/* Headline "LA BURGER" — top, fully visible */}
+          <h1 className="relative z-10 mt-4 text-center font-display text-blood stroke-white-lg h-hero">
             <span className="pop-in inline-block" style={{ animationDelay: "0.1s" }}>LA</span>{" "}
             <span className="pop-in inline-block" style={{ animationDelay: "0.25s" }}>BURGER</span>
           </h1>
 
-          {/* Burger cutout floating over headline */}
+          {/* Burger cutout — centered between the two headlines */}
           <motion.div
-            initial={{ opacity: 0, y: 60, scale: 0.8 }}
+            initial={{ opacity: 0, y: 40, scale: 0.85 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute left-1/2 top-[35%] z-20 w-[55vw] max-w-md -translate-x-1/2 -translate-y-1/2 sm:w-[40vw] lg:w-[28vw]"
+            className="pointer-events-none relative z-20 -my-[4vw] w-[50vw] max-w-xs sm:w-[35vw] sm:max-w-sm lg:w-[24vw] lg:max-w-md"
           >
             <div className="float-slow">
               <Image
@@ -74,17 +74,17 @@ export function Hero() {
                 height={600}
                 className="cutout-strong h-auto w-full"
                 priority
-                sizes="(max-width: 768px) 55vw, 28vw"
+                sizes="(max-width: 768px) 50vw, 24vw"
               />
             </div>
           </motion.div>
 
-          {/* "CARNE VIVA" wordmark below burger */}
+          {/* "CARNE VIVA" wordmark — bottom, fully visible */}
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="relative z-10 -mt-[8vw] text-center font-display text-mustard-dark stroke-white-lg h-section"
+            className="relative z-10 text-center font-display text-mustard-dark stroke-white-lg h-section"
           >
             <span className="pop-in inline-block" style={{ animationDelay: "0.7s" }}>CARNE</span>{" "}
             <span className="pop-in inline-block" style={{ animationDelay: "0.85s" }}>VIVA</span>
@@ -98,11 +98,11 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 1.1 }}
           className="grid w-full grid-cols-1 gap-4 border-t-2 border-ink/10 pt-6 sm:grid-cols-2 lg:gap-12"
         >
-          <p className="text-body max-w-xs text-ink sm:max-w-sm">
+          <p className="text-body-lg max-w-xs text-ink sm:max-w-sm">
             Smashed al fuego, nuestras hamburguesas de res Angus sellan la jugosidad bajo una costra
             caramelizada.
           </p>
-          <p className="text-body max-w-xs text-right text-ink sm:ml-auto sm:max-w-sm">
+          <p className="text-body-lg max-w-xs text-right text-ink sm:ml-auto sm:max-w-sm">
             Coronadas con queso Oaxaca derretido y nuestro glaseado de chile ancho. Hechas en CDMX
             desde 2019.
           </p>

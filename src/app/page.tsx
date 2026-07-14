@@ -3,6 +3,7 @@ import { Hero } from "@/components/site/hero";
 import { Manifesto } from "@/components/site/manifesto";
 import { MenuSection } from "@/components/site/menu-section";
 import { Ingredients } from "@/components/site/ingredients";
+import { ComboBuilder } from "@/components/site/combo-builder";
 import { PromosSection } from "@/components/site/promos-section";
 import { Locations } from "@/components/site/locations";
 import { Reservation } from "@/components/site/reservation";
@@ -11,16 +12,19 @@ import { Newsletter } from "@/components/site/newsletter";
 import { Footer } from "@/components/site/footer";
 import { CartSheet } from "@/components/site/cart-sheet";
 import { BackToTop } from "@/components/site/back-to-top";
+import { PromoBanner } from "@/components/site/promo-banner";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-cream text-ink">
+      <PromoBanner />
       <Navbar />
       <main className="flex-1">
         <Hero />
         <Manifesto />
         <MenuSection />
         <Ingredients />
+        <ComboBuilder />
         <PromosSection />
         <Locations />
         <Reservation />

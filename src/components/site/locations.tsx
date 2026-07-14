@@ -146,7 +146,6 @@ export function Locations() {
                       fill
                       className="object-cover"
                       sizes="(max-width: 1024px) 90vw, 40vw"
-                      style={{ mixBlendMode: "multiply" }}
                     />
                     <div className="absolute bottom-4 left-4 right-4">
                       <div className="flex items-center gap-2">

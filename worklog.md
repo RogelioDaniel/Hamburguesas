@@ -261,3 +261,98 @@ Unresolved issues / risks:
 - texture-grain.png y chef-portrait.png siguen con look oscuro (no se regeneraron al look crema) — podrían necesitar regeneración.
 - ambient-*.png (3 imágenes) también con look oscuro — se usan en locations pero con mix-blend multiply que las aclara.
 - Próxima fase sugerida: regenerar imágenes ambientales al look luminoso, agregar combo builder, mapa interactivo embebido, integración WhatsApp, más micro-animaciones de scroll reveal con IntersectionObserver.
+
+---
+Task ID: IMG-REGEN-2
+Agent: image-generation (ambient cream regeneration)
+Task: Regenerar 4 imágenes ambientales con look luminoso cálido (fondo crema / interior luminoso de restaurante) para combinar con el rediseño cravburgers del sitio
+
+Work Log:
+- Leí worklog.md (sección CRON-REVIEW-1) para contexto: tras el rediseño cravburgers (fondo crema #F5E3CD), las 4 imágenes ambientales (chef-portrait, ambient-counter, ambient-kitchen, ambient-roma) seguían con look carbón oscuro/moody del Task 3 original. CRON-REVIEW-1 las marcó como "Unresolved issue" a regenerar.
+- Verifiqué con `ls -la` los 4 archivos preexistentes (mtimes 21:51–21:59 del Task 3) para confirmar sobrescritura posterior.
+- Confirmé la CLI `z-ai image` y los tamaños soportados: 768x1344 (chef, portrait vertical) y 1344x768 (3 ambientes, landscape).
+- Batch 1 (Pair 1): chef-portrait (768x1344) + ambient-roma (1344x768) lanzados en paralelo con `sleep 5` entre lanzamientos. → 2/2 OK en primer intento (sin 429/400).
+- `sleep 8` entre pares (estrategia probada en Task 3 / Task 1-redesign).
+- Batch 2 (Pair 2): ambient-kitchen (1344x768) + ambient-counter (1344x768) lanzados en paralelo con `sleep 5` entre lanzamientos. → 2/2 OK en primer intento.
+- Cero reintentos necesarios en toda la corrida — la cadencia sleep 5/sleep 8 fue suficiente.
+- Verificación final con `file`: los 4 archivos están presentes, sobreescritos correctamente (mtimes 23:14–23:15 vs 21:51–21:59 viejos), dimensiones correctas.
+- Nota técnica: contenido binario JPEG/JFIF con extensión `.png` (mismo comportamiento del SDK ya documentado en Task 3). Los navegadores detectan formato por magic bytes — funcionan correctamente con `<img>` y mix-blend-mode.
+
+Stage Summary:
+- 4/4 imágenes ambientales regeneradas con éxito en `/home/z/my-project/public/images/` (sobreescritas, mismos nombres).
+- Estilo visual aplicado: fotografía editorial de restaurante premium **luminoso y cálido** (NO fondo blanco puro — estas son ambientales, no cutouts). Fondo crema cálido / interior luminoso de restaurante con luz dorada de tarde, ventanas, paleta cálida mexicana (cremas, maderas, rojos, mostazas, terracota, brass). Combina con el look cravburgers del sitio.
+- Lista final de archivos regenerados (con tamaño en bytes y dimensiones):
+  - chef-portrait.png         (117 KB, 768x1344)  ← portrait vertical, cocina luminosa
+  - ambient-roma.png          (139 KB, 1344x768)  ← interior Roma Norte CDMX luminoso
+  - ambient-kitchen.png       (105 KB, 1344x768)  ← grill con flames, cream tiles
+  - ambient-counter.png        (89 KB, 1344x768)  ← bar counter marble+brass, mezcal
+- Cierre del "Unresolved issue" de CRON-REVIEW-1: las 4 imágenes ambientales ya NO tienen look carbón oscuro.
+- Próximos pasos sugeridos: (1) Validar visualmente en dev server con agent-browser que las 4 imágenes nuevas combinan con el fondo crema del sitio (especialmente en manifesto donde se usa chef-portrait, y en locations donde se usan ambient-* con mix-blend multiply — revisar si multiply sigue siendo necesario para fotos luminosas o si conviene quitarlo para estas). (2) `texture-grain.png` sigue siendo del Task 3 original (carbón) — si el nuevo look crema no la usa, considerar eliminarla del assets. (3) Posible QA visual con VLM para confirmar que el mood luminoso quedó bien.
+
+---
+Task ID: CRON-REVIEW-2
+Agent: main (cron webDevReview)
+Task: QA + regenerar imágenes oscuras + fix hero + agregar combo builder + promo banner + mejorar styling
+
+Work Log:
+- Leí worklog.md (sección CRON-REVIEW-1) para entender estado previo.
+- QA con agent-browser + VLM: tomé screenshots, analicé página completa.
+- Issues encontrados por VLM: (1) hero burger cubría texto "LA BURGER" y "CARNE VIVA" haciéndolos ilegibles, (2) imágenes ambientales (chef-portrait, ambient-*) seguían con look oscuro carbón del Task 3 original, no combinaban con fondo crema.
+
+- REGENERACIÓN DE IMÁGENES (Task IMG-REGEN-2): lancé subagent que regeneró 4 imágenes (chef-portrait, ambient-roma, ambient-kitchen, ambient-counter) con look luminoso cálido (interiores luminosos, luz dorada, paleta crema/madera/brass). 4/4 OK sin errores.
+
+- FIX HERO: reescribí hero.tsx con nuevo layout:
+  * "LA BURGER" h1 arriba (fully visible, z-10)
+  * Burger cutout entre los dos headlines (z-20, -my-[4vw] para overlap sutil sin tapar)
+  * "CARNE VIVA" h2 abajo (fully visible, z-10)
+  * Stickers rotados a z-30 para estar encima
+  * Removido el posicionamiento absoluto problemático (top-[35%] -translate-y-1/2)
+  * VLM confirma: "textos se leen bien, hamburguesa bien posicionada, se ve premium"
+
+- FIX LOCATIONS: removí mixBlendMode: multiply de la imagen de sucursal (ya no es cutout, es foto ambiental luminosa).
+
+- NUEVA FEATURE: Combo Builder (combo-builder.tsx) — "Arma tu burger" interactivo:
+  * 5 categorías: Pan (3 opciones), Carne (4), Queso (4), Toppings (7 multi-selección), Salsas (5 multi-selección)
+  * 23 ingredientes totales con precios (base $159)
+  * Visual burger stack animado (framer-motion layout animations) con capas coloridas: pan dorado, carne marrón, queso amarillo, toppings verde, salsa rojo
+  * Cálculo de total en tiempo real
+  * Botón reset, botón añadir al carrito (genera burger custom con extras nombrados)
+  * Categorías tabs con emojis, opciones cards con checkmarks
+  * Sticky sidebar con preview de la burger
+  * Verificado: aguacate (+$30) → total $189, añade al carrito correctamente
+
+- NUEVA FEATURE: Promo Banner (promo-banner.tsx) — banner superior animado:
+  * Aparece tras 2s con animación spring
+  * Promo "Martes de doble carne" con código MARTESDEDOBLE
+  * Botón dismiss con persistencia sessionStorage
+  * Background ink con mustard accent
+
+- NUEVA FEATURE: Reveal components (reveal.tsx):
+  * Reveal wrapper con framer-motion useInView (fade + slide up)
+  * RevealWords para headlines word-by-word con stagger
+
+- NAVBAR: añadido link "Arma tu burger" al nav.
+
+- Page.tsx: añadido PromoBanner + ComboBuilder al layout.
+
+Verificación con agent-browser (golden path):
+- ✓ Hero: textos "LA BURGER" y "CARNE VIVA" legibles, burger bien posicionada
+- ✓ VLM: "premium y profesional, sin bugs visibles"
+- ✓ Combo builder: categorías cambian, toppings multi-selección, total $189 (base $159 + aguacate $30)
+- ✓ Custom burger añadida al carrito: "Tu burger custom añadida $189"
+- ✓ Dialog de detalle abre correctamente
+- ✓ Mobile responsive (iPhone 14): sin errores
+- ✓ Lint limpio
+- ✓ Sin errores runtime
+
+Stage Summary:
+- 2 bugs visuales resueltos (hero overlap, imágenes oscuras)
+- 4 imágenes regeneradas a look luminoso
+- 3 features nuevas: Combo Builder interactivo, Promo Banner animado, Reveal animations
+- Estética premium confirmada por VLM
+- Sitio 100% funcional end-to-end
+
+Unresolved issues / risks:
+- texture-grain.png sigue con look carbón (no se usa en el nuevo look crema, se podría eliminar)
+- Reveal components creados pero no aplicados ampliamente todavía
+- Próxima fase sugerida: aplicar Reveal/RevealWords a todas las secciones, agregar mapa interactivo embebido en locations, integración WhatsApp para pedidos, contador de carrito animado con bounce, más micro-interacciones en hover de cards.
