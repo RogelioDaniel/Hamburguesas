@@ -1,0 +1,135 @@
+// CARNE VIVA — Prisma schema
+// Hamburguesería mexicana de autor · CDMX
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Burger {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  tagline     String
+  description String
+  price       Float
+  category    String   // "res" | "pollo" | "veggie" | "picante" | "autor"
+  protein     String   // "Res Angus" | "Cochinita" | "Pollo" | "Frijol" | ...
+  spiceLevel  Int      // 0-3
+  kcal        Int
+  weight      Int      // gramos
+  hero        Boolean  @default(false)
+  signature   Boolean  @default(false)
+  available   Boolean  @default(true)
+  image       String
+  tags        String   @default("[]") // JSON array
+  ingredients String   @default("[]") // JSON array
+  rating      Float    @default(0)
+  reviewCount Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  reviews Review[]
+  items   OrderItem[]
+}
+
+model Location {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  area      String   // "Roma Norte" | "Polanco" | ...
+  address   String
+  phone     String
+  hours     String
+  lat       Float
+  lng       Float
+  capacity  Int      @default(60)
+  image     String
+  isFlagship Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  reservations Reservation[]
+  orders       Order[]
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  burgerId  String
+  name      String
+  rating    Int      // 1-5
+  comment   String
+  approved  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  burger Burger @relation(fields: [burgerId], references: [id], onDelete: Cascade)
+}
+
+model Reservation {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String
+  locationId  String
+  date        String   // ISO date
+  time        String   // HH:mm
+  partySize   Int
+  occasion    String?
+  notes       String?
+  status      String   @default("pending") // pending | confirmed | cancelled
+  createdAt   DateTime @default(now())
+
+  location Location @relation(fields: [locationId], references: [id])
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  code          String   @unique // CV-2024-00001
+  customerName  String
+  customerPhone String
+  locationId    String
+  type          String   // "pickup" | "delivery"
+  status        String   @default("received") // received | preparing | ready | completed | cancelled
+  total         Float
+  eta           Int      @default(25) // minutos
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  location Location   @relation(fields: [locationId], references: [id])
+  items    OrderItem[]
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  burgerId  String
+  quantity  Int
+  unitPrice Float
+  extras    String @default("[]") // JSON array
+
+  order  Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  burger Burger @relation(fields: [burgerId], references: [id])
+}
+
+model Newsletter {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  source    String   @default("footer")
+  createdAt DateTime @default(now())
+}
+
+model Promo {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  title       String
+  description String
+  discount    Float    // porcentaje
+  active      Boolean  @default(true)
+  validUntil  DateTime?
+  createdAt   DateTime @default(now())
+}

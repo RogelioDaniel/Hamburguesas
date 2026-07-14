@@ -1,0 +1,632 @@
+     1→# [UI UX Pro Max](https://uupm.cc)
+     2→
+     3→<p align="center">
+     4→  <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.zh.md">🇨🇳 简体中文</a> | 
+     5→  <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.md">🇺🇸 English</a>
+     6→</p>
+     7→
+     8→<p align="center">
+     9→  <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub Release"></a>
+    10→  <img src="https://img.shields.io/badge/reasoning_rules-161-green?style=for-the-badge" alt="161 Reasoning Rules">
+    11→  <img src="https://img.shields.io/badge/UI_styles-84-purple?style=for-the-badge" alt="84 UI Styles">
+    12→  <img src="https://img.shields.io/badge/python-3.x-yellow?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.x">
+    13→  <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/LICENSE"><img src="https://img.shields.io/github/license/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=green" alt="License"></a>
+    14→</p>
+    15→
+    16→<p align="center">
+    17→  <a href="https://www.npmjs.com/package/ui-ux-pro-max-cli"><img src="https://img.shields.io/npm/v/ui-ux-pro-max-cli?style=flat-square&logo=npm&label=CLI" alt="npm"></a>
+    18→  <a href="https://www.npmjs.com/package/ui-ux-pro-max-cli"><img src="https://img.shields.io/npm/dm/ui-ux-pro-max-cli?style=flat-square&label=downloads" alt="npm downloads"></a>
+    19→  <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/stargazers"><img src="https://img.shields.io/github/stars/nextlevelbuilder/ui-ux-pro-max-skill?style=flat-square&logo=github" alt="GitHub stars"></a>
+    20→  <a href="https://paypal.me/uiuxpromax"><img src="https://img.shields.io/badge/PayPal-Support%20Development-00457C?style=flat-square&logo=paypal&logoColor=white" alt="PayPal"></a>
+    21→</p>
+    22→
+    23→An AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks.
+    24→
+    25→<p align="center">
+    26→  <a href="https://uupm.cc">
+    27→    <img src="screenshots/website.png" alt="UI UX Pro Max" width="800">
+    28→  </a>
+    29→</p>
+    30→
+    31→<p align="center">
+    32→  <b>If you find this useful, consider supporting the project:</b><br><br>
+    33→  <a href="https://paypal.me/uiuxpromax"><img src="https://img.shields.io/badge/PayPal-Donate-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal Donate"></a>
+    34→</p>
+    35→
+    36→<p align="center">
+    37→  <i>Other projects</i><br>
+    38→  <a href="https://nextlevelbuilder.io">NextLevelBuilder.io</a> | <a href="https://goclaw.sh">GoClaw.sh</a> | <a href="https://claudekit.cc">ClaudeKit.cc</a> | <a href="https://tose.sh">TOSE.sh</a>
+    39→</p>
+    40→
+    41→## What's New in v2.0
+    42→
+    43→### Intelligent Design System Generation
+    44→
+    45→The flagship feature of v2.0 is the **Design System Generator** - an AI-powered reasoning engine that analyzes your project requirements and generates a complete, tailored design system in seconds.
+    46→
+    47→```
+    48→+----------------------------------------------------------------------------------------+
+    49→|  TARGET: Serenity Spa - RECOMMENDED DESIGN SYSTEM                                      |
+    50→+----------------------------------------------------------------------------------------+
+    51→|                                                                                        |
+    52→|  PATTERN: Hero-Centric + Social Proof                                                  |
+    53→|     Conversion: Emotion-driven with trust elements                                     |
+    54→|     CTA: Above fold, repeated after testimonials                                       |
+    55→|     Sections:                                                                          |
+    56→|       1. Hero                                                                          |
+    57→|       2. Services                                                                      |
+    58→|       3. Testimonials                                                                  |
+    59→|       4. Booking                                                                       |
+    60→|       5. Contact                                                                       |
+    61→|                                                                                        |
+    62→|  STYLE: Soft UI Evolution                                                              |
+    63→|     Keywords: Soft shadows, subtle depth, calming, premium feel, organic shapes        |
+    64→|     Best For: Wellness, beauty, lifestyle brands, premium services                     |
+    65→|     Performance: Excellent | Accessibility: WCAG AA                                    |
+    66→|                                                                                        |
+    67→|  COLORS:                                                                               |
+    68→|     Primary:    #E8B4B8 (Soft Pink)                                                    |
+    69→|     Secondary:  #A8D5BA (Sage Green)                                                   |
+    70→|     CTA:        #D4AF37 (Gold)                                                         |
+    71→|     Background: #FFF5F5 (Warm White)                                                   |
+    72→|     Text:       #2D3436 (Charcoal)                                                     |
+    73→|     Notes: Calming palette with gold accents for luxury feel                           |
+    74→|                                                                                        |
+    75→|  TYPOGRAPHY: Cormorant Garamond / Montserrat                                           |
+    76→|     Mood: Elegant, calming, sophisticated                                              |
+    77→|     Best For: Luxury brands, wellness, beauty, editorial                               |
+    78→|     Google Fonts: https://fonts.google.com/share?selection.family=...                  |
+    79→|                                                                                        |
+    80→|  KEY EFFECTS:                                                                          |
+    81→|     Soft shadows + Smooth transitions (200-300ms) + Gentle hover states                |
+    82→|                                                                                        |
+    83→|  AVOID (Anti-patterns):                                                                |
+    84→|     Bright neon colors + Harsh animations + Dark mode + AI purple/pink gradients       |
+    85→|                                                                                        |
+    86→|  PRE-DELIVERY CHECKLIST:                                                               |
+    87→|     [ ] No emojis as icons (use SVG: Heroicons/Lucide)                                 |
+    88→|     [ ] cursor-pointer on all clickable elements                                       |
+    89→|     [ ] Hover states with smooth transitions (150-300ms)                               |
+    90→|     [ ] Light mode: text contrast 4.5:1 minimum                                        |
+    91→|     [ ] Focus states visible for keyboard nav                                          |
+    92→|     [ ] prefers-reduced-motion respected                                               |
+    93→|     [ ] Responsive: 375px, 768px, 1024px, 1440px                                       |
+    94→|                                                                                        |
+    95→+----------------------------------------------------------------------------------------+
+    96→```
+    97→
+    98→### How Design System Generation Works
+    99→
+   100→```
+   101→┌─────────────────────────────────────────────────────────────────┐
+   102→│  1. USER REQUEST                                                │
+   103→│     "Build a landing page for my beauty spa"                    │
+   104→└─────────────────────────────────────────────────────────────────┘
+   105→                              │
+   106→                              ▼
+   107→┌─────────────────────────────────────────────────────────────────┐
+   108→│  2. MULTI-DOMAIN SEARCH (5 parallel searches)                   │
+   109→│     • Product type matching (192 categories)                    │
+   110→│     • Style recommendations (84 styles)                         │
+   111→│     • Color palette selection (192 palettes)                    │
+   112→│     • Landing page patterns (34 patterns)                       │
+   113→│     • Typography pairing (74 font combinations)                 │
+   114→└─────────────────────────────────────────────────────────────────┘
+   115→                              │
+   116→                              ▼
+   117→┌─────────────────────────────────────────────────────────────────┐
+   118→│  3. REASONING ENGINE                                            │
+   119→│     • Match product → UI category rules                         │
+   120→│     • Apply style priorities (BM25 ranking)                     │
+   121→│     • Filter anti-patterns for industry                         │
+   122→│     • Process decision rules (JSON conditions)                  │
+   123→└─────────────────────────────────────────────────────────────────┘
+   124→                              │
+   125→                              ▼
+   126→┌─────────────────────────────────────────────────────────────────┐
+   127→│  4. COMPLETE DESIGN SYSTEM OUTPUT                               │
+   128→│     Pattern + Style + Colors + Typography + Effects             │
+   129→│     + Anti-patterns to avoid + Pre-delivery checklist           │
+   130→└─────────────────────────────────────────────────────────────────┘
+   131→```
+   132→
+   133→### 161 Industry-Specific Reasoning Rules
+   134→
+   135→The reasoning engine includes specialized rules for:
+   136→
+   137→| Category | Examples |
+   138→|----------|----------|
+   139→| **Tech & SaaS** | SaaS, Micro SaaS, B2B Service, Developer Tool / IDE, AI/Chatbot Platform, Cybersecurity Platform |
+   140→| **Finance** | Fintech/Crypto, Banking, Insurance, Personal Finance Tracker, Invoice & Billing Tool |
+   141→| **Healthcare** | Medical Clinic, Pharmacy, Dental, Veterinary, Mental Health, Medication Reminder |
+   142→| **E-commerce** | General, Luxury, Marketplace (P2P), Subscription Box, Food Delivery |
+   143→| **Services** | Beauty/Spa, Restaurant, Hotel, Legal, Home Services, Booking & Appointment |
+   144→| **Creative** | Portfolio, Agency, Photography, Gaming, Music Streaming, Photo/Video Editor |
+   145→| **Lifestyle** | Habit Tracker, Recipe & Cooking, Meditation, Weather, Diary, Mood Tracker |
+   146→| **Emerging Tech** | Web3/NFT, Spatial Computing, Quantum Computing, Autonomous Drone Fleet |
+   147→
+   148→Each rule includes:
+   149→- **Recommended Pattern** - Landing page structure
+   150→- **Style Priority** - Best matching UI styles
+   151→- **Color Mood** - Industry-appropriate palettes
+   152→- **Typography Mood** - Font personality matching
+   153→- **Key Effects** - Animations and interactions
+   154→- **Anti-Patterns** - What NOT to do (e.g., "AI purple/pink gradients" for banking)
+   155→
+   156→## Features
+   157→
+   158→- **84 UI Styles** - Glassmorphism, Claymorphism, Minimalism, Brutalism, Neumorphism, Bento Grid, Dark Mode, AI-Native UI, and more
+   159→- **192 Color Palettes** - Industry-specific palettes aligned 1:1 with the 192 product types
+   160→- **74 Font Pairings** - Curated typography combinations with Google Fonts imports
+   161→- **25 Chart Types** - Recommendations for dashboards and analytics
+   162→- **22 Tech Stacks** - React, Next.js, Astro, Vue, Nuxt.js, Nuxt UI, Svelte, SwiftUI, React Native, Flutter, HTML+Tailwind, shadcn/ui, Jetpack Compose, Angular, Laravel, Three.js, JavaFX, WPF, WinUI 3, UWP, Avalonia, Uno Platform
+   163→- **98 UX Guidelines** - Best practices, anti-patterns, and accessibility rules
+   164→- **161 Reasoning Rules** - Industry-specific design system generation (NEW in v2.0)
+   165→
+   166→### Available Styles (67)
+   167→
+   168→<details>
+   169→<summary><b>General Styles (49)</b></summary>
+   170→
+   171→| # | Style | Best For |
+   172→|---|-------|----------|
+   173→| 1 | Minimalism & Swiss Style | Enterprise apps, dashboards, documentation |
+   174→| 2 | Neumorphism | Health/wellness apps, meditation platforms |
+   175→| 3 | Glassmorphism | Modern SaaS, financial dashboards |
+   176→| 4 | Brutalism | Design portfolios, artistic projects |
+   177→| 5 | 3D & Hyperrealism | Gaming, product showcase, immersive |
+   178→| 6 | Vibrant & Block-based | Startups, creative agencies, gaming |
+   179→| 7 | Dark Mode (OLED) | Night-mode apps, coding platforms |
+   180→| 8 | Accessible & Ethical | Government, healthcare, education |
+   181→| 9 | Claymorphism | Educational apps, children's apps, SaaS |
+   182→| 10 | Aurora UI | Modern SaaS, creative agencies |
+   183→| 11 | Retro-Futurism | Gaming, entertainment, music platforms |
+   184→| 12 | Flat Design | Web apps, mobile apps, startup MVPs |
+   185→| 13 | Skeuomorphism | Legacy apps, gaming, premium products |
+   186→| 14 | Liquid Glass | Premium SaaS, high-end e-commerce |
+   187→| 15 | Motion-Driven | Portfolio sites, storytelling platforms |
+   188→| 16 | Micro-interactions | Mobile apps, touchscreen UIs |
+   189→| 17 | Inclusive Design | Public services, education, healthcare |
+   190→| 18 | Zero Interface | Voice assistants, AI platforms |
+   191→| 19 | Soft UI Evolution | Modern enterprise apps, SaaS |
+   192→| 20 | Neubrutalism | Gen Z brands, startups, Figma-style |
+   193→| 21 | Bento Box Grid | Dashboards, product pages, portfolios |
+   194→| 22 | Y2K Aesthetic | Fashion brands, music, Gen Z |
+   195→| 23 | Cyberpunk UI | Gaming, tech products, crypto apps |
+   196→| 24 | Organic Biophilic | Wellness apps, sustainability brands |
+   197→| 25 | AI-Native UI | AI products, chatbots, copilots |
+   198→| 26 | Memphis Design | Creative agencies, music, youth brands |
+   199→| 27 | Vaporwave | Music platforms, gaming, portfolios |
+   200→| 28 | Dimensional Layering | Dashboards, card layouts, modals |
+   201→| 29 | Exaggerated Minimalism | Fashion, architecture, portfolios |
+   202→| 30 | Kinetic Typography | Hero sections, marketing sites |
+   203→| 31 | Parallax Storytelling | Brand storytelling, product launches |
+   204→| 32 | Swiss Modernism 2.0 | Corporate sites, architecture, editorial |
+   205→| 33 | HUD / Sci-Fi FUI | Sci-fi games, space tech, cybersecurity |
+   206→| 34 | Pixel Art | Indie games, retro tools, creative |
+   207→| 35 | Bento Grids | Product features, dashboards, personal |
+   208→| 36 | Spatial UI (VisionOS) | Spatial computing apps, VR/AR |
+   209→| 37 | E-Ink / Paper | Reading apps, digital newspapers |
+   210→| 38 | Gen Z Chaos / Maximalism | Gen Z lifestyle, music artists |
+   211→| 39 | Biomimetic / Organic 2.0 | Sustainability tech, biotech, health |
+   212→| 40 | Anti-Polish / Raw Aesthetic | Creative portfolios, artist sites |
+   213→| 41 | Tactile Digital / Deformable UI | Modern mobile apps, playful brands |
+   214→| 42 | Nature Distilled | Wellness brands, sustainable products |
+   215→| 43 | Interactive Cursor Design | Creative portfolios, interactive |
+   216→| 44 | Voice-First Multimodal | Voice assistants, accessibility apps |
+   217→| 45 | 3D Product Preview | E-commerce, furniture, fashion |
+   218→| 46 | Gradient Mesh / Aurora Evolved | Hero sections, backgrounds, creative |
+   219→| 47 | Editorial Grid / Magazine | News sites, blogs, magazines |
+   220→| 48 | Chromatic Aberration / RGB Split | Music platforms, gaming, tech |
+   221→| 49 | Vintage Analog / Retro Film | Photography, music/vinyl brands |
+   222→
+   223→</details>
+   224→
+   225→<details>
+   226→<summary><b>Landing Page Styles (8)</b></summary>
+   227→
+   228→| # | Style | Best For |
+   229→|---|-------|----------|
+   230→| 1 | Hero-Centric Design | Products with strong visual identity |
+   231→| 2 | Conversion-Optimized | Lead generation, sales pages |
+   232→| 3 | Feature-Rich Showcase | SaaS, complex products |
+   233→| 4 | Minimal & Direct | Simple products, apps |
+   234→| 5 | Social Proof-Focused | Services, B2C products |
+   235→| 6 | Interactive Product Demo | Software, tools |
+   236→| 7 | Trust & Authority | B2B, enterprise, consulting |
+   237→| 8 | Storytelling-Driven | Brands, agencies, nonprofits |
+   238→
+   239→</details>
+   240→
+   241→<details>
+   242→<summary><b>BI/Analytics Dashboard Styles (10)</b></summary>
+   243→
+   244→| # | Style | Best For |
+   245→|---|-------|----------|
+   246→| 1 | Data-Dense Dashboard | Complex data analysis |
+   247→| 2 | Heat Map & Heatmap Style | Geographic/behavior data |
+   248→| 3 | Executive Dashboard | C-suite summaries |
+   249→| 4 | Real-Time Monitoring | Operations, DevOps |
+   250→| 5 | Drill-Down Analytics | Detailed exploration |
+   251→| 6 | Comparative Analysis Dashboard | Side-by-side comparisons |
+   252→| 7 | Predictive Analytics | Forecasting, ML insights |
+   253→| 8 | User Behavior Analytics | UX research, product analytics |
+   254→| 9 | Financial Dashboard | Finance, accounting |
+   255→| 10 | Sales Intelligence Dashboard | Sales teams, CRM |
+   256→
+   257→</details>
+   258→
+   259→## 💎 Basic vs. Premium Version Comparison
+   260→
+   261→Many users ask about the differences between the open-source and premium versions. Here is a detailed breakdown to help you choose the right fit for your workflow.
+   262→
+   263→### 🟢 Basic Version (This Repository)
+   264→* **Fully Open Source:** Perfect for individual developers, hobbyists, and standard projects.
+   265→* **Core UI/UX Intelligence:** Full access to 84 UI styles, 192 product types, color palettes, and curated font pairings.
+   266→* **Smart Recommendations:** Built-in BM25 search engine for highly accurate design matching.
+   267→* **Cross-Platform Support:** Stack-specific guidelines supporting 22 major frameworks (React, Vue, Tailwind, iOS, Android, etc.).
+   268→* **Design System Generation:** Instantly generate tailored UI rules, patterns, and logic via CLI.
+   269→
+   270→### 🟡 Premium Version
+   271→* **Extended Brand Design Skills:** Goes beyond UI/UX to include Brand Identity generation, Logo Design, Corporate Identity Programs (CIP), Banners, Presentation Slides, and custom Iconography.
+   272→* **Advanced Asset Creation:** Deep integration with AI-powered image generation to create real visual assets, not just placeholders.
+   273→* **Enterprise Architecture:** A more comprehensive and scalable Design Token architecture, built for large-scale team deployments.
+   274→* **Priority Support:** Dedicated technical assistance for teams and professionals who need an uninterrupted full design workflow.
+   275→
+   276→👉 *For more details on upgrading to the Premium tier, visit [uupm.cc](https://uupm.cc).*
+   277→
+   278→## Installation
+   279→
+   280→### Using Claude Marketplace (Claude Code)
+   281→
+   282→Install directly in Claude Code with two commands:
+   283→
+   284→```
+   285→/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+   286→/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+   287→```
+   288→
+   289→### Using CLI (Recommended)
+   290→
+   291→```bash
+   292→# Install CLI globally
+   293→npm install -g ui-ux-pro-max-cli
+   294→
+   295→# Go to your project
+   296→cd /path/to/your/project
+   297→
+   298→# Install for your AI assistant
+   299→uipro init --ai claude      # Claude Code
+   300→uipro init --ai cursor      # Cursor
+   301→uipro init --ai windsurf    # Windsurf
+   302→uipro init --ai antigravity # Antigravity
+   303→uipro init --ai copilot     # GitHub Copilot
+   304→uipro init --ai kiro        # Kiro
+   305→uipro init --ai codex       # Codex CLI
+   306→uipro init --ai qoder       # Qoder
+   307→uipro init --ai roocode     # Roo Code
+   308→uipro init --ai gemini      # Gemini CLI
+   309→uipro init --ai trae        # Trae
+   310→uipro init --ai opencode    # OpenCode
+   311→uipro init --ai continue    # Continue
+   312→uipro init --ai codebuddy   # CodeBuddy
+   313→uipro init --ai droid       # Droid (Factory)
+   314→uipro init --ai kilocode    # KiloCode
+   315→uipro init --ai warp        # Warp
+   316→uipro init --ai augment     # Augment
+   317→uipro init --ai codewhale   # CodeWhale
+   318→uipro init --ai all         # All assistants
+   319→```
+   320→
+   321→The npm package is `ui-ux-pro-max-cli`; it still installs the `uipro` command. Older `uipro-cli` releases are stale and should not be used for current assets.
+   322→
+   323→### Global Install (Available for All Projects)
+   324→
+   325→```bash
+   326→uipro init --ai claude --global   # Install to ~/.claude/skills/
+   327→uipro init --ai cursor --global   # Install to ~/.cursor/skills/
+   328→```
+   329→
+   330→### Other CLI Commands
+   331→
+   332→```bash
+   333→uipro versions              # List available versions
+   334→uipro update                # Refresh skill files from installed CLI package
+   335→uipro init --offline        # Compatibility flag; installs bundled templates
+   336→uipro uninstall             # Remove skill (auto-detect platform)
+   337→uipro uninstall --ai claude # Remove specific platform
+   338→uipro uninstall --global    # Remove from global install
+   339→```
+   340→
+   341→## Prerequisites
+   342→
+   343→Python 3.x is required for the search script (standard library only — the scripts install nothing and make no network calls).
+   344→
+   345→Check if Python is installed:
+   346→
+   347→```bash
+   348→python3 --version
+   349→```
+   350→
+   351→If it is missing, install it yourself from [python.org](https://www.python.org/downloads/) or with your OS package manager (Homebrew, apt, winget). These install steps are for **you, the human user** — AI agents using this skill should never install software on your machine; they are instructed to ask you instead.
+   352→
+   353→## Usage
+   354→
+   355→### Skill Mode (Auto-activate)
+   356→
+   357→**Supported:** Claude Code, Cursor, Windsurf, Antigravity, Codex CLI, Continue, Gemini CLI, OpenCode, Qoder, CodeBuddy, Droid (Factory), KiloCode, Warp, Augment, CodeWhale
+   358→
+   359→The skill activates automatically when you request UI/UX work. Just chat naturally:
+   360→
+   361→```
+   362→Build a landing page for my SaaS product
+   363→```
+   364→
+   365→> **Trae**: Switch to **SOLO** mode first. The skill will activate for UI/UX requests.
+   366→
+   367→### Workflow Mode (Slash Command)
+   368→
+   369→**Supported:** Kiro, GitHub Copilot, Roo Code, KiloCode
+   370→
+   371→Use the slash command to invoke the skill:
+   372→
+   373→```
+   374→/ui-ux-pro-max Build a landing page for my SaaS product
+   375→```
+   376→
+   377→### Example Prompts
+   378→
+   379→```
+   380→Build a landing page for my SaaS product
+   381→
+   382→Create a dashboard for healthcare analytics
+   383→
+   384→Design a portfolio website with dark mode
+   385→
+   386→Make a mobile app UI for e-commerce
+   387→
+   388→Build a fintech banking app with dark theme
+   389→```
+   390→
+   391→### How It Works
+   392→
+   393→1. **You ask** - Request any UI/UX task (build, design, create, implement, review, fix, improve)
+   394→2. **Design System Generated** - The AI automatically generates a complete design system using the reasoning engine
+   395→3. **Smart recommendations** - Based on your product type and requirements, it finds the best matching styles, colors, and typography
+   396→4. **Code generation** - Implements the UI with proper colors, fonts, spacing, and best practices
+   397→5. **Pre-delivery checks** - Validates against common UI/UX anti-patterns
+   398→
+   399→### Supported Stacks
+   400→
+   401→The skill provides stack-specific guidelines for:
+   402→
+   403→| Category | Stacks |
+   404→|----------|--------|
+   405→| **Web (HTML)** | HTML + Tailwind (default) |
+   406→| **React Ecosystem** | React, Next.js, shadcn/ui |
+   407→| **Vue Ecosystem** | Vue, Nuxt.js, Nuxt UI |
+   408→| **Angular** | Angular |
+   409→| **PHP** | Laravel (Blade, Livewire, Inertia.js) |
+   410→| **Other Web** | Svelte, Astro, Three.js |
+   411→| **Desktop** | JavaFX, WPF, WinUI 3, Avalonia, Uno Platform, UWP |
+   412→| **iOS** | SwiftUI |
+   413→| **Android** | Jetpack Compose |
+   414→| **Cross-Platform** | React Native, Flutter |
+   415→
+   416→Just mention your preferred stack in the prompt, or let it default to HTML + Tailwind.
+   417→
+   418→## Design System Command (Advanced)
+   419→
+   420→For direct access to the design system generator:
+   421→
+   422→> Note: If you installed via Continue, replace `.claude/skills/` with `.continue/skills/` in the commands below. For Droid (Factory), use `.factory/skills/`.
+   423→
+   424→```bash
+   425→# Generate design system with ASCII output
+   426→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "beauty spa wellness" --design-system -p "Serenity Spa"
+   427→
+   428→# Generate with Markdown output
+   429→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "fintech banking" --design-system -f markdown
+   430→
+   431→# Domain-specific search
+   432→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "glassmorphism" --domain style
+   433→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "elegant serif" --domain typography
+   434→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "dashboard" --domain chart
+   435→
+   436→# Stack-specific guidelines
+   437→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "form validation" --stack react
+   438→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "responsive layout" --stack html-tailwind
+   439→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "tableview binding" --stack javafx
+   440→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "atlantafx primer enterprise theme" --stack javafx
+   441→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "enterprise tableview density permission" --stack javafx
+   442→```
+   443→
+   444→### Persist Design System (Master + Overrides Pattern)
+   445→
+   446→Save your design system to files for **hierarchical retrieval across sessions**:
+   447→
+   448→```bash
+   449→# Generate and persist to design-system/MASTER.md
+   450→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design-system --persist -p "MyApp"
+   451→
+   452→# Also create a page-specific override file
+   453→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design-system --persist -p "MyApp" --page "dashboard"
+   454→```
+   455→
+   456→This creates a `design-system/` folder structure:
+   457→
+   458→```
+   459→design-system/
+   460→├── MASTER.md           # Global Source of Truth (colors, typography, spacing, components)
+   461→└── pages/
+   462→    └── dashboard.md    # Page-specific overrides (only deviations from Master)
+   463→```
+   464→
+   465→**How hierarchical retrieval works:**
+   466→1. When building a specific page (e.g., "Checkout"), first check `design-system/pages/checkout.md`
+   467→2. If the page file exists, its rules **override** the Master file
+   468→3. If not, use `design-system/MASTER.md` exclusively
+   469→
+   470→**Context-aware retrieval prompt:**
+   471→```
+   472→I am building the [Page Name] page. Please read design-system/MASTER.md.
+   473→Also check if design-system/pages/[page-name].md exists.
+   474→If the page file exists, prioritize its rules.
+   475→If not, use the Master rules exclusively.
+   476→Now, generate the code...
+   477→```
+   478→
+   479→## Architecture & Contributing
+   480→
+   481→### For Users
+   482→
+   483→The codebase has been restructured to use a **template-based generation system**. All platform-specific files (`.cursor/`, `.windsurf/`, `.kiro/`, `.factory/`, etc.) are now generated dynamically by the CLI.
+   484→
+   485→**Always use the CLI to install:**
+   486→
+   487→```bash
+   488→npm install -g ui-ux-pro-max-cli
+   489→uipro init --ai <platform>
+   490→```
+   491→
+   492→This ensures you get the latest templates bundled with the installed CLI package and the correct file structure for your AI assistant. Update the npm package first when a new release is published.
+   493→
+   494→### For Contributors
+   495→
+   496→If you want to contribute to this project:
+   497→
+   498→```bash
+   499→# 1. Clone the repository
+   500→git clone https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+   501→cd ui-ux-pro-max-skill
+   502→
+   503→# 2. Understand the structure
+   504→src/ui-ux-pro-max/           # Source of truth (data, scripts, templates)
+   505→cli/                         # CLI installer (generates files from templates)
+   506→.claude/                     # Local dev/test for Claude Code skill
+   507→.factory/                    # Local dev/test for Droid (Factory) skill
+   508→
+   509→# 3. Make changes in src/ui-ux-pro-max/
+   510→# - data/*.csv              → Database files
+   511→# - scripts/*.py            → Search engine & design system
+   512→# - templates/              → Platform-specific templates
+   513→
+   514→# 4. Sync to CLI and test locally
+   515→cd cli
+   516→npm run sync:assets
+   517→npm run check:assets
+   518→npm run validate:csv
+   519→npm run smoke:domains
+   520→npm run smoke:stacks
+   521→npm run typecheck
+   522→
+   523→# 5. Build and test CLI
+   524→# `npm run build` uses Bun when available and falls back to TypeScript compiler output after `npm ci`.
+   525→npm run build
+   526→node dist/index.js init --ai claude --offline  # Test in a temp folder
+   527→
+   528→# 6. Create PR (never push directly to main)
+   529→git checkout -b feat/your-feature
+   530→git commit -m "feat: description"
+   531→git push -u origin feat/your-feature
+   532→gh pr create
+   533→```
+   534→
+   535→See [CLAUDE.md](CLAUDE.md) for detailed development guidelines.
+   536→
+   537→
+   538→## Automated Releases
+   539→
+   540→This repository uses semantic-release with Conventional Commits to create GitHub releases automatically:
+   541→
+   542→- `dev` branch creates beta GitHub prereleases such as `2.6.0-beta.1`.
+   543→- `main` branch creates official stable GitHub releases such as `2.6.0`.
+   544→
+   545→Release notes and `CHANGELOG.md` are generated from Conventional Commit messages. Version numbers are synchronized across `skill.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `cli/package.json`, and `cli/package-lock.json` during release preparation.
+   546→
+   547→Use these commit types for correct version bumps:
+   548→
+   549→- `fix:` -> patch release
+   550→- `feat:` -> minor release
+   551→- `feat!:` or `BREAKING CHANGE:` -> major release
+   552→
+   553→The release workflow uses the default `GITHUB_TOKEN` for GitHub releases and the repository `NPM_TOKEN` secret to publish `ui-ux-pro-max-cli` to npm.
+   554→
+   555→## Troubleshooting
+   556→
+   557→### `uipro: unknown command 'uninstall'` or `unknown command 'update'`
+   558→
+   559→Your installed version of `ui-ux-pro-max-cli` is outdated. Update it and retry:
+   560→
+   561→```bash
+   562→npm install -g ui-ux-pro-max-cli@latest
+   563→uipro uninstall
+   564→```
+   565→
+   566→### `uipro uninstall` says "No installed AI skill directories detected"
+   567→
+   568→The skill was installed in a different directory than where you're running the command. Either:
+   569→
+   570→```bash
+   571→# Option A — run from the project root where you originally installed it
+   572→cd /path/to/your/project
+   573→uipro uninstall
+   574→
+   575→# Option B — remove the global install
+   576→uipro uninstall --global
+   577→
+   578→# Option C — remove manually
+   579→rm -rf .claude/skills/ui-ux-pro-max   # Claude Code
+   580→rm -rf .cursor/skills/ui-ux-pro-max   # Cursor
+   581→rm -rf .windsurf/skills/ui-ux-pro-max # Windsurf
+   582→rm -rf .agents/skills/ui-ux-pro-max   # Antigravity
+   583→```
+   584→
+   585→### Claude Marketplace install fails with "Zip file contains a symbolic link"
+   586→
+   587→This is a known issue with versions prior to v2.5.1. The repository used symlinks internally which some installation tools can't handle. **Fix:** use the CLI installer instead:
+   588→
+   589→```bash
+   590→npm install -g ui-ux-pro-max-cli
+   591→uipro init --ai claude
+   592→```
+   593→
+   594→Or wait for the next release where this is resolved.
+   595→
+   596→### `npm install -g ui-ux-pro-max-cli` fails with permission error
+   597→
+   598→Use a Node version manager (recommended), or skip the global install entirely:
+   599→
+   600→```bash
+   601→# npx without installing globally
+   602→npx ui-ux-pro-max-cli init --ai claude
+   603→```
+   604→
+   605→### Python not found when running design system commands
+   606→
+   607→The search scripts require Python 3.x. Install it manually from [python.org](https://www.python.org/downloads/) or with your OS package manager (Homebrew, apt, winget). AI agents should not install it for you — they are instructed to ask you instead.
+   608→
+   609→### Design system output is cut off / fields truncated
+   610→
+   611→Human-readable output truncates long fields at 300 characters. Use `--json` to get the full, untruncated data:
+   612→
+   613→```bash
+   614→python3 .claude/skills/ui-ux-pro-max/scripts/search.py "SaaS" --domain style --json
+   615→```
+   616→
+   617→---
+   618→
+   619→## Star History
+   620→
+   621→[![Star History Chart](https://api.star-history.com/svg?repos=nextlevelbuilder/ui-ux-pro-max-skill&type=Date)](https://star-history.com/#nextlevelbuilder/ui-ux-pro-max-skill&Date)
+   622→
+   623→## License
+   624→
+   625→This project is licensed under the [MIT License](LICENSE).
+   626→
+   627→## Compatible Agents
+   628→
+   629→This skill works with:
+   630→- [Claude Code](https://claude.com/product/claude-code)
+   631→- [AdaL](https://sylph.ai/) - Self-evolving AI coding agent ([Docs](https://docs.sylph.ai/) | [GitHub](https://github.com/SylphAI-Inc/adal-cli))
+   632→

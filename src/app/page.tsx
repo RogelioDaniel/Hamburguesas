@@ -1,0 +1,31 @@
+import { Navbar } from "@/components/site/navbar";
+import { Hero } from "@/components/site/hero";
+import { Manifesto } from "@/components/site/manifesto";
+import { MenuSection } from "@/components/site/menu-section";
+import { Ingredients } from "@/components/site/ingredients";
+import { Locations } from "@/components/site/locations";
+import { Reservation } from "@/components/site/reservation";
+import { Testimonials } from "@/components/site/testimonials";
+import { Newsletter } from "@/components/site/newsletter";
+import { Footer } from "@/components/site/footer";
+import { CartSheet } from "@/components/site/cart-sheet";
+
+export default function Home() {
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <Navbar />
+      <main className="flex-1">
+        <Hero />
+        <Manifesto />
+        <MenuSection />
+        <Ingredients />
+        <Locations />
+        <Reservation />
+        <Testimonials />
+        <Newsletter />
+      </main>
+      <Footer />
+      <CartSheet />
+    </div>
+  );
+}
