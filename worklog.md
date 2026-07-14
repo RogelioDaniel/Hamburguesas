@@ -527,3 +527,53 @@ Unresolved issues / risks:
 - Reveal components aún no aplicados ampliamente a headlines
 - texture-grain.png sin uso
 - Próxima fase sugerida: aplicar Reveal animations a headlines, agregar página de blog/recetas, sistema de cuentas de usuario con login, animaciones de parallax en hero, integración con Google Reviews API.
+
+---
+Task ID: CRON-REVIEW-6
+Agent: main (cron webDevReview)
+Task: QA + aplicar Reveal animations a headlines + agregar StickyCartPreview + mejorar styling
+
+Work Log:
+- Leí worklog.md (sección CRON-REVIEW-5) para entender estado previo.
+- QA con agent-browser + VLM: sitio estable, VLM confirma "premium, sin bugs". Flujo golden path verificado (dialog abre, mobile OK, lint limpio).
+- VLM sugiere: "animaciones sutiles, hover en botones, transiciones de sección para mayor dinamismo".
+
+Mejoras de styling aplicadas:
+
+1. Reveal animations aplicadas a headlines de 3 secciones principales:
+   - Manifesto: "DEL CAMPO / AL SARTÉN. / SIN ATAJOS." — cada línea con Reveal delay escalonado (0.1s, 0.2s, 0.3s)
+   - Menu: "OCHO BURGERS. / UNA OBSESIÓN." — Reveal por línea
+   - Ingredients: "CADA CAPA / TIENE NOMBRE / Y ORIGEN." — Reveal por línea
+   - Efecto: fade-in + slide-up con cubic-bezier easing al entrar en viewport (useInView once)
+
+2. Sticky Cart Preview (sticky-cart-preview.tsx) — nueva feature:
+   - Widget flotante en esquina superior derecha (desktop, hidden mobile)
+   - Aparece cuando hay items en carrito + scroll past hero (80% viewport)
+   - Header rojo con count de artículos + total, click expande/colapsa
+   - Lista expandible de items con controles qty (+/-) y remove
+   - Botón "Ver carrito →" que abre el CartSheet completo
+   - Animación spring entrada (x: 100→0), AnimatePresence para expand
+   - VLM confirma: "widget flotante de carrito con '1 Artículo' y '$219'"
+   - Verificado: añadir La Toreada → sticky cart aparece con $219
+
+3. Imports: añadido Reveal a manifesto, menu-section, ingredients
+
+Verificación con agent-browser:
+- ✓ Reveal animations: headlines se animan al hacer scroll (fade + slide up)
+- ✓ Sticky cart preview: aparece al añadir items + scrollear, muestra total $219
+- ✓ Sticky cart expandible: click expande lista de items con controles qty
+- ✓ Hero: strokes blancos visibles, "premium"
+- ✓ Mobile responsive: sin errores (sticky cart hidden en mobile)
+- ✓ Lint limpio
+
+Stage Summary:
+- Reveal animations aplicadas a 3 headlines principales (Manifesto, Menu, Ingredients)
+- 1 feature nueva: StickyCartPreview flotante con controles qty
+- Estética premium confirmada por VLM
+- Sitio 100% funcional end-to-end
+- 14 secciones + 4 floating actions: BackToTop, WhatsApp, Cart, StickyCartPreview
+
+Unresolved issues / risks:
+- Reveal animations solo aplicadas a 3 headlines — podría expandirse a más secciones
+- texture-grain.png sin uso
+- Próxima fase sugerida: aplicar Reveal a todas las secciones restantes, agregar página de blog/recetas, sistema de cuentas de usuario, animaciones de parallax en hero, integración con Google Reviews API, página de empleados/carreras.

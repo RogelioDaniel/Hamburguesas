@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { BurgerCard, type Burger } from "./burger-card";
 import { BurgerDetailDialog } from "./burger-detail-dialog";
 import { Sticker } from "./primitives";
+import { Reveal } from "./reveal";
 
 const CATEGORIES = [
   { id: "todas", label: "Todas" },
@@ -93,8 +94,8 @@ export function MenuSection() {
               </Sticker>
             </div>
             <h2 className="font-display text-cream stroke-white-md h-section">
-              <span className="block">OCHO BURGERS.</span>
-              <span className="block">UNA OBSESIÓN.</span>
+              <Reveal delay={0.1}><span className="block">OCHO BURGERS.</span></Reveal>
+              <Reveal delay={0.2}><span className="block">UNA OBSESIÓN.</span></Reveal>
             </h2>
           </div>
           <p className="max-w-md text-body text-cream/85">

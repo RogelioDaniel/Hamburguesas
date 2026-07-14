@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { JellyWave, Sticker } from "./primitives";
+import { Reveal } from "./reveal";
 
 const INGREDIENTS = [
   {
@@ -75,9 +76,9 @@ export function Ingredients() {
             </Sticker>
           </div>
           <h2 className="font-display text-blood stroke-white-md h-section">
-            <span className="block">CADA CAPA</span>
-            <span className="block">TIENE NOMBRE</span>
-            <span className="block text-mustard-dark">Y ORIGEN.</span>
+            <Reveal delay={0.1}><span className="block">CADA CAPA</span></Reveal>
+            <Reveal delay={0.2}><span className="block">TIENE NOMBRE</span></Reveal>
+            <Reveal delay={0.3}><span className="block text-mustard-dark">Y ORIGEN.</span></Reveal>
           </h2>
           <p className="mx-auto mt-8 max-w-xl text-body text-ink/75">
             No usamos conservadores, ni saborizantes, ni atajos. Si un ingrediente no proviene de un

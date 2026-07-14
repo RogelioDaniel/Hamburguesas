@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { JellyWave, Sticker, useReveal } from "./primitives";
+import { Reveal } from "./reveal";
 
 export function Manifesto() {
   const ref = useReveal<HTMLDivElement>();
@@ -52,9 +53,9 @@ export function Manifesto() {
             </div>
 
             <h2 className="font-display text-blood stroke-white-md h-section">
-              <span className="block">DEL CAMPO</span>
-              <span className="block">AL SARTÉN.</span>
-              <span className="block text-mustard-dark">SIN ATAJOS.</span>
+              <Reveal delay={0.1}><span className="block">DEL CAMPO</span></Reveal>
+              <Reveal delay={0.2}><span className="block">AL SARTÉN.</span></Reveal>
+              <Reveal delay={0.3}><span className="block text-mustard-dark">SIN ATAJOS.</span></Reveal>
             </h2>
 
             <div className="mt-8 space-y-5 text-body text-ink/85">

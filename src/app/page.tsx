@@ -18,6 +18,7 @@ import { CartSheet } from "@/components/site/cart-sheet";
 import { BackToTop } from "@/components/site/back-to-top";
 import { PromoBanner } from "@/components/site/promo-banner";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
+import { StickyCartPreview } from "@/components/site/sticky-cart-preview";
 
 export default function Home() {
   return (
@@ -44,6 +45,7 @@ export default function Home() {
       <CartSheet />
       <BackToTop />
       <WhatsAppButton />
+      <StickyCartPreview />
     </div>
   );
 }
