@@ -472,3 +472,58 @@ Unresolved issues / risks:
 - Reveal components aún no aplicados ampliamente
 - texture-grain.png sin uso
 - Próxima fase sugerida: aplicar Reveal animations a headlines, agregar galería de Instagram feed, sistema de cuentas de usuario, página de FAQ, animaciones de parallax en hero.
+
+---
+Task ID: CRON-REVIEW-5
+Agent: main (cron webDevReview)
+Task: QA + fix bug recurrente formatCurrency + agregar FAQ + Gallery + mejorar styling
+
+Work Log:
+- Leí worklog.md (sección CRON-REVIEW-4) para entender estado previo.
+- QA con agent-browser + VLM: sitio estable, VLM confirma "premium, sin bugs". Mobile OK, lint limpio.
+
+- BUG FIX RECURRENTE: el bug de importar formatCurrency de @/lib/utils en vez de @/lib/format ha aparecido en 3 ocasiones (CRON-REVIEW-1, 2, 4). Para evitarlo definitivamente, agregué re-exports de todas las utilidades de format.ts en @/lib/utils.ts. Ahora los componentes pueden importar formatCurrency, spiceLabel, etc. desde @/lib/utils O @/lib/format — ambos funcionan.
+
+Nuevas features agregadas:
+
+1. FAQ Section (faq-section.tsx):
+   - 8 preguntas frecuentes: entregas, personalización, carne Angus, vegetarianas, promociones, reservas grupo, rastreo, estacionamiento
+   - Accordion con shadcn/ui Accordion (expand/collapse animado)
+   - Cards rotadas ±0.5° para sticker-book feel
+   - Numeración 01-08 con font-mono
+   - Sticker "DUDAS", headline "PREGUNTAS FRECUENTES" con strokes
+   - CTA final "Contactar por WhatsApp" con link wa.me
+   - Verificado: click en pregunta 01 → expande respuesta "Sí, entregamos en un radio de 5 km..."
+
+2. Gallery Section (gallery-section.tsx):
+   - Grid Instagram-style con 8 fotos (burgers + ingredientes cutouts)
+   - 2 items con span col-2 row-2 (featured)
+   - mix-blend-mode: multiply para cutouts
+   - Hover overlay con caption, likes, comments (iconos Heart + MessageCircle)
+   - Sticker "@CARNEVIVA", headline "SIGUE LA COCCIÓN" con strokes
+   - Botón "Síguenos" con Instagram icon
+   - Stats bar: 12.4K seguidores, 847 posts, 94K likes
+   - VLM confirma: "galería de fotos estilo Instagram con burgers, botón Síguenos"
+
+3. Page.tsx: añadido GallerySection (entre Testimonials y OrderTracker) y FAQSection (entre OrderTracker y Newsletter)
+
+Verificación con agent-browser:
+- ✓ Gallery: grid Instagram con cutouts, hover overlay, botón Síguenos
+- ✓ FAQ: 8 preguntas numeradas, accordion expande correctamente
+- ✓ FAQ respuesta visible: "Sí, entregamos en un radio de 5 km..."
+- ✓ VLM: "premium, sin bugs"
+- ✓ Mobile responsive: sin errores
+- ✓ Lint limpio
+
+Stage Summary:
+- 1 bug fix definitivo (formatCurrency re-export en @/lib/utils)
+- 2 features nuevas: FAQ con accordion, Gallery Instagram-style
+- Estética premium confirmada por VLM
+- Sitio 100% funcional end-to-end
+- 14 secciones ahora: Hero, Stats, Manifesto, Menu, Ingredients, ComboBuilder, Promos, Locations (mapa), Reservation, Testimonials (form), Gallery, OrderTracker, FAQ, Newsletter, Footer
+- 3 floating actions: BackToTop, WhatsApp, Cart
+
+Unresolved issues / risks:
+- Reveal components aún no aplicados ampliamente a headlines
+- texture-grain.png sin uso
+- Próxima fase sugerida: aplicar Reveal animations a headlines, agregar página de blog/recetas, sistema de cuentas de usuario con login, animaciones de parallax en hero, integración con Google Reviews API.

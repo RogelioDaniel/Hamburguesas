@@ -9,7 +9,9 @@ import { PromosSection } from "@/components/site/promos-section";
 import { Locations } from "@/components/site/locations";
 import { Reservation } from "@/components/site/reservation";
 import { Testimonials } from "@/components/site/testimonials";
+import { GallerySection } from "@/components/site/gallery-section";
 import { OrderTracker } from "@/components/site/order-tracker";
+import { FAQSection } from "@/components/site/faq-section";
 import { Newsletter } from "@/components/site/newsletter";
 import { Footer } from "@/components/site/footer";
 import { CartSheet } from "@/components/site/cart-sheet";
@@ -33,7 +35,9 @@ export default function Home() {
         <Locations />
         <Reservation />
         <Testimonials />
+        <GallerySection />
         <OrderTracker />
+        <FAQSection />
         <Newsletter />
       </main>
       <Footer />
