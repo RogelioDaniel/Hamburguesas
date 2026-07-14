@@ -356,3 +356,62 @@ Unresolved issues / risks:
 - texture-grain.png sigue con look carbón (no se usa en el nuevo look crema, se podría eliminar)
 - Reveal components creados pero no aplicados ampliamente todavía
 - Próxima fase sugerida: aplicar Reveal/RevealWords a todas las secciones, agregar mapa interactivo embebido en locations, integración WhatsApp para pedidos, contador de carrito animado con bounce, más micro-interacciones en hover de cards.
+
+---
+Task ID: CRON-REVIEW-3
+Agent: main (cron webDevReview)
+Task: QA + agregar mapa interactivo + WhatsApp ordering + contador animado + micro-interacciones
+
+Work Log:
+- Leí worklog.md (secciones CRON-REVIEW-1, IMG-REGEN-2, CRON-REVIEW-2) para entender estado.
+- QA con agent-browser + VLM: página completa analizada. VLM confirma "premium, sin bugs visibles". Flujo golden path verificado: dialog abre, extras calculan, checkout genera código (CV-2026-82759), mobile responsive OK.
+
+Nuevas features agregadas:
+
+1. Mapa interactivo embebido en Locations (OpenStreetMap, sin API key):
+   - Iframe con OpenStreetMap embed para cada sucursal
+   - Marker en la ubicación exacta (lat/lng)
+   - Bounding box calculado dinámicamente (±0.01 lng, ±0.008 lat)
+   - Actualiza al cambiar de sucursal
+   - VLM confirma: "se ve mapa de OpenStreetMap con marcador verde, se ve bien"
+
+2. WhatsApp Ordering (whatsapp-button.tsx):
+   - Botón flotante verde (#25D366) abajo izquierda, con icono MessageCircle
+   - Badge con número de artículos en el carrito
+   - Modal con resumen del pedido (items + total)
+   - Genera mensaje de WhatsApp con el pedido armado (items, extras, cantidades, total)
+   - Link wa.me con número de Roma Norte + mensaje encoded
+   - Estados: carrito vacío ("Iniciar conversación") vs con items ("Enviar pedido")
+   - Animación spring en modal, backdrop blur
+   - Verificado: con 1× La Toreada $219 → "TU PEDIDO (1 ARTÍCULOS) Total $219 Enviar pedido"
+
+3. Contador de carrito animado (navbar):
+   - Badge con AnimatePresence + motion.span
+   - Animación spring (scale 0→1, rotate -180°→0°) cuando cambia el count
+   - Key dinámico para re-animar en cada cambio
+
+4. Mejoras de styling:
+   - Navbar: import de AnimatePresence para animación del badge
+   - WhatsApp button con shadow verde custom y hover scale
+
+Verificación con agent-browser:
+- ✓ Mapa OpenStreetMap visible en locations con marker
+- ✓ WhatsApp button abre modal con resumen del pedido
+- ✓ WhatsApp genera mensaje correcto con items y total
+- ✓ Contador de carrito animado (spring bounce)
+- ✓ Checkout end-to-end: código CV-2026-82759
+- ✓ Mobile responsive (iPhone 14): sin errores
+- ✓ VLM: "premium, sin bugs visibles"
+- ✓ Lint limpio
+
+Stage Summary:
+- 3 features nuevas: mapa interactivo, WhatsApp ordering, contador animado
+- Estética premium confirmada por VLM
+- Sitio 100% funcional end-to-end
+- 10 secciones: Hero, Manifesto, Menu, Ingredients, ComboBuilder, Promos, Locations (con mapa), Reservation, Testimonials (con form), Newsletter, Footer
+- 3 floating actions: BackToTop, WhatsApp, Cart
+
+Unresolved issues / risks:
+- Reveal components (creados en CRON-REVIEW-2) aún no aplicados ampliamente a secciones
+- texture-grain.png sin uso (podría eliminarse)
+- Próxima fase sugerida: aplicar Reveal/RevealWords a headlines de todas las secciones, agregar página de pedido rastreador (order tracking), sistema de cuentas de usuario, más micro-animaciones de scroll parallax, galería de Instagram feed.

@@ -201,6 +201,16 @@ export function Locations() {
                         Reservar aquí
                       </a>
                     </div>
+
+                    {/* Interactive map */}
+                    <div className="mt-4 overflow-hidden rounded-xl border-2 border-ink/15">
+                      <iframe
+                        title={`Mapa de ${activeLoc.name}`}
+                        src={`https://www.openstreetmap.org/export/embed.html?bbox=${activeLoc.lng - 0.01}%2C${activeLoc.lat - 0.008}%2C${activeLoc.lng + 0.01}%2C${activeLoc.lat + 0.008}&layer=mapnik&marker=${activeLoc.lat}%2C${activeLoc.lng}`}
+                        className="h-48 w-full"
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                 </motion.div>
               )}
