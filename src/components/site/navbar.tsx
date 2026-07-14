@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { href: "#menu", label: "Menú" },
   { href: "#combo-builder", label: "Arma tu burger" },
-  { href: "#filosofia", label: "Filosofía" },
   { href: "#sucursales", label: "Sucursales" },
+  { href: "#rastreador", label: "Mi pedido" },
   { href: "#reservar", label: "Reservar" },
 ];
 

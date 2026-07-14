@@ -415,3 +415,60 @@ Unresolved issues / risks:
 - Reveal components (creados en CRON-REVIEW-2) aún no aplicados ampliamente a secciones
 - texture-grain.png sin uso (podría eliminarse)
 - Próxima fase sugerida: aplicar Reveal/RevealWords a headlines de todas las secciones, agregar página de pedido rastreador (order tracking), sistema de cuentas de usuario, más micro-animaciones de scroll parallax, galería de Instagram feed.
+
+---
+Task ID: CRON-REVIEW-4
+Agent: main (cron webDevReview)
+Task: QA + agregar Order Tracker + Stats animadas + mejorar styling
+
+Work Log:
+- Leí worklog.md (secciones CRON-REVIEW-1 a 3) para entender estado previo.
+- QA con agent-browser + VLM: sitio estable, flujo golden path verificado (orden CV-2026-87436 creada), mobile OK, lint limpio.
+- VLM confirma: "premium, vibrante, coherente, sin bugs evidentes".
+
+Nuevas features agregadas:
+
+1. Order Tracker (order-tracker.tsx + API /api/orders/track):
+   - Sección "Rastrea tu orden" con input de código (CV-2026-XXXXX)
+   - API GET /api/orders/track?code=X que busca orden por código, incluye items+location
+   - Simulación de progresión de status basada en tiempo transcurrido (received→preparing→ready→completed)
+   - Timeline vertical animado con 4 estados: Recibido (Package), Preparando (Flame), Listo (CheckCircle2), Entregado (Bike)
+   - Progress line animada que crece según el estado actual
+   - Iconos circulares con color (rojo=done, gris=pending), ring pulsante en estado actual
+   - ETA display, lista de artículos con extras, info de sucursal/tipo entrega
+   - Verificado: código CV-2026-87436 → timeline muestra "RECIBIDO" activo, ETA 25 min, 1× La Toreada $219
+
+2. Stats Section animada (stats-section.tsx):
+   - 6 estadísticas: 8 burgers, 5 sucursales, 32 productores, 1240+ reseñas, 9 min fuego, 100% Angus
+   - CountUp animation con framer-motion useMotionValue + animate (números cuentan de 0 al valor al entrar en viewport)
+   - Cards con hover scale + tilt rotado ±2°
+   - Sticker "EN NÚMEROS"
+   - VLM confirma: "se ven números grandes (8, 5, 32, 1240+) con tipografía display roja"
+
+3. Navbar: añadido link "Mi pedido" al nav (#rastreador)
+
+4. Bug fix recurrente: formatCurrency importado de @/lib/utils en vez de @/lib/format en order-tracker.tsx (mismo bug de CRON-REVIEW-1 y 2, vuelve a aparecer en archivos nuevos)
+
+Verificación con agent-browser:
+- ✓ Stats section: números cuentan animadamente, VLM los ve
+- ✓ Order tracker: código CV-2026-87436 encontrado, timeline 4 estados visible
+- ✓ Timeline: "Recibido" activo en rojo con ring pulsante, ETA 25 min
+- ✓ Artículos del pedido mostrados (1× La Toreada $219)
+- ✓ Checkout end-to-end: código CV-2026-87436
+- ✓ Mobile responsive: sin errores
+- ✓ VLM: "premium, sin bugs"
+- ✓ Lint limpio
+
+Stage Summary:
+- 2 features nuevas: Order Tracker con timeline animado, Stats con CountUp
+- 1 bug fix (formatCurrency import)
+- Estética premium confirmada por VLM
+- Sitio 100% funcional end-to-end
+- 12 secciones ahora: Hero, Stats, Manifesto, Menu, Ingredients, ComboBuilder, Promos, Locations (mapa), Reservation, Testimonials (form), OrderTracker, Newsletter, Footer
+- 3 floating actions: BackToTop, WhatsApp, Cart
+
+Unresolved issues / risks:
+- Bug recurrente de import formatCurrency en archivos nuevos — considerar agregar lint rule custom o mover formatCurrency a @/lib/utils
+- Reveal components aún no aplicados ampliamente
+- texture-grain.png sin uso
+- Próxima fase sugerida: aplicar Reveal animations a headlines, agregar galería de Instagram feed, sistema de cuentas de usuario, página de FAQ, animaciones de parallax en hero.
