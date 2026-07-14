@@ -3,12 +3,14 @@ import { Hero } from "@/components/site/hero";
 import { Manifesto } from "@/components/site/manifesto";
 import { MenuSection } from "@/components/site/menu-section";
 import { Ingredients } from "@/components/site/ingredients";
+import { PromosSection } from "@/components/site/promos-section";
 import { Locations } from "@/components/site/locations";
 import { Reservation } from "@/components/site/reservation";
 import { Testimonials } from "@/components/site/testimonials";
 import { Newsletter } from "@/components/site/newsletter";
 import { Footer } from "@/components/site/footer";
 import { CartSheet } from "@/components/site/cart-sheet";
+import { BackToTop } from "@/components/site/back-to-top";
 
 export default function Home() {
   return (
@@ -19,6 +21,7 @@ export default function Home() {
         <Manifesto />
         <MenuSection />
         <Ingredients />
+        <PromosSection />
         <Locations />
         <Reservation />
         <Testimonials />
@@ -26,6 +29,7 @@ export default function Home() {
       </main>
       <Footer />
       <CartSheet />
+      <BackToTop />
     </div>
   );
 }

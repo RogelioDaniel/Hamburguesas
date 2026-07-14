@@ -4,6 +4,7 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 import { Sticker, JellyWave } from "./primitives";
+import { ReviewForm } from "./review-form";
 
 interface Review {
   id: string;
@@ -14,16 +15,29 @@ interface Review {
   createdAt: string;
 }
 
+interface Burger {
+  id: string;
+  name: string;
+}
+
 export function Testimonials() {
   const [reviews, setReviews] = React.useState<Review[]>([]);
+  const [burgers, setBurgers] = React.useState<Burger[]>([]);
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
     (async () => {
       try {
-        const res = await fetch("/api/reviews", { cache: "no-store" });
-        const data = await res.json();
-        if (data.reviews) setReviews(data.reviews);
+        const [revRes, burgRes] = await Promise.all([
+          fetch("/api/reviews", { cache: "no-store" }),
+          fetch("/api/burgers", { cache: "no-store" }),
+        ]);
+        const revData = await revRes.json();
+        const burgData = await burgRes.json();
+        if (revData.reviews) setReviews(revData.reviews);
+        if (burgData.burgers) {
+          setBurgers(burgData.burgers.map((b: Burger) => ({ id: b.id, name: b.name })));
+        }
       } catch (e) {
         console.error(e);
       } finally {
@@ -68,40 +82,52 @@ export function Testimonials() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {reviews.slice(0, 9).map((r, i) => (
-              <motion.figure
-                key={r.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.4) }}
-                className="relative flex flex-col rounded-2xl border-2 border-ink/15 bg-white/50 p-6"
-                style={{ transform: `rotate(${i % 2 === 0 ? -1.5 : 1.5}deg)` }}
-              >
-                <Quote className="absolute right-5 top-5 h-10 w-10 text-blood/15" />
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star
-                      key={idx}
-                      className={idx < r.rating ? "h-4 w-4 fill-mustard-dark text-mustard-dark" : "h-4 w-4 text-ink/20"}
-                    />
-                  ))}
-                </div>
-                <blockquote className="mt-4 flex-1 text-body text-ink/85">
-                  &ldquo;{r.comment}&rdquo;
-                </blockquote>
-                <figcaption className="mt-5 flex items-center gap-3 border-t-2 border-ink/10 pt-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blood font-display text-lg text-cream">
-                    {r.name.charAt(0)}
-                  </div>
-                  <div>
-                    <div className="font-bold">{r.name}</div>
-                    <div className="text-xs uppercase tracking-wide text-ink/50">Comensal verificado</div>
-                  </div>
-                </figcaption>
-              </motion.figure>
-            ))}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Reviews grid */}
+            <div className="lg:col-span-8">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {reviews.slice(0, 8).map((r, i) => (
+                  <motion.figure
+                    key={r.id}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.4) }}
+                    className="relative flex flex-col rounded-2xl border-2 border-ink/15 bg-white/50 p-6"
+                    style={{ transform: `rotate(${i % 2 === 0 ? -1.5 : 1.5}deg)` }}
+                  >
+                    <Quote className="absolute right-5 top-5 h-10 w-10 text-blood/15" />
+                    <div className="flex items-center gap-1">
+                      {Array.from({ length: 5 }).map((_, idx) => (
+                        <Star
+                          key={idx}
+                          className={idx < r.rating ? "h-4 w-4 fill-mustard-dark text-mustard-dark" : "h-4 w-4 text-ink/20"}
+                        />
+                      ))}
+                    </div>
+                    <blockquote className="mt-4 flex-1 text-body-lg text-ink/85">
+                      &ldquo;{r.comment}&rdquo;
+                    </blockquote>
+                    <figcaption className="mt-5 flex items-center gap-3 border-t-2 border-ink/10 pt-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blood font-display text-lg text-cream">
+                        {r.name.charAt(0)}
+                      </div>
+                      <div>
+                        <div className="font-bold">{r.name}</div>
+                        <div className="text-xs uppercase tracking-wide text-ink/50">Comensal verificado</div>
+                      </div>
+                    </figcaption>
+                  </motion.figure>
+                ))}
+              </div>
+            </div>
+
+            {/* Review form */}
+            <div className="lg:col-span-4">
+              <div className="sticky top-24">
+                <ReviewForm burgers={burgers} />
+              </div>
+            </div>
           </div>
         )}
       </div>

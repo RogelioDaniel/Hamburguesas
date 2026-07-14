@@ -201,3 +201,63 @@ Diferencias vs v1:
 - Botones: pills → SVG blob orgánicos
 - Sombras: shadow-2xl suaves → drop-shadow pegada en cutouts, sin sombras en cards
 - Tono: serio/lujoso → juguetón/vibrante/retro
+
+---
+Task ID: CRON-REVIEW-1
+Agent: main (cron webDevReview)
+Task: QA con agent-browser + fix bugs críticos + mejorar styling + agregar features
+
+Work Log:
+- Leí worklog.md completo para entender estado: sitio rediseñado con look cravburgers (crema, Mouse Memoirs + Modak, strokes blancos, color blocking).
+- QA con agent-browser: abrí página, tomé screenshots, analicé con VLM (z-ai vision).
+- BUG CRÍTICO ENCONTRADO: las utilidades CSS custom (text-blood, stroke-white-lg, h-hero, font-display, bg-cream, etc.) NO se estaban aplicando. bodyBg era #EFE6D2 (incorrecto) en vez de #F5E3CD. h1 tenía fontSize 16px en vez de ~288px. Sin strokes visibles.
+- Causa: Tailwind v4 con @theme inline + @layer utilities no generaba las utilidades custom correctamente. Las variables CSS estaban vacías en runtime.
+- FIX: Reescribí globals.css usando @theme (no inline) con valores directos (#F5E3CD en vez de var(--beige)) y @utility (API nueva de Tailwind v4) en vez de @layer utilities para todas las utilidades custom (stroke-white-*, cutout, h-hero, h-section, photo-card, etc.).
+- Verificado tras fix: bodyBg rgb(245,227,205) = #F5E3CD ✓, h1Color rgb(249,24,20) = rojo ✓, h1Font Modak ✓, h1Stroke 14px rgb(255,255,255) ✓, h1Size 288px ✓.
+
+- BUG 2: Nav links duplicados en accessibility tree ("FILOSOFÍA FILOSOFÍA") por efecto mask-reveal hover con dos spans.
+- FIX: Añadí aria-hidden="true" al span duplicado y aria-label al <a>.
+
+- BUG 3: Click en burger card no abría dialog de detalle. El BurgerDetailDialog NO estaba renderizado en menu-section (se perdió en rediseño). Además import incorrecto en burger-detail-dialog (spiceLabel etc de @/lib/utils en vez de @/lib/format).
+- FIX: Añadí <BurgerDetailDialog> al final de menu-section. Corregí imports. Añadí botón "Ver detalles" (Eye icon) explícito en card además del onClick del article.
+
+Nuevas features agregadas:
+1. Sección de Promociones del Día (promos-section.tsx): sección negra (bg-ink) con glow accents, 3 cards de promos con código copiable (clipboard API + toast), stickers rotados, discount badge. Carga desde /api/promo.
+2. Sistema de Favoritos (store/favorites.ts con Zustand + persist localStorage): botón corazón en cada burger card, toggle, toast de confirmación, icono fill cuando es favorito.
+3. Form de Reseñas (review-form.tsx): integrado en sección Testimonials, permite a usuarios dejar reseña con rating interactivo (5 estrellas hover), selección de burger, nombre, comentario. POST a /api/reviews, recálculo automático de rating. Estado de éxito con sticker.
+4. Back to Top button (back-to-top.tsx): botón flotante que aparece tras scroll >800px, animación spring con rotate, scroll suave al inicio.
+5. Scroll indicator en hero: animación de mouse/scroll con dot animado.
+
+Mejoras de styling:
+- Scroll indicator animado en hero (mouse con dot bouncing).
+- Botón "Ver detalles" (Eye icon) en burger cards.
+- Favorite button (Heart) en burger cards con estado visual.
+- Promos section con glow accents y cards tilt rotadas.
+- Review form con rating interactivo de estrellas.
+- Back to top con animación spring.
+- Mejor jerarquía visual en testimonials (grid + form sidebar sticky).
+
+Verificación con agent-browser (golden path completo):
+- ✓ CSS aplica correctamente: paleta crema, tipografía Modak/Mouse Memoirs, strokes blancos visibles
+- ✓ VLM confirma: "Strokes visibles, color blocking fuerte, tipografía cartoon, se parece a cravburgers"
+- ✓ Click en "Ver detalles" → dialog se abre con ingredientes + extras
+- ✓ Añadir extra (queso +$35) → total $254 correcto
+- ✓ Añadir al carrito → toast "1 × La Toreada añadida $254"
+- ✓ Favoritos: click corazón → botón cambia a "Quitar de favoritos"
+- ✓ Promos section: 3 códigos copiables, click → toast "Código BIENVENIDA10 copiado"
+- ✓ Review form: fill nombre + burger + comentario → "¡Gracias por tu reseña!" publicada
+- ✓ Mobile responsive (iPhone 14): sin errores
+- ✓ Lint limpio
+- ✓ Sin errores de runtime
+
+Stage Summary:
+- Bug crítico de CSS resuelto (Tailwind v4 @theme + @utility)
+- 3 bugs de UX/arquitectura resueltos (nav a11y, burger dialog, imports)
+- 5 features nuevas agregadas (promos, favoritos, review form, back-to-top, scroll indicator)
+- Estética cravburgers confirmada por VLM
+- Sitio 100% funcional end-to-end verificado
+
+Unresolved issues / risks:
+- texture-grain.png y chef-portrait.png siguen con look oscuro (no se regeneraron al look crema) — podrían necesitar regeneración.
+- ambient-*.png (3 imágenes) también con look oscuro — se usan en locations pero con mix-blend multiply que las aclara.
+- Próxima fase sugerida: regenerar imágenes ambientales al look luminoso, agregar combo builder, mapa interactivo embebido, integración WhatsApp, más micro-animaciones de scroll reveal con IntersectionObserver.

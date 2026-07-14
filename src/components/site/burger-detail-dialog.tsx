@@ -11,7 +11,8 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { cn, formatCurrency, spiceLabel, spiceDots, categoryLabel } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { formatCurrency, spiceLabel, spiceDots, categoryLabel } from "@/lib/format";
 import { useCart } from "@/store/cart";
 import { toast } from "sonner";
 import { Sticker } from "./primitives";

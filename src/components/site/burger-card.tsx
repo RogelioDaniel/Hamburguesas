@@ -3,9 +3,11 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Heart, Flame, Star, Plus, Eye } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatCurrency, spiceDots } from "@/lib/format";
 import { useCart } from "@/store/cart";
+import { useFavorites } from "@/store/favorites";
 import { toast } from "sonner";
 import { Sticker } from "./primitives";
 
@@ -39,7 +41,19 @@ interface BurgerCardProps {
 
 export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
   const add = useCart((s) => s.add);
+  const favIds = useFavorites((s) => s.ids);
+  const toggleFav = useFavorites((s) => s.toggle);
+  const isFav = favIds.includes(burger.id);
   const [imgLoaded, setImgLoaded] = React.useState(false);
+
+  const handleFav = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    toggleFav(burger.id);
+    toast.success(
+      isFav ? `${burger.name} quitada de favoritos` : `${burger.name} añadida a favoritos`,
+      { description: isFav ? undefined : "Encuéntrala con el corazón ♥" }
+    );
+  };
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -65,12 +79,12 @@ export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.3) }}
-      onClick={() => onOpen(burger)}
       className="group relative cursor-pointer bg-cream"
-      style={{ transform: `rotate(${tilt}deg)` }}
+      data-tilt={tilt}
+      onClick={() => onOpen(burger)}
     >
       {/* Image with cutout multiply effect */}
-      <div className="relative aspect-square overflow-hidden bg-cream">
+      <div className="relative aspect-square overflow-hidden bg-cream transition-transform duration-500 group-hover:scale-[1.02]">
         {!imgLoaded && (
           <div className="absolute inset-0 animate-pulse bg-mustard/20" />
         )}
@@ -103,12 +117,29 @@ export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
 
       {/* Spice sticker */}
       {burger.spiceLevel > 0 && (
-        <div className="absolute right-2 top-2 z-10">
+        <div className="absolute bottom-2 right-2 z-10">
           <Sticker rotate={7} variant="red" className="text-sm">
             {spiceDots(burger.spiceLevel)}
           </Sticker>
         </div>
       )}
+
+      {/* Favorite button */}
+      <button
+        type="button"
+        data-no-open
+        onClick={handleFav}
+        aria-label={isFav ? `Quitar ${burger.name} de favoritos` : `Añadir ${burger.name} a favoritos`}
+        aria-pressed={isFav}
+        className="absolute right-2 top-2 z-40 flex h-9 w-9 items-center justify-center rounded-full bg-cream/90 backdrop-blur transition-all hover:scale-110 active:scale-90"
+      >
+        <Heart
+          className={cn(
+            "h-4 w-4 transition-all",
+            isFav ? "fill-blood text-blood scale-110" : "text-ink/50"
+          )}
+        />
+      </button>
 
       {/* Body */}
       <div className="px-2 pt-3 pb-4">
@@ -131,14 +162,27 @@ export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
           <span className="font-mono">{burger.weight} g</span>
         </div>
 
-        {/* Quick add */}
-        <button
-          onClick={handleQuickAdd}
-          aria-label={`Añadir ${burger.name}`}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-blood py-2 text-sm font-bold uppercase text-cream transition-all hover:bg-ink active:scale-95"
-        >
-          + Añadir
-        </button>
+        {/* Actions */}
+        <div className="relative z-30 mt-3 flex gap-2">
+          <button
+            type="button"
+            data-no-open
+            onClick={handleQuickAdd}
+            aria-label={`Añadir ${burger.name} al carrito`}
+            className="flex flex-1 items-center justify-center gap-1 rounded-full bg-blood py-2 text-sm font-bold uppercase text-cream transition-all hover:bg-ink hover:scale-[1.02] active:scale-95"
+          >
+            <Plus className="h-4 w-4" strokeWidth={2.5} />
+            Añadir
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpen(burger)}
+            aria-label={`Ver detalles de ${burger.name}`}
+            className="flex items-center justify-center rounded-full border-2 border-ink/20 px-3 py-2 text-sm font-bold uppercase text-ink transition-all hover:border-blood hover:text-blood active:scale-95"
+          >
+            <Eye className="h-4 w-4" />
+          </button>
+        </div>
       </div>
     </motion.article>
   );

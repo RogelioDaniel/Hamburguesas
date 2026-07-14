@@ -109,6 +109,23 @@ export function Hero() {
         </motion.div>
       </div>
 
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="pointer-events-none absolute bottom-20 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
+      >
+        <span className="text-[10px] uppercase tracking-[0.3em] text-ink/40">Scroll</span>
+        <div className="relative h-12 w-6 rounded-full border-2 border-ink/30">
+          <motion.div
+            animate={{ y: [4, 16, 4] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute left-1/2 top-1 h-2 w-1 -translate-x-1/2 rounded-full bg-blood"
+          />
+        </div>
+      </motion.div>
+
       {/* Bottom marquee */}
       <div className="relative border-y-2 border-ink/10 bg-cream py-3 overflow-hidden">
         <div className="flex w-max animate-marquee-x">

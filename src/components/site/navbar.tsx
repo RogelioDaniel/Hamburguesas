@@ -82,11 +82,12 @@ export function Navbar() {
               key={l.href}
               href={l.href}
               className="group relative overflow-hidden px-3 py-2 text-sm uppercase tracking-wide text-ink"
+              aria-label={l.label}
             >
               <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                 {l.label}
               </span>
-              <span className="absolute inset-0 block translate-y-full px-3 py-2 transition-transform duration-300 group-hover:translate-y-0">
+              <span aria-hidden="true" className="absolute inset-0 block translate-y-full px-3 py-2 transition-transform duration-300 group-hover:translate-y-0">
                 {l.label}
               </span>
             </a>

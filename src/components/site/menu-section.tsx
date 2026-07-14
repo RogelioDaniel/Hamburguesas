@@ -188,6 +188,8 @@ export function MenuSection() {
           </>
         )}
       </div>
+
+      <BurgerDetailDialog burger={selected} open={open} onOpenChange={setOpen} />
     </section>
   );
 }
