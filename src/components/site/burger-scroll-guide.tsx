@@ -1,18 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@/lib/utils";
-
 const GUIDE_LAYERS = [
-  { step: 1, label: "Lechuga", className: "bg-[#72aa35]" },
-  { step: 2, label: "Jitomate", className: "bg-blood" },
-  { step: 3, label: "Queso", className: "bg-mustard" },
-  { step: 4, label: "Carne", className: "bg-[#5a2e1b]" },
-  { step: 5, label: "Queso", className: "bg-mustard-dark" },
-  { step: 6, label: "Cebolla", className: "bg-[#d9a3c5]" },
-  { step: 7, label: "Lechuga", className: "bg-[#9fc84a]" },
-  { step: 8, label: "Salsa", className: "bg-[#f47d68]" },
-  { step: 9, label: "Queso", className: "bg-mustard" },
+  { step: 1, label: "Lechuga", color: "#72aa35" },
+  { step: 2, label: "Jitomate", color: "#f91814" },
+  { step: 3, label: "Queso", color: "#ffd750" },
+  { step: 4, label: "Carne", color: "#5a2e1b" },
+  { step: 5, label: "Queso", color: "#f4a804" },
+  { step: 6, label: "Cebolla", color: "#d9a3c5" },
+  { step: 7, label: "Lechuga", color: "#9fc84a" },
+  { step: 8, label: "Salsa", color: "#f47d68" },
+  { step: 9, label: "Queso", color: "#ffd750" },
 ];
 
 export function BurgerScrollGuide() {
@@ -46,26 +44,36 @@ export function BurgerScrollGuide() {
       role="img"
       aria-label={`Recorrido por la hamburguesa, capa ${activeStep} de ${GUIDE_LAYERS.length}`}
     >
-      <span className="mb-2 rounded-full bg-cream/90 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-ink shadow-sm">
-        Tu burger
+      <span className="mini-mascot-label">
+        Tu guía
       </span>
-      <div className="flex w-14 flex-col items-center gap-1 rounded-[2rem] border-2 border-ink/20 bg-cream/85 px-2 py-3 shadow-lg backdrop-blur">
-        <span className="h-3 w-10 rounded-t-full bg-[#e5a64a]" aria-hidden="true" />
-        {GUIDE_LAYERS.map((layer) => (
-          <span
-            key={layer.step}
-            title={layer.label}
-            className={cn(
-              "block h-2 rounded-full border border-ink/20 transition-[width,transform,opacity] duration-300",
-              layer.className,
-              activeStep === layer.step
-                ? "w-11 scale-y-125 opacity-100"
-                : "w-9 opacity-55"
-            )}
-            aria-hidden="true"
-          />
-        ))}
-        <span className="h-3 w-10 rounded-b-full bg-[#d99843]" aria-hidden="true" />
+      <div key={activeStep} className="mini-burger-mascot">
+        <svg viewBox="0 0 110 170" aria-hidden="true">
+          <path d="M24 72 C7 68 4 55 12 47 M86 72 C103 68 106 55 98 47" fill="none" stroke="#1b1b1b" strokeWidth="7" strokeLinecap="round" />
+          <path d="M12 47 C4 42 7 31 15 33 C18 24 28 29 25 38Z M98 47 C106 42 103 31 95 33 C92 24 82 29 85 38Z" fill="#fff" stroke="#1b1b1b" strokeWidth="5" strokeLinejoin="round" />
+          <path d="M18 52 C20 21 36 10 55 10 C74 10 90 21 92 52Z" fill="#efb454" stroke="#1b1b1b" strokeWidth="7" strokeLinejoin="round" />
+          <ellipse cx="44" cy="37" rx="7" ry="9" fill="#fff" stroke="#1b1b1b" strokeWidth="4" />
+          <ellipse cx="66" cy="37" rx="7" ry="9" fill="#fff" stroke="#1b1b1b" strokeWidth="4" />
+          <circle cx="46" cy="39" r="3" fill="#1b1b1b" />
+          <circle cx="68" cy="39" r="3" fill="#1b1b1b" />
+          <path d="M48 49 Q55 56 62 49" fill="none" stroke="#1b1b1b" strokeWidth="4" strokeLinecap="round" />
+          {GUIDE_LAYERS.map((layer, index) => (
+            <rect
+              key={layer.step}
+              x={activeStep === layer.step ? 13 : 18}
+              y={58 + index * 9}
+              width={activeStep === layer.step ? 84 : 74}
+              height={activeStep === layer.step ? 9 : 7}
+              rx="5"
+              fill={layer.color}
+              stroke="#1b1b1b"
+              strokeWidth={activeStep === layer.step ? 4 : 2.5}
+              className={activeStep === layer.step ? "mini-burger-active-layer" : undefined}
+            />
+          ))}
+          <path d="M17 143 C21 159 36 164 55 164 C74 164 89 159 93 143Z" fill="#d9913d" stroke="#1b1b1b" strokeWidth="7" strokeLinejoin="round" />
+        </svg>
+        <span>Capa {activeStep}: {GUIDE_LAYERS[activeStep - 1]?.label}</span>
       </div>
     </div>
   );

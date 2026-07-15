@@ -539,12 +539,24 @@
   animation: cartoon-layer-land 820ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-.cartoon-burger-svg[data-active="true"] .cartoon-layer-bottom { animation-delay: 420ms; }
-.cartoon-burger-svg[data-active="true"] .cartoon-layer-patty { animation-delay: 540ms; }
-.cartoon-burger-svg[data-active="true"] .cartoon-layer-cheese { animation-delay: 660ms; }
-.cartoon-burger-svg[data-active="true"] .cartoon-layer-tomato { animation-delay: 780ms; }
-.cartoon-burger-svg[data-active="true"] .cartoon-layer-lettuce { animation-delay: 900ms; }
-.cartoon-burger-svg[data-active="true"] .cartoon-layer-top { animation-delay: 1020ms; }
+.cartoon-burger-svg[data-active="true"][data-leaving="false"] .cartoon-layer-bottom {
+  animation: cartoon-layer-land 820ms 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both, cartoon-layer-jostle 1.65s 2.9s ease-in-out infinite;
+}
+.cartoon-burger-svg[data-active="true"][data-leaving="false"] .cartoon-layer-patty {
+  animation: cartoon-layer-land 820ms 540ms cubic-bezier(0.34, 1.56, 0.64, 1) both, cartoon-layer-jostle 1.65s 3.02s ease-in-out infinite reverse;
+}
+.cartoon-burger-svg[data-active="true"][data-leaving="false"] .cartoon-layer-cheese {
+  animation: cartoon-layer-land 820ms 660ms cubic-bezier(0.34, 1.56, 0.64, 1) both, cartoon-layer-jostle 1.65s 3.14s ease-in-out infinite;
+}
+.cartoon-burger-svg[data-active="true"][data-leaving="false"] .cartoon-layer-tomato {
+  animation: cartoon-layer-land 820ms 780ms cubic-bezier(0.34, 1.56, 0.64, 1) both, cartoon-layer-jostle 1.65s 3.08s ease-in-out infinite reverse;
+}
+.cartoon-burger-svg[data-active="true"][data-leaving="false"] .cartoon-layer-lettuce {
+  animation: cartoon-layer-land 820ms 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both, cartoon-layer-jostle 1.65s 3.2s ease-in-out infinite;
+}
+.cartoon-burger-svg[data-active="true"][data-leaving="false"] .cartoon-layer-top {
+  animation: cartoon-layer-land 820ms 1020ms cubic-bezier(0.34, 1.56, 0.64, 1) both, cartoon-layer-jostle 1.65s 3.26s ease-in-out infinite reverse;
+}
 
 @keyframes cartoon-layer-land {
   0% { opacity: 0; transform: translateY(-105px) rotate(-7deg) scale(0.74); }
@@ -552,12 +564,18 @@
   100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
 }
 
+@keyframes cartoon-layer-jostle {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  35% { transform: translateY(-5px) rotate(-0.7deg) scale(1.01, 0.99); }
+  72% { transform: translateY(2px) rotate(0.5deg) scale(0.995, 1.015); }
+}
+
 .cartoon-burger-svg[data-active="true"] .cartoon-burger-face {
   animation: cartoon-face-arrive 380ms 1.68s ease-out both;
 }
 
 .cartoon-burger-svg[data-active="true"] .cartoon-burger-arm {
-  animation: cartoon-arm-wave 620ms 1.72s cubic-bezier(0.34, 1.56, 0.64, 1) 3 alternate both;
+  animation: cartoon-arm-wave 620ms 1.72s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate both;
 }
 
 .cartoon-burger-svg[data-active="true"] .cartoon-burger-arm-right {
@@ -568,14 +586,15 @@
   animation: cartoon-spark-pop 520ms 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) 2 alternate both;
 }
 
-.cartoon-burger-svg[data-active="true"] {
-  animation: cartoon-burger-cheer 860ms 2.75s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+.cartoon-burger-svg[data-active="true"][data-leaving="false"] {
+  animation: cartoon-burger-cheer 1.65s 2.75s ease-in-out infinite;
 }
 
 .cartoon-burger-svg[data-active="true"] .cartoon-burger-pupil {
   transform-box: fill-box;
   transform-origin: center;
-  animation: cartoon-eyes-look 1.1s 3.05s ease-in-out 2;
+  transform: translate(var(--mascot-eye-x, 0), var(--mascot-eye-y, 0));
+  transition: transform 120ms ease-out;
 }
 
 .cartoon-burger-svg[data-active="true"] .cartoon-burger-steam {
@@ -589,22 +608,69 @@
 
 @keyframes cartoon-burger-cheer {
   0%, 100% { transform: translateY(0) rotate(0) scale(1); }
-  28% { transform: translateY(-17px) rotate(-2deg) scale(1.04, 0.96); }
-  58% { transform: translateY(4px) rotate(2deg) scale(0.97, 1.05); }
-  78% { transform: translateY(-5px) rotate(-1deg) scale(1.02, 0.99); }
-}
-
-@keyframes cartoon-eyes-look {
-  0%, 100% { transform: translateX(0) scaleY(1); }
-  30% { transform: translateX(-7px) scaleY(1); }
-  55% { transform: translateX(7px) scaleY(1); }
-  75% { transform: translateX(2px) scaleY(0.18); }
+  22% { transform: translateY(-17px) rotate(-1.5deg) scale(1.035, 0.965); }
+  43% { transform: translateY(3px) rotate(1.4deg) scale(0.98, 1.04); }
+  61% { transform: translateY(-7px) rotate(-0.7deg) scale(1.015, 0.99); }
+  78% { transform: translateY(1px) rotate(0.4deg) scale(0.995, 1.01); }
 }
 
 @keyframes cartoon-steam-puff {
   0% { opacity: 0; transform: translateY(18px) scale(0.72); }
   35% { opacity: 0.86; }
   100% { opacity: 0; transform: translateY(-26px) scale(1.12); }
+}
+
+.cartoon-scared-brow,
+.cartoon-scared-mouth {
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.cartoon-happy-mouth {
+  transition: opacity 160ms ease-out;
+}
+
+.cartoon-burger-svg[data-leaving="true"] {
+  animation: none !important;
+  transform: translateY(-24px) scale(0.98);
+  transition: transform 620ms cubic-bezier(0.55, 0.02, 0.35, 1);
+}
+
+.cartoon-burger-svg[data-leaving="true"] .cartoon-layer {
+  animation: none !important;
+  opacity: 1;
+  transition: transform 760ms cubic-bezier(0.55, 0.02, 0.35, 1), opacity 420ms ease-in 300ms;
+}
+
+.cartoon-burger-svg[data-leaving="true"] .cartoon-layer-top { transform: translateY(-390px) rotate(-11deg); opacity: 0; }
+.cartoon-burger-svg[data-leaving="true"] .cartoon-layer-lettuce { transform: translateY(-322px) rotate(8deg); opacity: 0; }
+.cartoon-burger-svg[data-leaving="true"] .cartoon-layer-tomato { transform: translateY(-264px) rotate(-7deg); opacity: 0; }
+.cartoon-burger-svg[data-leaving="true"] .cartoon-layer-cheese { transform: translateY(-204px) rotate(9deg); opacity: 0; }
+.cartoon-burger-svg[data-leaving="true"] .cartoon-layer-patty { transform: translateY(-146px) rotate(-5deg); opacity: 0; }
+.cartoon-burger-svg[data-leaving="true"] .cartoon-layer-bottom { transform: translateY(-88px) rotate(4deg); opacity: 0; }
+
+.cartoon-burger-svg[data-leaving="true"] .cartoon-burger-face {
+  animation: none !important;
+  opacity: 1;
+  transform: translateY(-58px) scale(1.08);
+  transition: transform 300ms ease-out;
+}
+
+.cartoon-burger-svg[data-leaving="true"] .cartoon-happy-mouth { opacity: 0; }
+.cartoon-burger-svg[data-leaving="true"] .cartoon-scared-brow,
+.cartoon-burger-svg[data-leaving="true"] .cartoon-scared-mouth { opacity: 1; }
+
+.cartoon-burger-svg[data-leaving="true"] .cartoon-burger-arm {
+  opacity: 1;
+  animation: cartoon-scared-flail 260ms ease-in-out infinite alternate both;
+}
+
+.cartoon-burger-svg[data-leaving="true"] .cartoon-burger-steam,
+.cartoon-burger-svg[data-leaving="true"] .cartoon-comic-spark { opacity: 0; }
+
+@keyframes cartoon-scared-flail {
+  from { transform: rotate(-18deg) translateY(0); }
+  to { transform: rotate(22deg) translateY(-8px); }
 }
 
 @keyframes cartoon-face-arrive {
@@ -694,12 +760,41 @@
   height: 48px;
 }
 
-.burger-chapter-lettuce { --layer-color: #b9d96a; }
-.burger-chapter-tomato { --layer-color: #f91814; }
-.burger-chapter-cheese { --layer-color: #ffd750; }
-.burger-chapter-patty { --layer-color: #321b13; }
-.burger-chapter-onion { --layer-color: #dfadd0; }
-.burger-chapter-sauce { --layer-color: #ffc0ae; }
+.burger-chapter-lettuce {
+  --layer-color: #b9d96a;
+  background-image:
+    radial-gradient(ellipse at 10% 28%, transparent 0 22px, rgba(58, 112, 38, 0.12) 23px 26px, transparent 27px),
+    radial-gradient(ellipse at 72% 64%, transparent 0 30px, rgba(58, 112, 38, 0.1) 31px 34px, transparent 35px);
+  background-size: 260px 210px, 330px 280px;
+}
+.burger-chapter-tomato {
+  --layer-color: #f91814;
+  background-image:
+    radial-gradient(ellipse at 18% 38%, rgba(255, 225, 166, 0.16) 0 4px, transparent 5px),
+    radial-gradient(ellipse at 74% 66%, rgba(255, 225, 166, 0.13) 0 3px, transparent 4px);
+  background-size: 92px 76px, 118px 96px;
+}
+.burger-chapter-cheese {
+  --layer-color: #ffd750;
+  background-image:
+    radial-gradient(circle at 22% 30%, rgba(198, 118, 24, 0.11) 0 13px, transparent 14px),
+    radial-gradient(circle at 74% 68%, rgba(198, 118, 24, 0.09) 0 9px, transparent 10px);
+  background-size: 190px 170px, 150px 145px;
+}
+.burger-chapter-patty {
+  --layer-color: #321b13;
+  background-image: repeating-linear-gradient(-13deg, transparent 0 76px, rgba(255, 185, 88, 0.07) 77px 84px, transparent 85px 152px);
+}
+.burger-chapter-onion {
+  --layer-color: #dfadd0;
+  background-image: radial-gradient(ellipse, transparent 0 42px, rgba(255, 255, 255, 0.15) 43px 49px, transparent 50px);
+  background-size: 260px 180px;
+}
+.burger-chapter-sauce {
+  --layer-color: #ffc0ae;
+  background-image: radial-gradient(circle, rgba(249, 24, 20, 0.1) 0 7px, transparent 8px);
+  background-size: 72px 72px;
+}
 
 .burger-chapter-lettuce::before,
 .burger-chapter-lettuce::after {
@@ -751,13 +846,17 @@
   display: none;
 }
 
+.burger-chapter-cheese:has(> .burger-material-transition)::before {
+  display: none;
+}
+
 .burger-material-transition {
   position: absolute;
   z-index: 3;
   top: -82px;
   left: 0;
   width: 100%;
-  height: 142px;
+  height: 190px;
   overflow: hidden;
   pointer-events: none;
 }
@@ -787,8 +886,9 @@
 }
 
 .burger-chapter-tomato > .burger-chapter-label,
-.burger-chapter-onion > .burger-chapter-label {
-  top: 4.2rem;
+.burger-chapter-onion > .burger-chapter-label,
+.burger-chapter-cheese:has(> .burger-material-transition) > .burger-chapter-label {
+  top: 5.35rem;
 }
 
 .burger-chapter-label {
@@ -821,6 +921,58 @@
 
 .burger-scroll-guide {
   filter: drop-shadow(0 8px 15px rgba(27, 27, 27, 0.14));
+}
+
+.mini-mascot-label {
+  margin-bottom: 0.45rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff4d9;
+  padding: 0.28rem 0.6rem;
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.18);
+  font-size: 0.62rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  transform: rotate(3deg);
+}
+
+.mini-burger-mascot {
+  display: flex;
+  width: 88px;
+  flex-direction: column;
+  align-items: center;
+  border: 3px solid var(--ink);
+  border-radius: 38px 38px 24px 24px;
+  background: rgba(255, 244, 217, 0.95);
+  padding: 0.35rem 0.25rem 0.55rem;
+  box-shadow: 6px 7px 0 rgba(27, 27, 27, 0.18);
+  animation: mini-mascot-step 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+
+.mini-burger-mascot svg {
+  width: 72px;
+  height: auto;
+  overflow: visible;
+}
+
+.mini-burger-mascot > span {
+  max-width: 74px;
+  text-align: center;
+  font-size: 0.58rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.mini-burger-active-layer {
+  filter: drop-shadow(0 0 3px white);
+}
+
+@keyframes mini-mascot-step {
+  0% { transform: translateY(14px) rotate(0) scale(0.84); }
+  52% { transform: translateY(-8px) rotate(-4deg) scale(1.05, 0.96); }
+  100% { transform: translateY(0) rotate(0) scale(1); }
 }
 
 /* === MENU: a readable comic order board, not giant type on ketchup === */
@@ -902,6 +1054,113 @@
   backdrop-filter: blur(10px);
 }
 
+.stat-cartoon-card {
+  position: relative;
+  min-height: 150px;
+  border: 3px solid var(--ink);
+  border-radius: 24px 18px 26px 16px;
+  background: #eff7c9;
+  box-shadow: 6px 7px 0 rgba(27, 27, 27, 0.16);
+}
+
+.stat-cartoon-card:nth-child(even) {
+  border-radius: 17px 27px 18px 25px;
+  background: #fff4d9;
+}
+
+.stat-cartoon-card::after {
+  position: absolute;
+  top: -0.7rem;
+  right: 0.55rem;
+  content: "¡WOW!";
+  border: 2px solid white;
+  border-radius: 999px;
+  background: var(--red);
+  padding: 0.15rem 0.38rem;
+  color: white;
+  box-shadow: 2px 3px 0 var(--ink);
+  font-family: var(--font-modak), sans-serif;
+  font-size: 0.58rem;
+  transform: rotate(7deg);
+}
+
+.manifesto-photo-frame {
+  border: 4px solid var(--ink);
+  border-radius: 30px 20px 34px 24px;
+  background: #fff4d9;
+  padding: 0.65rem;
+  box-shadow: 10px 12px 0 rgba(27, 27, 27, 0.17);
+  transform: rotate(-1.2deg);
+}
+
+.manifesto-photo-frame .photo-card {
+  border-radius: 22px 14px 25px 17px;
+}
+
+.manifesto-photo-bubble {
+  position: absolute;
+  left: -1rem;
+  bottom: 1.4rem;
+  border: 3px solid white;
+  border-radius: 999px;
+  background: var(--red);
+  padding: 0.35rem 0.75rem;
+  color: white;
+  box-shadow: 4px 5px 0 var(--ink);
+  font-family: var(--font-modak), sans-serif;
+  transform: rotate(6deg);
+}
+
+.manifesto-title-wrap {
+  padding-right: clamp(0px, 8vw, 110px);
+}
+
+.manifesto-skillet {
+  position: absolute;
+  z-index: 4;
+  right: -1.5rem;
+  top: 32%;
+  width: clamp(125px, 16vw, 225px);
+  overflow: visible;
+  filter: drop-shadow(7px 8px 0 rgba(27, 27, 27, 0.16));
+}
+
+.manifesto-comic-stat {
+  border: 3px solid var(--ink);
+  border-radius: 20px 14px 22px 16px;
+  background: #fff4d9;
+  box-shadow: 5px 6px 0 rgba(27, 27, 27, 0.14);
+}
+
+.locations-comic-title {
+  max-width: 900px;
+  padding-right: clamp(70px, 10vw, 150px);
+  font-size: clamp(4.3rem, 9.5vw, 10rem);
+  line-height: 0.76;
+  filter: drop-shadow(7px 8px 0 rgba(27, 27, 27, 0.14));
+}
+
+.location-pin-mascot {
+  position: absolute;
+  z-index: 3;
+  right: -0.5rem;
+  bottom: -1rem;
+  width: clamp(90px, 11vw, 145px);
+  overflow: visible;
+  filter: drop-shadow(7px 8px 0 rgba(27, 27, 27, 0.16));
+}
+
+.location-cartoon-list,
+.location-cartoon-detail {
+  border: 4px solid var(--ink);
+  border-radius: 28px 20px 31px 18px;
+  box-shadow: 9px 10px 0 rgba(27, 27, 27, 0.17);
+}
+
+.location-cartoon-detail {
+  border-radius: 21px 31px 19px 28px;
+}
+
 /* === INGREDIENT CAST: one illustration system, generous spacing === */
 .ingredients-cartoon-section {
   background:
@@ -949,6 +1208,13 @@
   overflow: visible;
   filter: drop-shadow(8px 9px 0 rgba(27, 27, 27, 0.14));
   transform-origin: 50% 86%;
+}
+
+.ingredient-character-pupil {
+  transform: translate(var(--ingredient-eye-x, 0), var(--ingredient-eye-y, 0));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 110ms ease-out;
 }
 
 .ingredient-cartoon-card:hover .ingredient-character,
@@ -1012,6 +1278,97 @@
   padding: 1.5rem;
   box-shadow: 7px 8px 0 rgba(27, 27, 27, 0.16);
   transform: rotate(-1deg);
+}
+
+/* === RESERVATION: a cartoon order ticket with its own host === */
+.reservation-comic-title {
+  max-width: 760px;
+  font-size: clamp(4.2rem, 8.8vw, 9.2rem);
+  line-height: 0.76;
+  letter-spacing: -0.025em;
+  filter: drop-shadow(7px 8px 0 rgba(27, 27, 27, 0.14));
+}
+
+.reservation-feature {
+  width: min(100%, 450px);
+  border: 3px solid var(--ink);
+  border-radius: 18px 24px 17px 22px;
+  background: rgba(255, 244, 217, 0.82);
+  padding: 0.75rem;
+  box-shadow: 5px 6px 0 rgba(27, 27, 27, 0.13);
+}
+
+.reservation-cartoon-card {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  border-radius: 32px 22px 36px 20px;
+  background:
+    linear-gradient(90deg, transparent 0 34px, rgba(249, 24, 20, 0.12) 34px 37px, transparent 37px),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(27, 27, 27, 0.055) 35px 37px),
+    #fff4d9;
+  box-shadow: 11px 13px 0 rgba(76, 0, 22, 0.2);
+  transform: rotate(0.45deg);
+}
+
+.reservation-form-header {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin: -0.25rem 0 1.5rem;
+  border-bottom: 3px dashed rgba(27, 27, 27, 0.32);
+  padding-bottom: 1rem;
+}
+
+.reservation-mascot {
+  width: 108px;
+  overflow: visible;
+  filter: drop-shadow(5px 6px 0 rgba(27, 27, 27, 0.14));
+  animation: reservation-mascot-wave 1.4s ease-in-out infinite;
+  transform-origin: 50% 88%;
+}
+
+@keyframes reservation-mascot-wave {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  45% { transform: rotate(2deg) translateY(-5px); }
+  70% { transform: rotate(-1deg) translateY(1px); }
+}
+
+.reservation-form-header span {
+  display: inline-block;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--mustard);
+  padding: 0.25rem 0.55rem;
+  font-size: 0.65rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transform: rotate(-2deg);
+}
+
+.reservation-form-header h3 {
+  margin-top: 0.55rem;
+  color: var(--blood);
+  font-size: clamp(2rem, 3.5vw, 3.4rem);
+  line-height: 0.9;
+}
+
+.reservation-form-header p {
+  margin-top: 0.5rem;
+  color: rgba(27, 27, 27, 0.66);
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.reservation-cartoon-card input,
+.reservation-cartoon-card select,
+.reservation-cartoon-card textarea {
+  min-height: 44px;
+  border-color: rgba(27, 27, 27, 0.32) !important;
+  background: rgba(255, 255, 255, 0.58) !important;
+  box-shadow: inset 0 -3px 0 rgba(27, 27, 27, 0.07);
 }
 
 /* === FOOTER AS THE BOTTOM BUN === */
@@ -1083,7 +1440,7 @@
 
   .burger-material-transition {
     top: -58px;
-    height: 104px;
+    height: 138px;
   }
 
   .burger-material-transition > span {
@@ -1092,8 +1449,9 @@
   }
 
   .burger-chapter-tomato > .burger-chapter-label,
-  .burger-chapter-onion > .burger-chapter-label {
-    top: 3.15rem;
+  .burger-chapter-onion > .burger-chapter-label,
+  .burger-chapter-cheese:has(> .burger-material-transition) > .burger-chapter-label {
+    top: 4.4rem;
   }
 
   .menu-title-card,
@@ -1123,6 +1481,44 @@
     grid-template-rows: minmax(220px, 1fr) auto;
   }
 
+  .manifesto-title-wrap {
+    padding-right: 0;
+    padding-bottom: 5.5rem;
+  }
+
+  .manifesto-skillet {
+    right: 0;
+    top: auto;
+    bottom: -0.8rem;
+    width: 132px;
+  }
+
+  .locations-comic-title {
+    padding-right: 64px;
+    font-size: clamp(3.6rem, 17vw, 5.5rem);
+    -webkit-text-stroke-width: 5px;
+  }
+
+  .location-pin-mascot {
+    right: -0.4rem;
+    bottom: 0;
+    width: 82px;
+  }
+
+  .reservation-comic-title {
+    font-size: clamp(3.7rem, 18vw, 5.7rem);
+    -webkit-text-stroke-width: 5px;
+  }
+
+  .reservation-form-header {
+    grid-template-columns: 78px 1fr;
+    gap: 0.7rem;
+  }
+
+  .reservation-mascot {
+    width: 78px;
+  }
+
   .footer-bun-cap span {
     bottom: 0.7rem;
     letter-spacing: 0.08em;
@@ -1147,5 +1543,9 @@
   .cartoon-burger-svg .cartoon-burger-steam {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .cartoon-burger-svg .cartoon-burger-steam {
+    opacity: 0 !important;
   }
 }

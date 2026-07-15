@@ -15,8 +15,8 @@ function Face({ x = 160, y = 150 }: { x?: number; y?: number }) {
     <g className="ingredient-character-face">
       <ellipse cx={x - 18} cy={y} rx="10" ry="14" fill="#fff" stroke="#1b1b1b" strokeWidth="6" />
       <ellipse cx={x + 18} cy={y} rx="10" ry="14" fill="#fff" stroke="#1b1b1b" strokeWidth="6" />
-      <circle cx={x - 15} cy={y + 3} r="4" fill="#1b1b1b" />
-      <circle cx={x + 21} cy={y + 3} r="4" fill="#1b1b1b" />
+      <circle className="ingredient-character-pupil" cx={x - 15} cy={y + 3} r="4" fill="#1b1b1b" />
+      <circle className="ingredient-character-pupil" cx={x + 21} cy={y + 3} r="4" fill="#1b1b1b" />
       <path d={`M${x - 12} ${y + 23} Q${x} ${y + 34} ${x + 12} ${y + 23}`} fill="none" stroke="#1b1b1b" strokeWidth="6" strokeLinecap="round" />
     </g>
   );

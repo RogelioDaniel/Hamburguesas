@@ -22,6 +22,29 @@ interface Location {
   isFlagship: boolean;
 }
 
+function LocationPinMascot() {
+  return (
+    <motion.svg
+      viewBox="0 0 150 190"
+      className="location-pin-mascot"
+      initial={{ opacity: 0, scale: 0.65, rotate: 12 }}
+      whileInView={{ opacity: 1, scale: 1, rotate: [0, -5, 4, 0], y: [0, -10, 2, 0] }}
+      viewport={{ once: true, amount: 0.45 }}
+      transition={{ duration: 1.2, type: "spring", repeat: 1 }}
+      aria-hidden="true"
+    >
+      <path d="M75 12 C37 12 17 38 20 72 C24 118 75 171 75 171 C75 171 126 118 130 72 C133 38 113 12 75 12Z" fill="#f91814" stroke="#1b1b1b" strokeWidth="10" strokeLinejoin="round" />
+      <circle cx="75" cy="70" r="34" fill="#fff4d9" stroke="#1b1b1b" strokeWidth="8" />
+      <ellipse cx="63" cy="66" rx="8" ry="11" fill="#fff" stroke="#1b1b1b" strokeWidth="5" />
+      <ellipse cx="87" cy="66" rx="8" ry="11" fill="#fff" stroke="#1b1b1b" strokeWidth="5" />
+      <circle cx="66" cy="69" r="3" fill="#1b1b1b" />
+      <circle cx="90" cy="69" r="3" fill="#1b1b1b" />
+      <path d="M65 86 Q75 96 85 86" fill="none" stroke="#1b1b1b" strokeWidth="5" strokeLinecap="round" />
+      <path d="M23 79 C9 76 6 66 10 56 M127 79 C141 76 144 66 140 56" fill="none" stroke="#1b1b1b" strokeWidth="7" strokeLinecap="round" />
+    </motion.svg>
+  );
+}
+
 export function Locations() {
   const [locations, setLocations] = React.useState<Location[]>([]);
   const [active, setActive] = React.useState<string | null>(null);
@@ -51,17 +74,18 @@ export function Locations() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between">
-          <div>
+        <div className="locations-comic-header flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="relative">
             <div className="mb-4">
               <Sticker rotate={-7} variant="ink" className="text-2xl sm:text-3xl">
                 TAKE AWAY
               </Sticker>
             </div>
-            <h2 className="font-display text-cream stroke-mustard-md h-section">
+            <h2 className="locations-comic-title font-display text-blood stroke-white-md">
               <span className="block">CINCO PUNTOS</span>
               <span className="block">EN LA CAPITAL.</span>
             </h2>
+            <LocationPinMascot />
           </div>
           <p className="max-w-md text-body text-ink/85">
             De la Roma a Santa Fe. Cada sucursal tiene su propia alma, pero la misma obsesión.
@@ -78,7 +102,7 @@ export function Locations() {
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* List */}
             <div className="lg:col-span-7">
-              <ul className="divide-y-2 divide-ink/15 overflow-hidden rounded-2xl border-2 border-ink/15 bg-cream">
+              <ul className="location-cartoon-list divide-y-2 divide-ink/15 overflow-hidden bg-cream">
                 {locations.map((loc, i) => (
                   <motion.li
                     key={loc.id}
@@ -137,7 +161,7 @@ export function Locations() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="overflow-hidden rounded-2xl border-2 border-ink/15 bg-cream"
+                  className="location-cartoon-detail overflow-hidden bg-cream"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image

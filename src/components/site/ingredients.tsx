@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { IngredientCharacter, type IngredientCharacterKind } from "./ingredient-character";
 import { JellyWave, Sticker } from "./primitives";
@@ -51,12 +52,30 @@ const INGREDIENTS: Array<{
 
 export function Ingredients() {
   const reduceMotion = useReducedMotion();
+  const sectionRef = React.useRef<HTMLElement>(null);
+
+  const followPointer = (event: React.PointerEvent<HTMLElement>) => {
+    if (reduceMotion || !sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)));
+    const y = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)));
+    sectionRef.current.style.setProperty("--ingredient-eye-x", `${x * 5}px`);
+    sectionRef.current.style.setProperty("--ingredient-eye-y", `${y * 4}px`);
+  };
+
+  const resetPointer = () => {
+    sectionRef.current?.style.setProperty("--ingredient-eye-x", "0px");
+    sectionRef.current?.style.setProperty("--ingredient-eye-y", "0px");
+  };
 
   return (
     <section
+      ref={sectionRef}
       id="ingredientes"
       className="ingredients-cartoon-section relative scroll-mt-20 overflow-hidden py-24 sm:py-32"
       aria-label="Ingredientes mexicanos"
+      onPointerMove={followPointer}
+      onPointerLeave={resetPointer}
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="ingredients-cartoon-header mx-auto max-w-4xl text-center">

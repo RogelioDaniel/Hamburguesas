@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ChefHat, Flame, Zap } from "lucide-react";
 import { CartoonBurger } from "./cartoon-burger";
 import { Sticker } from "./primitives";
@@ -64,6 +64,18 @@ function AnimatedWord({
 
 export function Hero() {
   const [ready, setReady] = React.useState(false);
+  const [leaving, setLeaving] = React.useState(false);
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const mascotRef = React.useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const next = latest > 0.09;
+    setLeaving((current) => (current === next ? current : next));
+  });
 
   React.useEffect(() => {
     const reveal = () => setReady(true);
@@ -75,8 +87,24 @@ export function Hero() {
     };
   }, []);
 
+  const followPointer = (event: React.PointerEvent<HTMLDivElement>) => {
+    const stage = mascotRef.current;
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)));
+    const y = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)));
+    stage.style.setProperty("--mascot-eye-x", `${x * 6}px`);
+    stage.style.setProperty("--mascot-eye-y", `${y * 4}px`);
+  };
+
+  const resetPointer = () => {
+    mascotRef.current?.style.setProperty("--mascot-eye-x", "0px");
+    mascotRef.current?.style.setProperty("--mascot-eye-y", "0px");
+  };
+
   return (
     <section
+      ref={sectionRef}
       className="hero-top-bun relative min-h-[100svh] w-full overflow-hidden"
       style={{ paddingTop: "calc(5rem + var(--promo-bar-height, 0px))" }}
       aria-label="Carne Viva — hamburguesería de autor en CDMX"
@@ -131,14 +159,18 @@ export function Hero() {
           </div>
 
           <motion.div
+            ref={mascotRef}
             initial={false}
             animate={ready ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.68, rotate: 7 }}
             transition={{ type: "spring", stiffness: 175, damping: 14, delay: 0.35 }}
             className="hero-character-stage relative z-10 mx-auto w-full max-w-[560px]"
             data-ready={ready ? "true" : "false"}
+            data-leaving={leaving ? "true" : "false"}
+            onPointerMove={followPointer}
+            onPointerLeave={resetPointer}
           >
             <div className="hero-comic-burst absolute inset-[4%]" aria-hidden="true" />
-            <CartoonBurger active={ready} />
+            <CartoonBurger active={ready} leaving={leaving} />
 
             <motion.div
               initial={false}

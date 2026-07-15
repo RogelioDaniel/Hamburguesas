@@ -62,6 +62,10 @@ Supporting responses:
 | Heat/steam | Hero product hover | Three short steam wisps | Reward product inspection |
 | Opening title card | Intro completion | The split hero title, cartoon burger, stickers, and order ticket enter with short squash-and-stretch reactions | Carry the 90s-cartoon energy into the first section |
 | Ingredient journey | Scroll between chapters | Each content group becomes a recognizable burger layer while a small desktop stack marks progress | Turn ordinary page depth into the act of assembling and eating through a burger |
+| Hero mascot idle | While the hero is visible | The burger hops, waves, steams, and lets its ingredients lag behind with light squash-and-stretch | Make the house mascot feel alive without animating the whole interface |
+| Hero mascot exit | Scroll leaves the hero | Its face turns scared and the recipe separates upward layer by layer before leaving the stage | Turn the first scroll into a playful continuation of the loading accident |
+| Ingredient cast | Pointer moves over the ingredient section | The illustrated chile, avocado, cheese, cilantro, and tomato follow the pointer with their pupils | Give the farm-to-table story a responsive cartoon cast |
+| Condiment boundaries | Scroll reaches tomato or cheese chapters | Ketchup or mustard stretches, hangs, and drains through uneven viscous paths | Make the burger-layer transitions read as real condiments instead of flat color waves |
 
 Rules:
 
@@ -71,8 +75,9 @@ Rules:
 - The page is functional beneath the overlay; the intro has a hard timeout and a skip control.
 - Skip WebGL for reduced motion, Save-Data, or unsupported contexts.
 - Never show fake percentage progress.
-- No permanent bobbing, generic particles, cursor glows, or infinite marquees.
+- No generic permanent bobbing, particles, cursor glows, or infinite marquees. The hero mascot is the deliberate exception: its restrained idle loop runs only while the hero is active and visible.
 - Hero reactions are finite and begin only after the loader has revealed the page; scroll is never hijacked.
+- Cartoon objects belong to the subject: the menu bottle, skillet, location pin, reservation calendar, ingredient characters, and burger guide replace decorative generic shapes.
 - Motion never carries meaning alone; keyboard and reduced-motion behavior remains equivalent.
 
 ## Accessibility and QA

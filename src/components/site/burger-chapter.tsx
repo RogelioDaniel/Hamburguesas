@@ -23,7 +23,7 @@ export function BurgerChapter({ children, layer, label, step }: BurgerChapterPro
       data-burger-layer={layer}
       data-burger-step={step}
     >
-      <BurgerLayerTransition layer={layer} />
+      <BurgerLayerTransition layer={layer} step={step} />
       <div className="burger-chapter-label" aria-hidden="true">
         <span>CAPA {String(step).padStart(2, "0")}</span>
         <strong>{label}</strong>

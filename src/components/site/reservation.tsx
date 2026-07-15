@@ -24,6 +24,23 @@ const TIMES = [
 
 const OCCASIONS = ["Cena casual", "Cita", "Cumpleaños", "Aniversario", "Negocios", "Otro"];
 
+function ReservationMascot() {
+  return (
+    <svg viewBox="0 0 150 135" className="reservation-mascot" aria-hidden="true">
+      <path d="M31 36 C31 20 44 12 58 17 L61 31 M119 36 C119 20 106 12 92 17 L89 31" fill="none" stroke="#1b1b1b" strokeWidth="9" strokeLinecap="round" />
+      <rect x="22" y="30" width="106" height="91" rx="22" fill="#fff4d9" stroke="#1b1b1b" strokeWidth="9" />
+      <path d="M22 59 H128" stroke="#1b1b1b" strokeWidth="9" />
+      <path d="M40 76 H57 M67 76 H84 M94 76 H111 M40 94 H57 M94 94 H111" stroke="#f91814" strokeWidth="9" strokeLinecap="round" />
+      <ellipse cx="67" cy="98" rx="7" ry="9" fill="#fff" stroke="#1b1b1b" strokeWidth="4" />
+      <ellipse cx="88" cy="98" rx="7" ry="9" fill="#fff" stroke="#1b1b1b" strokeWidth="4" />
+      <circle cx="69" cy="100" r="3" fill="#1b1b1b" />
+      <circle cx="90" cy="100" r="3" fill="#1b1b1b" />
+      <path d="M71 112 Q78 119 85 112" fill="none" stroke="#1b1b1b" strokeWidth="4" strokeLinecap="round" />
+      <path d="M23 76 C9 70 6 58 11 49 M127 76 C141 70 144 58 139 49" fill="none" stroke="#1b1b1b" strokeWidth="7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function Reservation() {
   const [locations, setLocations] = React.useState<Location[]>([]);
   const [submitting, setSubmitting] = React.useState(false);
@@ -103,7 +120,7 @@ export function Reservation() {
                 RESERVA
               </Sticker>
             </div>
-            <h2 className="font-display text-blood stroke-white-md h-section">
+            <h2 className="reservation-comic-title font-display text-blood stroke-white-md">
               <span className="block">APARTA TU</span>
               <span className="block text-mustard-dark">LUGAR JUNTO</span>
               <span className="block">AL FUEGO.</span>
@@ -118,7 +135,7 @@ export function Reservation() {
                 { icon: Users, t: "Mesas de 1 a 20 personas", s: "Grupos bienvenidos con aviso" },
                 { icon: MapPin, t: "5 sucursales en CDMX", s: "Elige la más cercana" },
               ].map((f) => (
-                <div key={f.t} className="flex items-start gap-3">
+                <div key={f.t} className="reservation-feature flex items-start gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blood/10">
                     <f.icon className="h-5 w-5 text-blood" />
                   </div>
@@ -137,8 +154,16 @@ export function Reservation() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="rounded-3xl border-2 border-blood/20 bg-white/60 p-6 backdrop-blur sm:p-8"
+            className="reservation-cartoon-card p-6 sm:p-8"
           >
+            <div className="reservation-form-header">
+              <ReservationMascot />
+              <div>
+                <span>Agenda de la casa</span>
+                <h3>Tu mesa está casi lista</h3>
+                <p>Llena el ticket y nosotros encendemos la plancha.</p>
+              </div>
+            </div>
             {success ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
                 <CheckCircle2 className="h-20 w-20 text-blood" strokeWidth={1.5} />

@@ -1,13 +1,15 @@
 interface CartoonBurgerProps {
   active: boolean;
+  leaving?: boolean;
 }
 
-export function CartoonBurger({ active }: CartoonBurgerProps) {
+export function CartoonBurger({ active, leaving = false }: CartoonBurgerProps) {
   return (
     <svg
       viewBox="0 0 520 430"
       className="cartoon-burger-svg h-auto w-full"
       data-active={active ? "true" : "false"}
+      data-leaving={leaving ? "true" : "false"}
       role="img"
       aria-label="Hamburguesa caricaturesca de Carne Viva saludando"
     >
@@ -64,11 +66,13 @@ export function CartoonBurger({ active }: CartoonBurgerProps) {
       </g>
 
       <g className="cartoon-burger-face">
+        <path className="cartoon-scared-brow" d="M197 116 L231 124 M289 124 L323 116" fill="none" stroke="#1b1b1b" strokeWidth="8" strokeLinecap="round" />
         <ellipse cx="221" cy="147" rx="21" ry="27" fill="#fff" stroke="#1b1b1b" strokeWidth="8" />
         <ellipse cx="299" cy="147" rx="21" ry="27" fill="#fff" stroke="#1b1b1b" strokeWidth="8" />
         <circle className="cartoon-burger-pupil" cx="228" cy="153" r="8" fill="#1b1b1b" />
         <circle className="cartoon-burger-pupil" cx="306" cy="153" r="8" fill="#1b1b1b" />
-        <path d="M229 178 C245 197 277 197 293 178" fill="none" stroke="#1b1b1b" strokeWidth="9" strokeLinecap="round" />
+        <path className="cartoon-happy-mouth" d="M229 178 C245 197 277 197 293 178" fill="none" stroke="#1b1b1b" strokeWidth="9" strokeLinecap="round" />
+        <ellipse className="cartoon-scared-mouth" cx="260" cy="187" rx="15" ry="21" fill="#4c0016" stroke="#1b1b1b" strokeWidth="8" />
       </g>
 
       <g className="cartoon-comic-spark" fill="#ffd750" stroke="#1b1b1b" strokeWidth="6" strokeLinejoin="round">

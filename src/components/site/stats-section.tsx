@@ -65,7 +65,7 @@ export function StatsSection() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.08, type: "spring" }}
               whileHover={{ scale: 1.05, rotate: i % 2 === 0 ? -2 : 2 }}
-              className="rounded-2xl border-2 border-ink/15 bg-white/50 p-4 text-center"
+              className="stat-cartoon-card p-4 text-center"
             >
               <div className="font-display text-4xl text-blood stroke-white-sm leading-none sm:text-5xl">
                 <CountUp value={stat.value} suffix={stat.suffix} />
