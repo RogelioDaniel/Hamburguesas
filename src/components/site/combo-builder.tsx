@@ -2,11 +2,21 @@
 
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Check, RotateCcw, ShoppingCart, ChevronRight } from "lucide-react";
+import {
+  Beef,
+  Check,
+  ChevronRight,
+  Droplets,
+  Milk,
+  RotateCcw,
+  ShoppingCart,
+  Sprout,
+  Wheat,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/store/cart";
 import { toast } from "sonner";
-import { Sticker, JellyWave } from "./primitives";
+import { Sticker } from "./primitives";
 import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/format";
 
@@ -15,101 +25,110 @@ interface Layer {
   label: string;
   price: number;
   category: "pan" | "carne" | "queso" | "topping" | "salsa";
-  emoji: string;
 }
 
 const LAYERS: Layer[] = [
   // Pan
-  { id: "pan-brioche", label: "Pan brioche", price: 0, category: "pan", emoji: "🍞" },
-  { id: "pan-negro", label: "Pan de tinta (La Negra)", price: 25, category: "pan", emoji: "⚫" },
-  { id: "pan-levadura", label: "Pan de masa madre", price: 15, category: "pan", emoji: "🥖" },
+  { id: "pan-brioche", label: "Pan brioche", price: 0, category: "pan" },
+  { id: "pan-negro", label: "Pan de tinta (La Negra)", price: 25, category: "pan" },
+  { id: "pan-levadura", label: "Pan de masa madre", price: 15, category: "pan" },
   // Carne
-  { id: "carne-angus", label: "Res Angus 180g", price: 0, category: "carne", emoji: "🥩" },
-  { id: "carne-doble", label: "Doble Angus 360g", price: 60, category: "carne", emoji: "🥩🥩" },
-  { id: "pollo", label: "Pollo grillado", price: -20, category: "carne", emoji: "🍗" },
-  { id: "frijol", label: "Frijol y elote (veg)", price: -30, category: "carne", emoji: "🌱" },
+  { id: "carne-angus", label: "Res Angus 180g", price: 0, category: "carne" },
+  { id: "carne-doble", label: "Doble Angus 360g", price: 60, category: "carne" },
+  { id: "pollo", label: "Pollo grillado", price: -20, category: "carne" },
+  { id: "frijol", label: "Frijol y elote (veg)", price: -30, category: "carne" },
   // Queso
-  { id: "queso-oaxaca", label: "Queso Oaxaca", price: 0, category: "queso", emoji: "🧀" },
-  { id: "queso-cheddar", label: "Cheddar añejado", price: 10, category: "queso", emoji: "🟧" },
-  { id: "queso-manchego", label: "Manchego fundido", price: 20, category: "queso", emoji: "🟡" },
-  { id: "queso-fresco", label: "Queso fresco", price: 5, category: "queso", emoji: "⬜" },
+  { id: "queso-oaxaca", label: "Queso Oaxaca", price: 0, category: "queso" },
+  { id: "queso-cheddar", label: "Cheddar añejado", price: 10, category: "queso" },
+  { id: "queso-manchego", label: "Manchego fundido", price: 20, category: "queso" },
+  { id: "queso-fresco", label: "Queso fresco", price: 5, category: "queso" },
   // Toppings
-  { id: "aguacate", label: "Aguacate hass", price: 30, category: "topping", emoji: "🥑" },
-  { id: "chile-ancho", label: "Glaseado de chile ancho", price: 15, category: "topping", emoji: "🌶️" },
-  { id: "huitlacoche", label: "Huitlacoche", price: 35, category: "topping", emoji: "🌽" },
-  { id: "chapulines", label: "Chapulines tatemados", price: 25, category: "topping", emoji: "🦗" },
-  { id: "ceballa", label: "Cebolla caramelizada", price: 10, category: "topping", emoji: "🧅" },
-  { id: "jalapeno", label: "Jalapeño tatemado", price: 12, category: "topping", emoji: "🟢" },
-  { id: "cilantro", label: "Cilantro fresco", price: 5, category: "topping", emoji: "🌿" },
+  { id: "aguacate", label: "Aguacate hass", price: 30, category: "topping" },
+  { id: "chile-ancho", label: "Glaseado de chile ancho", price: 15, category: "topping" },
+  { id: "huitlacoche", label: "Huitlacoche", price: 35, category: "topping" },
+  { id: "chapulines", label: "Chapulines tatemados", price: 25, category: "topping" },
+  { id: "ceballa", label: "Cebolla caramelizada", price: 10, category: "topping" },
+  { id: "jalapeno", label: "Jalapeño tatemado", price: 12, category: "topping" },
+  { id: "cilantro", label: "Cilantro fresco", price: 5, category: "topping" },
   // Salsas
-  { id: "salsa-ancho", label: "Salsa de chile ancho", price: 0, category: "salsa", emoji: "🔴" },
-  { id: "salsa-habanero", label: "Mayonesa de habanero", price: 15, category: "salsa", emoji: "🟠" },
-  { id: "salsa-mole", label: "Mole negro", price: 25, category: "salsa", emoji: "🟤" },
-  { id: "salsa-tomatillo", label: "Salsa de tomatillo", price: 10, category: "salsa", emoji: "🟢" },
-  { id: "salsa-ajo", label: "Alioli de ajo negro", price: 18, category: "salsa", emoji: "⚫" },
+  { id: "salsa-ancho", label: "Salsa de chile ancho", price: 0, category: "salsa" },
+  { id: "salsa-habanero", label: "Mayonesa de habanero", price: 15, category: "salsa" },
+  { id: "salsa-mole", label: "Mole negro", price: 25, category: "salsa" },
+  { id: "salsa-tomatillo", label: "Salsa de tomatillo", price: 10, category: "salsa" },
+  { id: "salsa-ajo", label: "Alioli de ajo negro", price: 18, category: "salsa" },
 ];
 
 const CATEGORIES = [
-  { id: "pan", label: "Pan", icon: "🍞" },
-  { id: "carne", label: "Carne", icon: "🥩" },
-  { id: "queso", label: "Queso", icon: "🧀" },
-  { id: "topping", label: "Toppings", icon: "🌶️" },
-  { id: "salsa", label: "Salsas", icon: "🥫" },
+  { id: "pan", label: "Pan", Icon: Wheat },
+  { id: "carne", label: "Carne", Icon: Beef },
+  { id: "queso", label: "Queso", Icon: Milk },
+  { id: "topping", label: "Toppings", Icon: Sprout },
+  { id: "salsa", label: "Salsas", Icon: Droplets },
 ] as const;
+
+type Category = (typeof CATEGORIES)[number]["id"];
+type SingleCategory = "pan" | "carne" | "queso";
+
+interface Selection {
+  pan: string;
+  carne: string;
+  queso: string;
+  toppings: string[];
+  salsas: string[];
+}
+
+function LayerIcon({ category }: { category: Category }) {
+  const Icon = CATEGORIES.find((item) => item.id === category)?.Icon ?? Sprout;
+  return <Icon className="h-4 w-4" aria-hidden="true" />;
+}
 
 const BASE_PRICE = 159;
 
 export function ComboBuilder() {
-  const [activeCat, setActiveCat] = React.useState<"pan" | "carne" | "queso" | "topping" | "salsa">("pan");
-  const [selected, setSelected] = React.useState<Record<string, string>>({
+  const [activeCat, setActiveCat] = React.useState<Category>("pan");
+  const [selected, setSelected] = React.useState<Selection>({
     pan: "pan-brioche",
     carne: "carne-angus",
     queso: "queso-oaxaca",
-    salsa: "salsa-ancho",
+    toppings: [],
+    salsas: ["salsa-ancho"],
   });
   const add = useCart((s) => s.add);
 
   const toggleTopping = (id: string) => {
     setSelected((prev) => {
-      const next = { ...prev };
-      if (next.toppings?.includes(id)) {
-        next.toppings = next.toppings.filter((t: string) => t !== id);
-      } else {
-        next.toppings = [...(next.toppings || []), id];
-      }
-      return next;
+      const toppings = prev.toppings.includes(id)
+        ? prev.toppings.filter((topping) => topping !== id)
+        : [...prev.toppings, id];
+      return { ...prev, toppings };
     });
   };
 
   const toggleSalsa = (id: string) => {
     setSelected((prev) => {
-      const next = { ...prev };
-      if (next.salsas?.includes(id)) {
-        next.salsas = next.salsas.filter((s: string) => s !== id);
-      } else {
-        next.salsas = [...(next.salsas || []), id];
-      }
-      return next;
+      const salsas = prev.salsas.includes(id)
+        ? prev.salsas.filter((salsa) => salsa !== id)
+        : [...prev.salsas, id];
+      return { ...prev, salsas };
     });
   };
 
-  const selectSingle = (cat: string, id: string) => {
+  const selectSingle = (cat: SingleCategory, id: string) => {
     setSelected((prev) => ({ ...prev, [cat]: id }));
   };
 
   const calculateTotal = () => {
-    let total = BASE_PRICE;
-    Object.entries(selected).forEach(([cat, val]) => {
-      if (cat === "toppings" || cat === "salsas") {
-        (val as string[] | undefined)?.forEach((id) => {
-          const layer = LAYERS.find((l) => l.id === id);
-          if (layer) total += layer.price;
-        });
-      } else {
-        const layer = LAYERS.find((l) => l.id === val);
-        if (layer) total += layer.price;
-      }
-    });
+    const selectedIds = [
+      selected.pan,
+      selected.carne,
+      selected.queso,
+      ...selected.toppings,
+      ...selected.salsas,
+    ];
+    const total = selectedIds.reduce((sum, id) => {
+      const layer = LAYERS.find((candidate) => candidate.id === id);
+      return sum + (layer?.price ?? 0);
+    }, BASE_PRICE);
     return Math.max(total, 0);
   };
 
@@ -120,23 +139,23 @@ export function ComboBuilder() {
       pan: "pan-brioche",
       carne: "carne-angus",
       queso: "queso-oaxaca",
-      salsa: "salsa-ancho",
+      toppings: [],
+      salsas: ["salsa-ancho"],
     });
     toast.success("Burger reseteada");
   };
 
   const handleAdd = () => {
-    const names: string[] = [];
-    Object.entries(selected).forEach(([cat, val]) => {
-      if (cat === "toppings" || cat === "salsas") {
-        (val as string[] | undefined)?.forEach((id) => {
-          const l = LAYERS.find((x) => x.id === id);
-          if (l) names.push(l.label);
-        });
-      } else {
-        const l = LAYERS.find((x) => x.id === val);
-        if (l) names.push(l.label);
-      }
+    const selectedIds = [
+      selected.pan,
+      selected.carne,
+      selected.queso,
+      ...selected.toppings,
+      ...selected.salsas,
+    ];
+    const names = selectedIds.flatMap((id) => {
+      const layer = LAYERS.find((candidate) => candidate.id === id);
+      return layer ? [layer.label] : [];
     });
     add({
       burgerId: `custom-${Date.now()}`,
@@ -152,17 +171,17 @@ export function ComboBuilder() {
   };
 
   const getCurrentLayers = () => {
-    const layers: { label: string; emoji: string; price: number }[] = [];
-    ["pan", "carne", "queso"].forEach((cat) => {
+    const layers: Layer[] = [];
+    (["pan", "carne", "queso"] as SingleCategory[]).forEach((cat) => {
       const id = selected[cat];
       const layer = LAYERS.find((l) => l.id === id);
       if (layer) layers.push(layer);
     });
-    (selected.toppings as string[] | undefined)?.forEach((id) => {
+    selected.toppings.forEach((id) => {
       const layer = LAYERS.find((l) => l.id === id);
       if (layer) layers.push(layer);
     });
-    (selected.salsas as string[] | undefined)?.forEach((id) => {
+    selected.salsas.forEach((id) => {
       const layer = LAYERS.find((l) => l.id === id);
       if (layer) layers.push(layer);
     });
@@ -222,9 +241,9 @@ export function ComboBuilder() {
                   >
                     <span className="text-[10px] font-bold uppercase text-ink/50">Pan inferior</span>
                   </motion.div>
-                  {currentLayers.map((layer, i) => (
+                  {currentLayers.map((layer) => (
                     <motion.div
-                      key={`${layer.id}-${i}`}
+                      key={layer.id}
                       layout
                       initial={{ opacity: 0, scale: 0.8, y: -20 }}
                       animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -239,7 +258,7 @@ export function ComboBuilder() {
                         layer.category === "salsa" && "w-36 bg-[#C2410C] border-[#9A330A] text-cream"
                       )}
                     >
-                      <span className="text-base">{layer.emoji}</span>
+                      <LayerIcon category={layer.category} />
                       <span className="truncate">{layer.label}</span>
                       {layer.price > 0 && (
                         <span className="ml-auto text-xs opacity-70">+{layer.price}</span>
@@ -280,21 +299,24 @@ export function ComboBuilder() {
           <div className="lg:col-span-7">
             {/* Category tabs */}
             <div className="mb-6 flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCat(cat.id)}
-                  className={cn(
-                    "flex items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-bold uppercase transition-all",
-                    activeCat === cat.id
-                      ? "border-blood bg-blood text-cream"
-                      : "border-ink/20 text-ink hover:border-blood hover:text-blood"
-                  )}
-                >
-                  <span className="text-base">{cat.icon}</span>
-                  {cat.label}
-                </button>
-              ))}
+              {CATEGORIES.map((cat) => {
+                const Icon = cat.Icon;
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => setActiveCat(cat.id)}
+                    className={cn(
+                      "flex min-h-11 items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-bold uppercase transition-all",
+                      activeCat === cat.id
+                        ? "border-blood bg-blood text-cream"
+                        : "border-ink/20 text-ink hover:border-blood hover:text-blood"
+                    )}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    {cat.label}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Options grid */}
@@ -302,9 +324,9 @@ export function ComboBuilder() {
               {filteredLayers.map((layer) => {
                 const isSelected =
                   layer.category === "topping"
-                    ? (selected.toppings as string[] | undefined)?.includes(layer.id)
+                    ? selected.toppings.includes(layer.id)
                     : layer.category === "salsa"
-                    ? (selected.salsas as string[] | undefined)?.includes(layer.id)
+                    ? selected.salsas.includes(layer.id)
                     : selected[layer.category] === layer.id;
 
                 const isMulti = layer.category === "topping" || layer.category === "salsa";
@@ -317,7 +339,11 @@ export function ComboBuilder() {
                       if (isMulti) {
                         if (layer.category === "topping") toggleTopping(layer.id);
                         else toggleSalsa(layer.id);
-                      } else {
+                      } else if (
+                        layer.category === "pan" ||
+                        layer.category === "carne" ||
+                        layer.category === "queso"
+                      ) {
                         selectSingle(layer.category, layer.id);
                       }
                     }}
@@ -331,8 +357,8 @@ export function ComboBuilder() {
                     )}
                   >
                     <span className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cream text-lg">
-                        {layer.emoji}
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cream text-blood">
+                        <LayerIcon category={layer.category} />
                       </span>
                       <div>
                         <div className="font-bold text-ink">{layer.label}</div>

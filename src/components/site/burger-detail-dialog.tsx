@@ -38,13 +38,6 @@ export function BurgerDetailDialog({ burger, open, onOpenChange }: BurgerDetailD
   const [qty, setQty] = React.useState(1);
   const [extras, setExtras] = React.useState<string[]>([]);
 
-  React.useEffect(() => {
-    if (open) {
-      setQty(1);
-      setExtras([]);
-    }
-  }, [open, burger?.id]);
-
   if (!burger) return null;
 
   const extrasTotal = extras.reduce(
@@ -55,6 +48,14 @@ export function BurgerDetailDialog({ burger, open, onOpenChange }: BurgerDetailD
 
   const toggleExtra = (id: string) => {
     setExtras((prev) => (prev.includes(id) ? prev.filter((e) => e !== id) : [...prev, id]));
+  };
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) {
+      setQty(1);
+      setExtras([]);
+    }
+    onOpenChange(nextOpen);
   };
 
   const handleAdd = () => {
@@ -70,11 +71,11 @@ export function BurgerDetailDialog({ burger, open, onOpenChange }: BurgerDetailD
     toast.success(`${qty} × ${burger.name} añadida${qty > 1 ? "s" : ""}`, {
       description: formatCurrency(total),
     });
-    onOpenChange(false);
+    handleOpenChange(false);
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-4xl overflow-hidden rounded-3xl border-2 border-blood/20 bg-cream p-0 sm:max-w-4xl">
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Image side */}
@@ -225,7 +226,7 @@ export function BurgerDetailDialog({ burger, open, onOpenChange }: BurgerDetailD
                   <button
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label="Disminuir"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink/15 hover:border-blood hover:text-blood"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/15 hover:border-blood hover:text-blood"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -233,7 +234,7 @@ export function BurgerDetailDialog({ burger, open, onOpenChange }: BurgerDetailD
                   <button
                     onClick={() => setQty((q) => Math.min(20, q + 1))}
                     aria-label="Aumentar"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink/15 hover:border-blood hover:text-blood"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/15 hover:border-blood hover:text-blood"
                   >
                     <Plus className="h-4 w-4" />
                   </button>

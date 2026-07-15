@@ -221,6 +221,145 @@
   animation: pop-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* === THEMED INTRO: a safe CSS cover beneath the Three.js scene === */
+@keyframes cv-intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.cv-intro-overlay {
+  animation: cv-intro-failsafe 0s 8.5s forwards;
+}
+
+.cv-intro-fallback {
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.82), transparent 36%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 36px,
+      rgba(27, 27, 27, 0.025) 36px 38px
+    );
+}
+
+.cv-intro-fallback-ring {
+  position: absolute;
+  width: min(76vw, 420px);
+  aspect-ratio: 1;
+  border: 3px solid rgba(27, 27, 27, 0.08);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 22px rgba(249, 24, 20, 0.04),
+    inset 0 0 0 24px rgba(27, 27, 27, 0.06);
+}
+
+.cv-intro-fallback-ring::before,
+.cv-intro-fallback-ring::after {
+  position: absolute;
+  inset: 24% 12%;
+  content: "";
+  border-block: 3px solid rgba(27, 27, 27, 0.08);
+  transform: rotate(18deg);
+}
+
+.cv-intro-fallback-ring::after {
+  transform: rotate(-18deg);
+}
+
+/* === SAUCE CTA: condiment squeeze becomes the interaction === */
+.sauce-cta {
+  --sauce: var(--red);
+  --sauce-text: #fff;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: visible;
+  border: 2px solid rgba(27, 27, 27, 0.12);
+  border-radius: 999px;
+  background: var(--sauce);
+  padding: 0.7rem 1.35rem;
+  color: var(--sauce-text);
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.sauce-cta[data-sauce="mustard"] {
+  --sauce: var(--mustard);
+  --sauce-text: var(--ink);
+}
+
+.sauce-cta::after {
+  position: absolute;
+  z-index: -1;
+  right: 18%;
+  bottom: -1px;
+  width: 18px;
+  height: 15px;
+  content: "";
+  border-radius: 0 0 999px 999px;
+  background: var(--sauce);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sauce-cta:hover,
+.sauce-cta:focus-visible {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 0 8px 0 rgba(27, 27, 27, 0.12);
+}
+
+.sauce-cta:hover::after,
+.sauce-cta:focus-visible::after {
+  transform: scaleY(1);
+}
+
+.ingredient-rail {
+  scrollbar-width: none;
+}
+
+.ingredient-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes grill-steam-rise {
+  0% { opacity: 0; transform: translateY(10px) scale(0.65); }
+  35% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(-38px) translateX(8px) scale(1.25); }
+}
+
+.hero-steam {
+  position: absolute;
+  z-index: 2;
+  top: 13%;
+  width: 18px;
+  height: 42px;
+  border-left: 5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.hero-steam-1 { left: 32%; }
+.hero-steam-2 { left: 50%; }
+.hero-steam-3 { left: 66%; }
+
+.hero-burger-stage:hover .hero-steam,
+.hero-burger-stage:focus-within .hero-steam {
+  animation: grill-steam-rise 760ms ease-out both;
+}
+
+.hero-burger-stage:hover .hero-steam-2 { animation-delay: 90ms; }
+.hero-burger-stage:hover .hero-steam-3 { animation-delay: 170ms; }
+
 /* === LINE MASK REVEAL === */
 .line-mask {
   overflow: hidden;

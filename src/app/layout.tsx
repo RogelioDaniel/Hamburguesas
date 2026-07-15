@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mouse_Memoirs, Modak, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
+import { IntroGate } from "@/components/site/intro-gate";
 
 const mouseMemoirs = Mouse_Memoirs({
   variable: "--font-mouse",
@@ -53,6 +54,7 @@ export default function RootLayout({
   return (
     <html lang="es-MX" className={`${mouseMemoirs.variable} ${modak.variable} ${inter.variable}`}>
       <body className="font-sans bg-cream text-ink antialiased">
+        <IntroGate />
         {children}
         <SonnerToaster position="bottom-right" richColors closeButton />
       </body>

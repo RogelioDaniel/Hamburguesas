@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Instagram, Heart, MessageCircle } from "lucide-react";
-import { Sticker, JellyWave } from "./primitives";
+import { Sticker } from "./primitives";
 
 interface GalleryItem {
   src: string;
@@ -21,7 +21,7 @@ const GALLERY: GalleryItem[] = [
     alt: "La Toreada - burger de la casa",
     likes: 1240,
     comments: 89,
-    caption: "La Toreada en todo su esplendor 🍔🔥",
+    caption: "La Toreada en todo su esplendor.",
     span: true,
   },
   {
@@ -29,28 +29,28 @@ const GALLERY: GalleryItem[] = [
     alt: "Chile ancho seco",
     likes: 432,
     comments: 21,
-    caption: "Chile ancho de Puebla, secado al sol ✨",
+    caption: "Chile ancho de Puebla, secado al sol.",
   },
   {
     src: "/images/burger-cochinita.png",
     alt: "Cochinita burger",
     likes: 876,
     comments: 54,
-    caption: "Cochinita pibil 24h en achiote 🐷",
+    caption: "Cochinita pibil: 24 horas en achiote.",
   },
   {
     src: "/images/ing-aguacate.png",
     alt: "Aguacate hass",
     likes: 521,
     comments: 32,
-    caption: "Aguacate hass de Michoacán 🥑",
+    caption: "Aguacate hass de Michoacán.",
   },
   {
     src: "/images/burger-volcan.png",
     alt: "Volcán burger picante",
     likes: 945,
     comments: 67,
-    caption: "El Volcán: para los valientes 🌋🌶️",
+    caption: "El Volcán: para los valientes.",
     span: true,
   },
   {
@@ -58,21 +58,21 @@ const GALLERY: GalleryItem[] = [
     alt: "Cilantro fresco",
     likes: 234,
     comments: 12,
-    caption: "Cilantro hidropónico, cosecha del día 🌿",
+    caption: "Cilantro hidropónico, cosecha del día.",
   },
   {
     src: "/images/burger-negra.png",
     alt: "La Negra burger",
     likes: 689,
     comments: 41,
-    caption: "La Negra: carbón, ajo negro y gruyere ⚫",
+    caption: "La Negra: carbón, ajo negro y gruyere.",
   },
   {
     src: "/images/ing-queso-oaxaca.png",
     alt: "Queso Oaxaca",
     likes: 378,
     comments: 19,
-    caption: "Queso Oaxaca deshilachado a mano 🧀",
+    caption: "Queso Oaxaca deshilachado a mano.",
   },
 ];
 
@@ -114,7 +114,7 @@ export function GallerySection() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {GALLERY.map((item, i) => (
             <motion.figure
-              key={i}
+              key={item.src}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -140,7 +140,7 @@ export function GallerySection() {
                   <div className="flex items-center gap-3 text-cream">
                     <span className="flex items-center gap-1 text-xs font-bold">
                       <Heart className="h-3.5 w-3.5 fill-blood text-blood" />
-                      {item.likes.toLocaleString()}
+                      {new Intl.NumberFormat("es-MX").format(item.likes)}
                     </span>
                     <span className="flex items-center gap-1 text-xs font-bold">
                       <MessageCircle className="h-3.5 w-3.5" />

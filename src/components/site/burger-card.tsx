@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Heart, Flame, Star, Plus, Eye } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Heart, Flame, Plus, Eye } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatCurrency, spiceDots } from "@/lib/format";
 import { useCart } from "@/store/cart";
@@ -45,6 +45,15 @@ export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
   const toggleFav = useFavorites((s) => s.toggle);
   const isFav = favIds.includes(burger.id);
   const [imgLoaded, setImgLoaded] = React.useState(false);
+  const [addBurst, setAddBurst] = React.useState(0);
+  const addResetRef = React.useRef<number | null>(null);
+
+  React.useEffect(
+    () => () => {
+      if (addResetRef.current) window.clearTimeout(addResetRef.current);
+    },
+    []
+  );
 
   const handleFav = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -65,6 +74,9 @@ export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
       image: burger.image,
       extras: [],
     });
+    setAddBurst((value) => value + 1);
+    if (addResetRef.current) window.clearTimeout(addResetRef.current);
+    addResetRef.current = window.setTimeout(() => setAddBurst(0), 680);
     toast.success(`${burger.name} añadida`, {
       description: formatCurrency(burger.price),
     });
@@ -101,6 +113,19 @@ export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
           sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 28vw"
           style={{ mixBlendMode: "multiply" }}
         />
+
+        {/* The grill answers the user's hover: three sear marks, then stillness. */}
+        <div
+          className="pointer-events-none absolute inset-0 z-10 flex rotate-[-12deg] items-center justify-center gap-5 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+          aria-hidden="true"
+        >
+          {[0, 1, 2].map((mark) => (
+            <span
+              key={mark}
+              className="h-[48%] w-2 scale-y-[.72] rounded-full bg-burgundy/55 shadow-[0_0_12px_rgba(76,0,22,0.22)] transition-transform duration-300 group-hover:scale-y-100"
+            />
+          ))}
+        </div>
       </div>
 
       {/* Sticker badges */}
@@ -170,10 +195,47 @@ export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
             data-no-open
             onClick={handleQuickAdd}
             aria-label={`Añadir ${burger.name} al carrito`}
-            className="flex flex-1 items-center justify-center gap-1 rounded-full bg-blood py-2 text-sm font-bold uppercase text-cream transition-all hover:bg-ink hover:scale-[1.02] active:scale-95"
+            className="relative flex min-h-11 flex-1 items-center justify-center gap-1 overflow-visible rounded-full bg-blood py-2 text-sm font-bold uppercase text-cream transition-all hover:bg-ink hover:scale-[1.02] active:scale-95"
           >
-            <Plus className="h-4 w-4" strokeWidth={2.5} />
-            Añadir
+            <AnimatePresence>
+              {addBurst > 0 && (
+                <motion.span
+                  key={addBurst}
+                  className="pointer-events-none absolute left-1/2 top-1/2 -z-10"
+                  aria-hidden="true"
+                  initial={{ opacity: 1 }}
+                  animate={{ opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.62 }}
+                >
+                  {[
+                    [-58, -22, 10],
+                    [-44, 24, 7],
+                    [-12, 34, 9],
+                    [24, 31, 6],
+                    [50, 18, 10],
+                    [58, -18, 7],
+                    [18, -33, 8],
+                    [-24, -35, 6],
+                  ].map(([x, y, size], index) => (
+                    <motion.i
+                      key={index}
+                      className="absolute block rounded-full bg-blood"
+                      style={{ width: size, height: size }}
+                      initial={{ x: 0, y: 0, scale: 0 }}
+                      animate={{ x, y, scale: [0, 1.15, 0.55] }}
+                      transition={{ duration: 0.55, ease: "easeOut" }}
+                    />
+                  ))}
+                </motion.span>
+              )}
+            </AnimatePresence>
+            {addBurst > 0 ? (
+              <Flame className="h-4 w-4" strokeWidth={2.5} />
+            ) : (
+              <Plus className="h-4 w-4" strokeWidth={2.5} />
+            )}
+            {addBurst > 0 ? "¡A la bolsa!" : "Añadir"}
           </button>
           <button
             type="button"

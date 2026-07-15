@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import { useCart } from "@/store/cart";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/hooks/use-hydrated";
 
 const NAV_LINKS = [
   { href: "#menu", label: "Menú" },
@@ -26,7 +27,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [hidden, setHidden] = React.useState(false);
-  const count = useCart((s) => s.count());
+  const hydrated = useHydrated();
+  const storedCount = useCart((s) => s.count());
+  const count = hydrated ? storedCount : 0;
   const openCart = useCart((s) => s.open);
   const lastY = React.useRef(0);
 

@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { ChefHat, Flame } from "lucide-react";
 import { Sticker } from "./primitives";
 
 const INGREDIENTS = [
@@ -64,9 +65,12 @@ export function Hero() {
             initial={{ opacity: 0, y: 40, scale: 0.85 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none relative z-20 -my-[4vw] w-[50vw] max-w-xs sm:w-[35vw] sm:max-w-sm lg:w-[24vw] lg:max-w-md"
+            className="hero-burger-stage relative z-20 -my-[4vw] w-[50vw] max-w-xs sm:w-[35vw] sm:max-w-sm lg:w-[24vw] lg:max-w-md"
           >
-            <div className="float-slow">
+            <div className="relative transition-transform duration-300 ease-out hover:-translate-y-2 hover:-rotate-1">
+              <span className="hero-steam hero-steam-1" aria-hidden="true" />
+              <span className="hero-steam hero-steam-2" aria-hidden="true" />
+              <span className="hero-steam hero-steam-3" aria-hidden="true" />
               <Image
                 src="/images/hero-burger.png"
                 alt="Hamburguesa de autor Carne Viva con queso Oaxaca derretido"
@@ -89,6 +93,22 @@ export function Hero() {
             <span className="pop-in inline-block" style={{ animationDelay: "0.7s" }}>CARNE</span>{" "}
             <span className="pop-in inline-block" style={{ animationDelay: "0.85s" }}>VIVA</span>
           </motion.h2>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 1 }}
+            className="relative z-30 mt-5 flex flex-wrap items-center justify-center gap-3"
+          >
+            <a className="sauce-cta" href="#menu">
+              <Flame className="h-5 w-5" aria-hidden="true" />
+              Ver el menú
+            </a>
+            <a className="sauce-cta" data-sauce="mustard" href="#combo-builder">
+              <ChefHat className="h-5 w-5" aria-hidden="true" />
+              Arma tu burger
+            </a>
+          </motion.div>
         </div>
 
         {/* Bottom row: body text left + right */}
@@ -109,30 +129,13 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="pointer-events-none absolute bottom-20 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
-      >
-        <span className="text-[10px] uppercase tracking-[0.3em] text-ink/40">Scroll</span>
-        <div className="relative h-12 w-6 rounded-full border-2 border-ink/30">
-          <motion.div
-            animate={{ y: [4, 16, 4] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-1/2 top-1 h-2 w-1 -translate-x-1/2 rounded-full bg-blood"
-          />
-        </div>
-      </motion.div>
-
-      {/* Bottom marquee */}
-      <div className="relative border-y-2 border-ink/10 bg-cream py-3 overflow-hidden">
-        <div className="flex w-max animate-marquee-x">
-          {[...INGREDIENTS, ...INGREDIENTS].map((ing, i) => (
-            <span key={i} className="mx-6 inline-flex items-center gap-6 text-lg uppercase text-ink">
+      {/* Ingredient rail — explorable, not an endless decorative marquee. */}
+      <div className="ingredient-rail relative overflow-x-auto border-y-2 border-ink/10 bg-cream py-3" aria-label="Ingredientes de la casa">
+        <div className="mx-auto flex w-max min-w-full justify-center px-4">
+          {INGREDIENTS.map((ing) => (
+            <span key={ing} className="mx-5 inline-flex items-center gap-5 whitespace-nowrap text-lg uppercase text-ink">
               {ing}
-              <span className="text-blood">✦</span>
+              <span className="h-2 w-2 rounded-full bg-blood" aria-hidden="true" />
             </span>
           ))}
         </div>

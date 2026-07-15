@@ -1,14 +1,13 @@
 "use client";
 
-import * as React from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useHydrated } from "@/hooks/use-hydrated";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
+  const mounted = useHydrated();
 
   const isDark = theme === "dark";
 
@@ -18,7 +17,7 @@ export function ThemeToggle() {
       size="icon"
       aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="h-9 w-9 rounded-full border border-border/60 bg-background/40 backdrop-blur hover:bg-oro/10 hover:text-oro"
+      className="h-11 w-11 rounded-full border border-border/60 bg-background/40 backdrop-blur hover:bg-oro/10 hover:text-oro"
     >
       {!mounted ? (
         <Sun className="h-4 w-4" />

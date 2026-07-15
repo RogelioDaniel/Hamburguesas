@@ -5,11 +5,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X } from "lucide-react";
 import { useCart } from "@/store/cart";
 import { formatCurrency } from "@/lib/format";
+import { useHydrated } from "@/hooks/use-hydrated";
 
 export function WhatsAppButton() {
   const [showModal, setShowModal] = React.useState(false);
-  const items = useCart((s) => s.items);
-  const total = useCart((s) => s.total());
+  const hydrated = useHydrated();
+  const storedItems = useCart((s) => s.items);
+  const storedTotal = useCart((s) => s.total());
+  const items = hydrated ? storedItems : [];
+  const total = hydrated ? storedTotal : 0;
 
   const phoneNumber = "525555110404"; // Roma Norte phone
 
