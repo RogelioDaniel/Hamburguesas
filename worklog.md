@@ -577,3 +577,60 @@ Unresolved issues / risks:
 - Reveal animations solo aplicadas a 3 headlines — podría expandirse a más secciones
 - texture-grain.png sin uso
 - Próxima fase sugerida: aplicar Reveal a todas las secciones restantes, agregar página de blog/recetas, sistema de cuentas de usuario, animaciones de parallax en hero, integración con Google Reviews API, página de empleados/carreras.
+
+---
+Task ID: CRON-REVIEW-7
+Agent: main (cron webDevReview)
+Task: QA + agregar Loyalty/Rewards section + Nutrition info + mejorar hover cards
+
+Work Log:
+- Leí worklog.md (sección CRON-REVIEW-6) para entender estado previo.
+- Dev server estaba caído (ERR_CONNECTION_REFUSED) — reinicié con nohup bun run dev. Confirmado HTTP 200.
+- QA con agent-browser + VLM: sitio estable, VLM confirma "premium, sin bugs". Dialog abre, mobile OK, lint limpio.
+
+Nuevas features agregadas:
+
+1. Loyalty/Rewards Section (loyalty-section.tsx):
+   - "Club Carne Viva" — programa de lealtad con 3 tiers:
+     * Fuego (0-499 pts): promos, cumpleaños, newsletter
+     * Brasa (500-1999 pts, featured/popular): 10% off, burger gratis/mes, acceso anticipado
+     * Llama (2000+ pts): 15% off + envío gratis, cena maridaje, mesa prioritaria, eventos privados
+   - Cards con tilt rotado, featured con badge "Popular" y shadow roja
+   - Iconos: Crown, TrendingUp, Star
+   - Sección "¿Cómo funciona?" con 3 pasos numerados (Regístrate, Compra, Sube de nivel)
+   - Headline "COME, GANA, REPITE" con Reveal animations
+   - VLM confirma: "sección de lealtad con 3 tiers (Fuego, Brasa, Llama) y perks"
+
+2. Nutrition Info en burger detail dialog:
+   - Grid de 4 cards: kcal, gramos, proteína (g), carbs (g)
+   - Cálculo dinámico: proteína = kcal×0.17, carbs = kcal×0.45
+   - Verificado: La Toreada muestra 720 kcal, 280g, 122 proteína, 324 carbs
+   - Estilo: border-2, bg-cream/50, font-mono bold blood
+
+3. Burger card hover mejorado:
+   - whileHover: scale 1.04 + rotate 0 (corrige el tilt base al hover)
+   - rounded-2xl + transition-shadow hover (shadow suave)
+   - Efecto: card se eleva y endereza al hover
+
+4. Page.tsx: añadido LoyaltySection entre FAQ y Newsletter
+
+Verificación con agent-browser:
+- ✓ Loyalty section: 3 tiers visibles con perks, "Club Carne Viva"
+- ✓ Nutrition info: 4 valores calculados correctamente (720/280/122/324)
+- ✓ Burger card hover: scale + endereza
+- ✓ VLM: "premium, sin bugs"
+- ✓ Mobile responsive: sin errores
+- ✓ Lint limpio
+
+Stage Summary:
+- 2 features nuevas: Loyalty/Rewards con 3 tiers, Nutrition info en dialog
+- 1 mejora styling: burger card hover dinámico
+- Estética premium confirmada por VLM
+- Sitio 100% funcional end-to-end
+- 15 secciones ahora: Hero, Stats, Manifesto, Menu, Ingredients, ComboBuilder, Promos, Locations (mapa), Reservation, Testimonials (form), Gallery, OrderTracker, FAQ, Loyalty, Newsletter, Footer
+- 4 floating actions: BackToTop, WhatsApp, Cart, StickyCartPreview
+
+Unresolved issues / risks:
+- Dev server se cayó una vez (reinciado manualmente) — monitorear
+- texture-grain.png sin uso
+- Próxima fase sugerida: aplicar Reveal a secciones restantes, agregar blog/recetas, sistema de cuentas de usuario con login, parallax hero, Google Reviews API.

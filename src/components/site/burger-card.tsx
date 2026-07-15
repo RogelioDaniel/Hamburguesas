@@ -79,7 +79,8 @@ export function BurgerCard({ burger, index, onOpen }: BurgerCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.3) }}
-      className="group relative cursor-pointer bg-cream"
+      whileHover={{ scale: 1.04, rotate: 0 }}
+      className="group relative cursor-pointer bg-cream rounded-2xl transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(27,27,27,0.12)]"
       data-tilt={tilt}
       onClick={() => onOpen(burger)}
     >

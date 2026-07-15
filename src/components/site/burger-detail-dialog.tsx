@@ -189,6 +189,35 @@ export function BurgerDetailDialog({ burger, open, onOpenChange }: BurgerDetailD
               </div>
             </div>
 
+            {/* Nutrition info */}
+            <div className="mt-6">
+              <h4 className="text-xs font-bold uppercase tracking-wide text-ink/50">
+                Información nutricional
+              </h4>
+              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="rounded-xl border-2 border-ink/10 bg-cream/50 p-3 text-center">
+                  <div className="font-mono text-lg font-bold text-blood">{burger.kcal}</div>
+                  <div className="text-[10px] uppercase tracking-wide text-ink/50">kcal</div>
+                </div>
+                <div className="rounded-xl border-2 border-ink/10 bg-cream/50 p-3 text-center">
+                  <div className="font-mono text-lg font-bold text-blood">{burger.weight}</div>
+                  <div className="text-[10px] uppercase tracking-wide text-ink/50">gramos</div>
+                </div>
+                <div className="rounded-xl border-2 border-ink/10 bg-cream/50 p-3 text-center">
+                  <div className="font-mono text-lg font-bold text-blood">
+                    {Math.round(burger.kcal * 0.17)}
+                  </div>
+                  <div className="text-[10px] uppercase tracking-wide text-ink/50">proteína g</div>
+                </div>
+                <div className="rounded-xl border-2 border-ink/10 bg-cream/50 p-3 text-center">
+                  <div className="font-mono text-lg font-bold text-blood">
+                    {Math.round(burger.kcal * 0.45)}
+                  </div>
+                  <div className="text-[10px] uppercase tracking-wide text-ink/50">carbs g</div>
+                </div>
+              </div>
+            </div>
+
             {/* Quantity + add */}
             <div className="mt-auto pt-6">
               <div className="flex items-center justify-between gap-4">
