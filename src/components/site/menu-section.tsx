@@ -25,6 +25,20 @@ const SORTS = [
   { id: "rating", label: "Mejor calificadas" },
 ];
 
+function MenuCartoonBadge() {
+  return (
+    <svg viewBox="0 0 190 150" className="menu-cartoon-badge" aria-hidden="true">
+      <path d="M50 117 C54 90 69 67 95 48 C121 67 136 90 140 117Z" fill="#f91814" stroke="#1b1b1b" strokeWidth="8" strokeLinejoin="round" />
+      <path d="M73 49 C75 27 115 27 117 49" fill="#fff4d9" stroke="#1b1b1b" strokeWidth="8" strokeLinecap="round" />
+      <ellipse cx="80" cy="91" rx="9" ry="12" fill="#fff" stroke="#1b1b1b" strokeWidth="5" />
+      <ellipse cx="110" cy="91" rx="9" ry="12" fill="#fff" stroke="#1b1b1b" strokeWidth="5" />
+      <path d="M83 111 Q95 123 107 111" fill="none" stroke="#1b1b1b" strokeWidth="6" strokeLinecap="round" />
+      <path d="M50 93 C32 89 25 79 19 68 M140 93 C158 89 165 79 171 68" fill="none" stroke="#1b1b1b" strokeWidth="7" strokeLinecap="round" />
+      <path d="M15 67 L25 50 L32 68 L48 57 L44 77Z M175 67 L165 50 L158 68 L142 57 L146 77Z" fill="#ffd750" stroke="#1b1b1b" strokeWidth="6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function MenuSection() {
   const [burgers, setBurgers] = React.useState<Burger[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -81,31 +95,42 @@ export function MenuSection() {
   return (
     <section
       id="menu"
-      className="relative scroll-mt-20 bg-red py-24 sm:py-32"
+      className="menu-cartoon-section relative scroll-mt-20 bg-red py-20 sm:py-28"
       aria-label="Menú de hamburguesas"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div className="mb-4">
-              <Sticker rotate={-7} variant="mustard" className="text-2xl sm:text-3xl">
-                EL MENÚ
-              </Sticker>
+        <div className="menu-comic-header mb-10 grid gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(260px,.65fr)]">
+          <div className="menu-title-card relative overflow-hidden">
+            <div className="relative z-10 max-w-4xl">
+              <div className="mb-4">
+                <Sticker rotate={-5} variant="mustard-dark" className="text-xl sm:text-2xl">
+                  EL MENÚ · 8 PERSONAJES
+                </Sticker>
+              </div>
+              <h2 className="menu-comic-title font-display text-blood stroke-white-md">
+                <Reveal delay={0.1}><span className="block">OCHO BURGERS.</span></Reveal>
+                <Reveal delay={0.2}><span className="block">UNA OBSESIÓN.</span></Reveal>
+              </h2>
             </div>
-            <h2 className="font-display text-cream stroke-white-md h-section">
-              <Reveal delay={0.1}><span className="block">OCHO BURGERS.</span></Reveal>
-              <Reveal delay={0.2}><span className="block">UNA OBSESIÓN.</span></Reveal>
-            </h2>
+            <MenuCartoonBadge />
           </div>
-          <p className="max-w-md text-body text-cream/85">
-            Cada pieza es una declaración. Hecha a leña, con producto mexicano de temporada y sin
-            conservadores.
-          </p>
+          <div className="menu-copy-card">
+            <span className="menu-copy-kicker">Orden de la casa</span>
+            <p className="text-body text-ink/80">
+              Cada pieza es una declaración hecha a leña, con producto mexicano de temporada y sin
+              conservadores.
+            </p>
+            <div className="menu-copy-stamps" aria-label="Características del menú">
+              <span>Carne Angus</span>
+              <span>Hechas al fuego</span>
+              <span>Producto local</span>
+            </div>
+          </div>
         </div>
 
         {/* Filters bar */}
-        <div className="sticky top-20 z-30 -mx-4 bg-red/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl">
+        <div className="menu-filter-ticket sticky top-20 z-30 -mx-4 px-4 py-3 sm:mx-0 sm:rounded-2xl">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-1 items-center gap-2 overflow-x-auto pb-1">
               {CATEGORIES.map((c) => (
@@ -115,8 +140,8 @@ export function MenuSection() {
                   className={cn(
                     "shrink-0 rounded-full border-2 px-4 py-1.5 text-sm font-bold uppercase transition-all",
                     active === c.id
-                      ? "border-cream bg-cream text-blood"
-                      : "border-cream/40 text-cream hover:border-cream"
+                      ? "border-ink bg-mustard text-ink"
+                      : "border-ink/25 bg-cream text-ink hover:border-ink"
                   )}
                 >
                   {c.label}
@@ -125,13 +150,13 @@ export function MenuSection() {
             </div>
             <div className="flex items-center gap-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cream/50" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50" />
                 <Input
                   type="search"
                   placeholder="Buscar..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="h-9 w-full rounded-full border-2 border-cream/40 bg-transparent pl-9 pr-4 text-sm text-cream placeholder:text-cream/50 sm:w-48"
+                  className="h-11 w-full rounded-full border-2 border-ink/30 bg-cream pl-9 pr-4 text-sm text-ink placeholder:text-ink/45 sm:w-48"
                 />
               </div>
               <div className="relative">
@@ -139,7 +164,7 @@ export function MenuSection() {
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
                   aria-label="Ordenar"
-                  className="h-9 appearance-none rounded-full border-2 border-cream/40 bg-transparent pl-9 pr-8 text-sm font-bold text-cream focus:outline-none"
+                  className="h-11 appearance-none rounded-full border-2 border-ink/30 bg-cream pl-9 pr-8 text-sm font-bold text-ink focus:outline-none"
                 >
                   {SORTS.map((s) => (
                     <option key={s.id} value={s.id} className="text-ink">
@@ -147,7 +172,7 @@ export function MenuSection() {
                     </option>
                   ))}
                 </select>
-                <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cream/50" />
+                <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50" />
               </div>
             </div>
           </div>

@@ -11,6 +11,12 @@ export function CartoonBurger({ active }: CartoonBurgerProps) {
       role="img"
       aria-label="Hamburguesa caricaturesca de Carne Viva saludando"
     >
+      <g className="cartoon-burger-steam" fill="none" stroke="#fff4d9" strokeWidth="12" strokeLinecap="round">
+        <path d="M170 44 C148 24 182 13 163 -9" />
+        <path d="M260 29 C238 8 272 -3 253 -25" />
+        <path d="M350 44 C328 24 362 13 343 -9" />
+      </g>
+
       <g className="cartoon-burger-arm cartoon-burger-arm-left">
         <path d="M112 256 C70 244 52 217 38 190" fill="none" stroke="#1b1b1b" strokeWidth="12" strokeLinecap="round" />
         <path d="M39 190 C20 177 19 154 36 145 C49 138 59 149 56 161 C65 148 81 153 80 168 C78 183 61 194 39 190Z" fill="#fff" stroke="#1b1b1b" strokeWidth="9" strokeLinejoin="round" />

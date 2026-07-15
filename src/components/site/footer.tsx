@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { Flame, Instagram, Facebook, Twitter, MapPin, Phone, Mail } from "lucide-react";
 
 const FOOTER_LINKS = [
@@ -36,8 +37,26 @@ const FOOTER_LINKS = [
 ];
 
 export function Footer() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <footer className="burger-footer relative mt-auto overflow-hidden text-ink">
+      <motion.div
+        className="footer-bun-cap"
+        initial={reduceMotion ? false : { y: 54, scaleY: 0.72 }}
+        whileInView={{ y: 0, scaleY: 1 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.75, ease: [0.34, 1.56, 0.64, 1] }}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 1600 170" preserveAspectRatio="none">
+          <path d="M-10 128 C180 63 418 33 800 32 C1182 33 1420 63 1610 128 L1610 174 L-10 174Z" fill="#e7a447" stroke="#1b1b1b" strokeWidth="9" />
+          <path d="M83 125 C335 77 545 62 800 62 C1055 62 1265 77 1517 125" fill="none" stroke="#f5cb70" strokeWidth="22" strokeLinecap="round" opacity=".92" />
+          <path d="M112 145 C380 112 602 104 800 104 C998 104 1220 112 1488 145" fill="none" stroke="#c97a30" strokeWidth="10" strokeLinecap="round" opacity=".68" />
+        </svg>
+        <span>Pan inferior · último bocado</span>
+      </motion.div>
+
       <div className="burger-footer-ticket border-y-[3px] border-ink px-4 py-3">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-1 text-sm font-bold uppercase tracking-[0.12em] text-ink/80">
           {["Carne Angus", "Fuego a leña", "Producto mexicano", "Hecho en CDMX"].map((text) => (

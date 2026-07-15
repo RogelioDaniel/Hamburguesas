@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BurgerLayerTransition } from "./burger-layer-transition";
 
 export type BurgerLayer =
   | "lettuce"
@@ -22,6 +23,7 @@ export function BurgerChapter({ children, layer, label, step }: BurgerChapterPro
       data-burger-layer={layer}
       data-burger-step={step}
     >
+      <BurgerLayerTransition layer={layer} />
       <div className="burger-chapter-label" aria-hidden="true">
         <span>CAPA {String(step).padStart(2, "0")}</span>
         <strong>{label}</strong>
