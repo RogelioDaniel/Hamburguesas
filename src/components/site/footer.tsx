@@ -49,10 +49,78 @@ export function Footer() {
         transition={{ duration: 0.75, ease: [0.34, 1.56, 0.64, 1] }}
         aria-hidden="true"
       >
-        <svg viewBox="0 0 1600 170" preserveAspectRatio="none">
-          <path d="M-10 128 C180 63 418 33 800 32 C1182 33 1420 63 1610 128 L1610 174 L-10 174Z" fill="#e7a447" stroke="#1b1b1b" strokeWidth="9" />
-          <path d="M83 125 C335 77 545 62 800 62 C1055 62 1265 77 1517 125" fill="none" stroke="#f5cb70" strokeWidth="22" strokeLinecap="round" opacity=".92" />
-          <path d="M112 145 C380 112 602 104 800 104 C998 104 1220 112 1488 145" fill="none" stroke="#c97a30" strokeWidth="10" strokeLinecap="round" opacity=".68" />
+        <svg viewBox="0 0 1600 190" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="footer-bottom-bun" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stopColor="#f8ca68" />
+              <stop offset="0.45" stopColor="#e89d3d" />
+              <stop offset="1" stopColor="#bd6524" />
+            </linearGradient>
+            <linearGradient id="footer-bun-crumb" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stopColor="#fff0bc" />
+              <stop offset="1" stopColor="#f5c96a" />
+            </linearGradient>
+            <linearGradient id="footer-bun-crust" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stopColor="#c46d27" />
+              <stop offset="1" stopColor="#85401e" />
+            </linearGradient>
+          </defs>
+
+          {/* A cut-side lower brioche bun: pale crumb at the top, toasted shell below. */}
+          <path
+            d="M-22 67 C185 25 420 9 800 13 C1180 9 1415 25 1622 67 L1622 164 C1328 190 272 190 -22 164Z"
+            fill="url(#footer-bottom-bun)"
+            stroke="#1b1b1b"
+            strokeWidth="9"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M6 67 C210 34 448 23 800 26 C1152 23 1390 34 1594 67 L1594 96 C1363 73 1114 61 800 63 C486 61 237 73 6 96Z"
+            fill="url(#footer-bun-crumb)"
+          />
+          <path
+            d="M20 70 C239 42 470 35 800 38 C1130 35 1361 42 1580 70"
+            fill="none"
+            stroke="#ffe9a4"
+            strokeWidth="14"
+            strokeLinecap="round"
+            opacity=".96"
+          />
+          <path
+            d="M-12 132 C260 160 500 170 800 171 C1100 170 1340 160 1612 132 L1612 166 C1338 190 262 190 -12 166Z"
+            fill="url(#footer-bun-crust)"
+            opacity=".94"
+          />
+          <path
+            d="M82 121 C305 146 537 153 800 154 C1063 153 1295 146 1518 121"
+            fill="none"
+            stroke="#9c4d20"
+            strokeWidth="9"
+            strokeLinecap="round"
+            opacity=".58"
+          />
+          <path
+            d="M103 105 C330 129 555 136 800 137 C1045 136 1270 129 1497 105"
+            fill="none"
+            stroke="#f4b653"
+            strokeWidth="11"
+            strokeLinecap="round"
+            opacity=".65"
+          />
+          <path
+            d="M297 144 C353 151 414 154 478 155 M673 158 C738 162 807 163 875 162 M1125 155 C1190 154 1250 151 1306 144"
+            fill="none"
+            stroke="#71351d"
+            strokeWidth="6"
+            strokeLinecap="round"
+            opacity=".5"
+          />
+          <g fill="#d88831" opacity=".56">
+            <ellipse cx="245" cy="91" rx="10" ry="5" />
+            <ellipse cx="506" cy="83" rx="8" ry="4" />
+            <ellipse cx="1055" cy="84" rx="9" ry="4.5" />
+            <ellipse cx="1354" cy="91" rx="10" ry="5" />
+          </g>
         </svg>
         <span>Pan inferior · último bocado</span>
       </motion.div>

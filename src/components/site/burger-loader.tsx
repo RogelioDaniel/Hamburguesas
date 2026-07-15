@@ -16,6 +16,9 @@ const TIMELINE = {
 const BRAND = {
   bun: 0xe5a64a,
   bunTop: 0xf0b85a,
+  bunCrumb: 0xffdc8a,
+  bunToast: 0xb8662a,
+  bunDarkToast: 0x87421f,
   patty: 0x5a2e1b,
   veggiePatty: 0x713d25,
   cheese: 0xffd750,
@@ -627,10 +630,62 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
       return topBun;
     };
 
+    const makeBottomBun = () => {
+      const bun = new THREE.Group();
+      const profile = [
+        new THREE.Vector2(0, -0.29),
+        new THREE.Vector2(0.7, -0.3),
+        new THREE.Vector2(0.98, -0.24),
+        new THREE.Vector2(1.08, -0.11),
+        new THREE.Vector2(1.1, 0.02),
+        new THREE.Vector2(1.04, 0.13),
+        new THREE.Vector2(0.91, 0.23),
+        new THREE.Vector2(0.62, 0.3),
+        new THREE.Vector2(0, 0.31),
+      ];
+      const body = outlinedMesh(
+        tracked(new THREE.LatheGeometry(profile, 36)),
+        BRAND.bun,
+        0.045
+      );
+      bun.add(body);
+
+      const cutFace = outlinedMesh(
+        tracked(new THREE.CylinderGeometry(0.94, 0.9, 0.06, 32)),
+        BRAND.bunCrumb,
+        0.022
+      );
+      cutFace.position.y = 0.3;
+      bun.add(cutFace);
+
+      const toastRing = new THREE.Mesh(
+        tracked(new THREE.TorusGeometry(0.99, 0.045, 7, 36)),
+        toon(BRAND.bunToast)
+      );
+      toastRing.rotation.x = Math.PI / 2;
+      toastRing.position.y = -0.22;
+      bun.add(toastRing);
+
+      const toastMarks = new THREE.Group();
+      [-0.48, 0, 0.48].forEach((x, index) => {
+        const mark = new THREE.Mesh(
+          tracked(new THREE.SphereGeometry(index === 1 ? 0.16 : 0.13, 12, 7)),
+          toon(BRAND.bunDarkToast)
+        );
+        mark.scale.set(1.55, 0.14, 0.5);
+        mark.position.set(x, -0.18, index === 1 ? 0.86 : 0.73);
+        mark.rotation.z = index === 1 ? 0.04 : index === 0 ? -0.14 : 0.14;
+        toastMarks.add(mark);
+      });
+      bun.add(toastMarks);
+
+      return bun;
+    };
+
     const makeLayer = (kind: IngredientKind): THREE.Object3D => {
       switch (kind) {
         case "bottomBun":
-          return roundedLayer(1.02, 0.43, BRAND.bun);
+          return makeBottomBun();
         case "beefPatty":
           return roundedLayer(1.12, 0.27, BRAND.patty);
         case "veggiePatty":

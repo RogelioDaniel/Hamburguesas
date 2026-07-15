@@ -17,6 +17,7 @@ const GUIDE_LAYERS = [
 export function BurgerScrollGuide() {
   const [activeStep, setActiveStep] = React.useState(1);
   const [hoveredStep, setHoveredStep] = React.useState<number | null>(null);
+  const [guideVisible, setGuideVisible] = React.useState(false);
 
   React.useEffect(() => {
     const chapters = Array.from(
@@ -41,8 +42,11 @@ export function BurgerScrollGuide() {
       if (scrollFrame) return;
       scrollFrame = window.requestAnimationFrame(() => {
         scrollFrame = 0;
-        const beforeFirstChapter = chapters[0].getBoundingClientRect().top > window.innerHeight * 0.32;
-        if (beforeFirstChapter) setActiveStep(1);
+        const firstChapterTop = chapters[0].getBoundingClientRect().top;
+        const hasReachedGreenLayer = firstChapterTop <= window.innerHeight * 0.72;
+
+        setGuideVisible(hasReachedGreenLayer);
+        if (!hasReachedGreenLayer) setActiveStep(1);
       });
     };
 
@@ -64,8 +68,14 @@ export function BurgerScrollGuide() {
 
   return (
     <nav
-      className="burger-scroll-guide fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center xl:flex"
+      className={`burger-scroll-guide fixed right-4 top-1/2 z-40 hidden flex-col items-center transition-[transform,opacity] duration-300 ease-out xl:flex ${
+        guideVisible
+          ? "pointer-events-auto -translate-y-1/2 opacity-100"
+          : "pointer-events-none translate-x-6 -translate-y-1/2 opacity-0"
+      }`}
       aria-label={`Recorrido por la hamburguesa, capa ${activeStep} de ${GUIDE_LAYERS.length}`}
+      aria-hidden={!guideVisible}
+      inert={guideVisible ? undefined : true}
       onMouseLeave={() => setHoveredStep(null)}
     >
       <span className="mini-mascot-label">Tu guía</span>

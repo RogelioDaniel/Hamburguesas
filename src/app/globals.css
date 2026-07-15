@@ -1570,28 +1570,30 @@ main section[id] {
 .burger-footer {
   border-top: 0;
   background:
-    radial-gradient(ellipse at 24% 28%, rgba(255, 239, 189, 0.75) 0 7px, transparent 8px),
-    radial-gradient(ellipse at 72% 18%, rgba(255, 239, 189, 0.65) 0 6px, transparent 7px),
-    linear-gradient(180deg, #f0b85a 0%, #d9913d 100%);
+    radial-gradient(ellipse at 24% 28%, rgba(255, 239, 189, 0.62) 0 7px, transparent 8px),
+    radial-gradient(ellipse at 72% 18%, rgba(255, 239, 189, 0.52) 0 6px, transparent 7px),
+    linear-gradient(180deg, #efb553 0%, #d18335 100%);
 }
 
 .footer-bun-cap {
   position: relative;
-  height: clamp(105px, 10vw, 165px);
+  height: clamp(118px, 11.5vw, 182px);
   margin-bottom: -3px;
   transform-origin: 50% 100%;
+  isolation: isolate;
 }
 
 .footer-bun-cap svg {
   display: block;
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 8px 0 rgba(91, 45, 22, 0.14));
 }
 
 .footer-bun-cap span {
   position: absolute;
   left: 50%;
-  bottom: 1.1rem;
+  bottom: 0.8rem;
   width: max-content;
   max-width: calc(100% - 2rem);
   transform: translateX(-50%) rotate(-1deg);

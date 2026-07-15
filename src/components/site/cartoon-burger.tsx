@@ -1,3 +1,4 @@
+import * as React from "react";
 import { motion, type MotionStyle, type MotionValue, useTransform } from "framer-motion";
 
 interface CartoonBurgerProps {
@@ -11,6 +12,66 @@ interface LayerMotionConfig {
   x: [number, number, number, number, number];
   y: [number, number, number, number, number];
   rotate: [number, number, number, number, number];
+}
+
+type HeroRecipe = {
+  key: string;
+  name: string;
+  produce: "tomato" | "avocado" | "jalapeno";
+  cheese: "oaxaca" | "cheddar";
+  patty: "beef" | "veggie";
+  garnish: "none" | "onion" | "bacon";
+  lettuce: "crisp" | "avocado";
+};
+
+/* These are house combinations, never a free-form ingredient lottery. */
+const HERO_RECIPES: HeroRecipe[] = [
+  {
+    key: "clasica",
+    name: "La Clásica",
+    produce: "tomato",
+    cheese: "cheddar",
+    patty: "beef",
+    garnish: "none",
+    lettuce: "crisp",
+  },
+  {
+    key: "oaxaquena",
+    name: "La Oaxaqueña",
+    produce: "avocado",
+    cheese: "oaxaca",
+    patty: "beef",
+    garnish: "onion",
+    lettuce: "avocado",
+  },
+  {
+    key: "tatemada",
+    name: "La Tatemada",
+    produce: "jalapeno",
+    cheese: "cheddar",
+    patty: "beef",
+    garnish: "bacon",
+    lettuce: "crisp",
+  },
+  {
+    key: "verde",
+    name: "La Verde",
+    produce: "avocado",
+    cheese: "oaxaca",
+    patty: "veggie",
+    garnish: "none",
+    lettuce: "avocado",
+  },
+];
+
+function chooseHeroRecipeIndex() {
+  try {
+    const random = new Uint32Array(1);
+    crypto.getRandomValues(random);
+    return random[0] % HERO_RECIPES.length;
+  } catch {
+    return Math.floor(Math.random() * HERO_RECIPES.length);
+  }
 }
 
 function useLayerMotion(progress: MotionValue<number>, config: LayerMotionConfig) {
@@ -31,6 +92,13 @@ export function CartoonBurger({
   scrollProgress,
   reducedMotion = false,
 }: CartoonBurgerProps) {
+  const [recipeIndex, setRecipeIndex] = React.useState(0);
+  const recipe = HERO_RECIPES[recipeIndex];
+
+  React.useEffect(() => {
+    setRecipeIndex(chooseHeroRecipeIndex());
+  }, []);
+
   const top = useLayerMotion(scrollProgress, {
     points: [0.015, 0.08, 0.1, 0.2, 0.28],
     x: [0, -5, -5, -12, -22],
@@ -117,8 +185,9 @@ export function CartoonBurger({
       viewBox="0 0 520 430"
       className="cartoon-burger-svg h-auto w-full"
       data-active={active ? "true" : "false"}
+      data-recipe={recipe.key}
       role="img"
-      aria-label="Hamburguesa caricaturesca de Carne Viva que se desarma al avanzar"
+      aria-label={`${recipe.name}, hamburguesa caricaturesca de Carne Viva que se desarma al avanzar`}
     >
       <motion.g className="cartoon-burger-idle" style={idleStyle}>
         <motion.g style={scrollStyle({ opacity: ambientOpacity })}>
@@ -145,35 +214,87 @@ export function CartoonBurger({
 
         <motion.g className="cartoon-scroll-layer" style={scrollStyle(bottom)}>
           <g className="cartoon-layer cartoon-layer-bottom">
-            <path d="M105 328 C112 380 155 402 260 402 C365 402 408 380 415 328Z" fill="#e5a64a" stroke="#1b1b1b" strokeWidth="10" strokeLinejoin="round" />
-            <path d="M129 350 C174 372 346 372 391 350" fill="none" stroke="#f3c96e" strokeWidth="12" strokeLinecap="round" opacity=".8" />
+            <path d="M102 326 C128 310 181 305 260 306 C339 305 392 310 418 326 C414 364 385 391 349 400 C300 411 220 411 171 400 C135 391 106 364 102 326Z" fill="#e8a84a" stroke="#1b1b1b" strokeWidth="10" strokeLinejoin="round" />
+            <path d="M119 329 C158 318 211 316 260 317 C309 316 362 318 401 329 C390 345 343 351 260 351 C177 351 130 345 119 329Z" fill="#ffe09a" stroke="#1b1b1b" strokeWidth="5" strokeLinejoin="round" />
+            <path d="M125 355 C173 378 347 378 395 355" fill="none" stroke="#f7c868" strokeWidth="13" strokeLinecap="round" opacity=".95" />
+            <path d="M133 379 C181 397 339 397 387 379" fill="none" stroke="#bd6c2e" strokeWidth="11" strokeLinecap="round" opacity=".8" />
+            <path d="M168 389 C191 396 215 399 240 400 M282 400 C307 399 331 396 354 389" fill="none" stroke="#8e4824" strokeWidth="6" strokeLinecap="round" opacity=".6" />
+            <g fill="#cd7a31" opacity=".6">
+              <ellipse cx="170" cy="365" rx="7" ry="3" />
+              <ellipse cx="221" cy="372" rx="5" ry="2.5" />
+              <ellipse cx="310" cy="372" rx="5" ry="2.5" />
+              <ellipse cx="355" cy="365" rx="7" ry="3" />
+            </g>
           </g>
         </motion.g>
 
         <motion.g className="cartoon-scroll-layer" style={scrollStyle(patty)}>
           <g className="cartoon-layer cartoon-layer-patty">
-            <path d="M90 285 C99 258 126 249 161 252 C212 242 309 242 360 252 C395 249 422 258 430 285 C438 312 405 331 371 328 C318 338 202 338 149 328 C115 331 82 312 90 285Z" fill="#5a2e1b" stroke="#1b1b1b" strokeWidth="10" strokeLinejoin="round" />
-            <path d="M145 284 L190 272 M238 290 L282 276 M328 286 L373 274" stroke="#8e4a28" strokeWidth="9" strokeLinecap="round" />
+            <path d="M90 285 C99 258 126 249 161 252 C212 242 309 242 360 252 C395 249 422 258 430 285 C438 312 405 331 371 328 C318 338 202 338 149 328 C115 331 82 312 90 285Z" fill={recipe.patty === "veggie" ? "#5d5529" : "#5a2e1b"} stroke="#1b1b1b" strokeWidth="10" strokeLinejoin="round" />
+            <path d="M145 284 L190 272 M238 290 L282 276 M328 286 L373 274" stroke={recipe.patty === "veggie" ? "#94a345" : "#8e4a28"} strokeWidth="9" strokeLinecap="round" />
           </g>
         </motion.g>
 
         <motion.g className="cartoon-scroll-layer" style={scrollStyle(cheese)}>
           <g className="cartoon-layer cartoon-layer-cheese">
-            <path d="M104 250 L162 228 L260 237 L358 228 L416 250 L385 282 L346 271 L329 300 L294 270 L251 289 L215 269 L180 294 L159 269 L126 280Z" fill="#ffd750" stroke="#1b1b1b" strokeWidth="9" strokeLinejoin="round" />
+            {recipe.garnish === "bacon" && (
+              <g fill="#b83b27" stroke="#1b1b1b" strokeWidth="7" strokeLinejoin="round">
+                <path d="M133 266 L190 253 L238 271 L287 254 L355 271 L344 289 L286 278 L239 294 L183 276 L144 287Z" />
+                <path d="M166 277 L213 267 L267 284 L320 268 L365 280 L352 294 L315 285 L268 300 L211 282 L176 291Z" opacity=".94" />
+              </g>
+            )}
+            {recipe.cheese === "oaxaca" ? (
+              <>
+                <path d="M103 250 C135 230 172 228 207 237 C238 228 282 228 313 237 C348 228 385 230 417 250 L390 273 L352 269 L331 299 L298 271 L262 291 L224 270 L187 295 L164 269 L128 281Z" fill="#fff0bd" stroke="#1b1b1b" strokeWidth="9" strokeLinejoin="round" />
+                <path d="M148 249 C190 238 331 238 374 249" fill="none" stroke="#f6c764" strokeWidth="8" strokeLinecap="round" opacity=".75" />
+              </>
+            ) : (
+              <path d="M104 250 L162 228 L260 237 L358 228 L416 250 L385 282 L346 271 L329 300 L294 270 L251 289 L215 269 L180 294 L159 269 L126 280Z" fill="#ffd750" stroke="#1b1b1b" strokeWidth="9" strokeLinejoin="round" />
+            )}
           </g>
         </motion.g>
 
         <motion.g className="cartoon-scroll-layer" style={scrollStyle(tomato)}>
           <g className="cartoon-layer cartoon-layer-tomato">
-            <path d="M104 225 C121 200 166 195 207 202 C239 194 281 194 313 202 C354 195 399 200 416 225 C403 247 363 252 323 245 C285 253 235 253 197 245 C157 252 117 247 104 225Z" fill="#f91814" stroke="#1b1b1b" strokeWidth="9" strokeLinejoin="round" />
-            <path d="M159 222 C193 210 327 210 361 222" fill="none" stroke="#ff6860" strokeWidth="8" strokeLinecap="round" opacity=".72" />
+            {recipe.produce === "tomato" && (
+              <>
+                <path d="M104 225 C121 200 166 195 207 202 C239 194 281 194 313 202 C354 195 399 200 416 225 C403 247 363 252 323 245 C285 253 235 253 197 245 C157 252 117 247 104 225Z" fill="#f91814" stroke="#1b1b1b" strokeWidth="9" strokeLinejoin="round" />
+                <path d="M159 222 C193 210 327 210 361 222" fill="none" stroke="#ff6860" strokeWidth="8" strokeLinecap="round" opacity=".72" />
+              </>
+            )}
+            {recipe.produce === "avocado" && (
+              <>
+                <path d="M110 227 C132 198 175 194 211 205 C240 190 280 190 309 205 C345 194 388 198 410 227 C391 245 354 251 316 242 C282 253 238 253 204 242 C166 251 129 245 110 227Z" fill="#8ebe42" stroke="#1b1b1b" strokeWidth="9" strokeLinejoin="round" />
+                <ellipse cx="260" cy="224" rx="30" ry="16" fill="#6d4328" stroke="#1b1b1b" strokeWidth="6" />
+                <path d="M149 222 C180 210 205 208 223 211 M297 211 C320 208 347 212 372 222" fill="none" stroke="#c7e46b" strokeWidth="8" strokeLinecap="round" opacity=".78" />
+              </>
+            )}
+            {recipe.produce === "jalapeno" && (
+              <g fill="#4a8f2f" stroke="#1b1b1b" strokeWidth="7">
+                <ellipse cx="174" cy="223" rx="38" ry="17" />
+                <ellipse cx="260" cy="217" rx="42" ry="18" />
+                <ellipse cx="346" cy="223" rx="38" ry="17" />
+                <g fill="#f6e4a1" strokeWidth="3">
+                  <circle cx="169" cy="222" r="5" />
+                  <circle cx="252" cy="216" r="5" />
+                  <circle cx="273" cy="219" r="4" />
+                  <circle cx="350" cy="222" r="5" />
+                </g>
+              </g>
+            )}
           </g>
         </motion.g>
 
         <motion.g className="cartoon-scroll-layer" style={scrollStyle(lettuce)}>
           <g className="cartoon-layer cartoon-layer-lettuce">
-            <path d="M89 204 L115 180 L150 188 L177 170 L213 184 L250 164 L286 184 L322 168 L353 188 L389 178 L431 204 L405 224 L367 216 L335 232 L296 217 L258 234 L220 217 L181 231 L148 215 L111 224Z" fill="#72aa35" stroke="#1b1b1b" strokeWidth="9" strokeLinejoin="round" />
-            <path d="M129 200 C190 181 330 181 391 200" fill="none" stroke="#a9d75a" strokeWidth="8" strokeLinecap="round" opacity=".75" />
+            <path d="M89 204 L115 180 L150 188 L177 170 L213 184 L250 164 L286 184 L322 168 L353 188 L389 178 L431 204 L405 224 L367 216 L335 232 L296 217 L258 234 L220 217 L181 231 L148 215 L111 224Z" fill={recipe.lettuce === "avocado" ? "#8dbb42" : "#72aa35"} stroke="#1b1b1b" strokeWidth="9" strokeLinejoin="round" />
+            <path d="M129 200 C190 181 330 181 391 200" fill="none" stroke={recipe.lettuce === "avocado" ? "#c4df68" : "#a9d75a"} strokeWidth="8" strokeLinecap="round" opacity=".75" />
+            {recipe.garnish === "onion" && (
+              <g fill="none" stroke="#d9a3c5" strokeWidth="9" strokeLinecap="round">
+                <path d="M157 198 C172 181 194 181 209 198" />
+                <path d="M309 198 C325 181 347 181 363 198" />
+              </g>
+            )}
           </g>
         </motion.g>
 
