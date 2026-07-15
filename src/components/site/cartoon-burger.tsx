@@ -96,7 +96,13 @@ export function CartoonBurger({
   const recipe = HERO_RECIPES[recipeIndex];
 
   React.useEffect(() => {
-    setRecipeIndex(chooseHeroRecipeIndex());
+    // Keep the server and first client paint deterministic. The actual recipe
+    // is selected on the next browser task while the full-page intro is still
+    // covering the hero, so the character never visibly swaps in place.
+    const randomize = window.setTimeout(() => {
+      setRecipeIndex(chooseHeroRecipeIndex());
+    }, 0);
+    return () => window.clearTimeout(randomize);
   }, []);
 
   const top = useLayerMotion(scrollProgress, {

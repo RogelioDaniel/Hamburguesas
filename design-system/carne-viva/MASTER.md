@@ -48,7 +48,7 @@ Signature event, on every full page load by explicit product direction:
 
 | Subject cue | Trigger | Response | Purpose |
 | --- | --- | --- | --- |
-| Coherent recipe assembly + clumsy cook + ketchup | Every page load | Three.js chooses a valid house recipe, stacks its layers, a cartoon cook hits them, and ketchup fills the camera and drains down | Make each visit feel freshly prepared and reveal the page |
+| Coherent recipe assembly + clumsy cook + ketchup | Every page load | Three.js chooses a valid lead recipe plus distinct supporting mini burgers, stacks every layer with its own material physics, a cartoon cook hits them, and ketchup fills the camera and drains down | Make each visit feel freshly prepared and reveal the page |
 
 The full intro lasts about 8.5 seconds. The ketchup impact is followed by a readable full-screen hold, then an uneven column-based descent with delayed edges, elastic tethers, and wobble so the sauce reads as a viscous semi-solid instead of a rigid wipe.
 
@@ -59,7 +59,9 @@ Supporting responses:
 | Grill sear | Burger-card hover | Three brief grill marks appear | Connect exploration to cooking |
 | Ketchup squeeze | Add to cart | Small sauce splat and copy confirmation | Confirm the action after cart state updates |
 | Condiment drip | Hero CTA hover/focus | Button sauce forms one drip | Make primary actions feel branded |
+| Sauce jump | Internal section link or CTA | A randomly chosen ketchup, mustard, or mayo curtain covers, performs the anchor jump, then slides away | Make in-page navigation feel like moving through a burger instead of a browser jump |
 | Heat/steam | Hero product hover | Three short steam wisps | Reward product inspection |
+| Burger card appetite | Card re-entry, hover, focus, tap or add | A finite `¡ÑAM!`, sear marks, steam and sticker/price reactions answer the interaction | Make menu browsing tactile without turning cards into autonomous animations |
 | Opening title card | Intro completion | The split hero title, cartoon burger, stickers, and order ticket enter with short squash-and-stretch reactions | Carry the 90s-cartoon energy into the first section |
 | Ingredient journey | Scroll between chapters | Each content group becomes a recognizable burger layer while a small desktop stack marks progress | Turn ordinary page depth into the act of assembling and eating through a burger |
 | Hero mascot idle | While the hero is visible | The burger hops, waves, steams, and lets its ingredients lag behind with light squash-and-stretch | Make the house mascot feel alive without animating the whole interface |
@@ -70,11 +72,13 @@ Supporting responses:
 | Sartén de filosofía | While the manifesto is visible | The pan periodically snaps and tosses its tomato and cheese with a readable `¡FLIP!` reaction | Keep the field-to-kitchen story alive after its entrance |
 | Questions and reviews | Section entry and interaction | A worried mustard bottle occupies a reserved answer-station card while straight accordion tickets and review speech bubbles react sparingly | Give utility-heavy content the same cartoon authorship without harming alignment or readability |
 | Bottom-bun return | Footer enters the viewport and the up arrow is pressed | The house burger points at the arrow; ketchup rises in uneven columns, fully covers the viewport, performs an instant covered reset, holds briefly, and drains to reveal the ready hero | Make the return trip a clear, branded transition instead of an unexplained jump |
+| WhatsApp call-in | Floating WhatsApp button | A hand-drawn chat mascot, comic burst and spring-open order panel appear; Escape and the close button return focus to the trigger | Keep a conversion action inside the same 90s cartoon universe |
 
 Rules:
 
 - Three.js is required for the signature event and must be a real production import.
 - Randomness selects from named, valid recipes; it never produces arbitrary ingredient combinations.
+- Each loader visit shows a lead burger and one or two non-duplicated supporting recipes; compact screens use only one supporting burger to protect the renderer budget.
 - Use one WebGL renderer and cap DPR at 1.35.
 - The page is functional beneath the overlay; the intro has a hard timeout and a skip control.
 - Skip WebGL for reduced motion, Save-Data, or unsupported contexts.
@@ -92,6 +96,7 @@ Rules:
 - Intro ingredients collide from their measured Three.js bounds, not from a decorative fixed gap. Every layer uses a material profile for mass, restitution, damping, squash and wobble, so buns compress softly, meat lands heavily, vegetables flex and cheese settles without intersecting its neighbors. The deterministic fixed-step solver must always reach the same stable stack for a chosen recipe.
 - At 375–400px the loader keeps the same ingredient models, narrows the camera and sends the cook down from above. The full stack, recipe label, skip control and ketchup reveal must remain inside the safe viewport.
 - Mobile navigation is one coordinated stack: `--promo-bar-height`, `--nav-bar-height` and `--site-header-offset` are the only offsets used by the navbar, anchors and sticky order filters. Down-scroll hiding uses hysteresis plus a short fade/slide; opening the drawer always restores the navbar and the drawer sits above the promotion.
+- Sticky menu controls reserve the top visual layer on mobile; card actions, floating controls and menu imagery must stay below it while the result grid scrolls beneath.
 - Card-by-card exploration is selective, never global. At 480px and below, ingredients, promotions, reviews and loyalty tiers may use an `84vw` horizontal rail with `scroll-snap-type: x proximity` and a visible slice of the next card. Forms, FAQ, menu results, chapters, gallery and footer keep native vertical scrolling.
 - The footer mascot is revealed by a dedicated end sentinel, not by the first footer intersection. Mobile size is deliberately smaller and the sentinel reserves its visual space, so neither the mascot nor the return arrow covers legal copy or opening hours.
 

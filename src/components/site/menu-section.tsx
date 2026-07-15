@@ -134,13 +134,13 @@ export function MenuSection() {
 
         {/* Filters bar */}
         <div
-          className="menu-filter-ticket sticky z-30 -mx-4 px-4 py-3 transition-[top] duration-200 ease-out motion-reduce:transition-none sm:mx-0 sm:rounded-2xl"
+          className="menu-filter-ticket sticky z-40 -mx-4 px-4 py-3 transition-[top] duration-200 ease-out motion-reduce:transition-none sm:mx-0 sm:rounded-2xl"
           style={{
             top: "var(--site-header-offset, calc(var(--nav-bar-height, 5rem) + var(--promo-bar-height, 0px)))",
           }}
         >
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-1 items-center gap-2 overflow-x-auto pb-1">
+            <div data-menu-categories className="flex flex-1 items-center gap-2 overflow-x-auto pb-1">
               {CATEGORIES.map((c) => (
                 <button
                   key={c.id}
@@ -156,7 +156,7 @@ export function MenuSection() {
                 </button>
               ))}
             </div>
-            <div className="grid min-w-0 grid-cols-2 items-center gap-2">
+            <div data-menu-controls className="grid min-w-0 grid-cols-2 items-center gap-2">
               <div className="relative min-w-0">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50" />
                 <Input
@@ -214,7 +214,7 @@ export function MenuSection() {
               </span>
               <span className="hidden sm:block">Precios en MXN · IVA incluido</span>
             </div>
-            <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="burger-menu-grid relative z-0 mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filtered.map((b, i) => (
                 <BurgerCard key={b.id} burger={b} index={i} onOpen={openBurger} />
               ))}

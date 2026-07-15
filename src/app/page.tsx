@@ -22,6 +22,7 @@ import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { StickyCartPreview } from "@/components/site/sticky-cart-preview";
 import { BurgerChapter } from "@/components/site/burger-chapter";
 import { BurgerScrollGuide } from "@/components/site/burger-scroll-guide";
+import { SauceNavigationTransition } from "@/components/site/sauce-navigation-transition";
 
 export default function Home() {
   return (
@@ -67,6 +68,7 @@ export default function Home() {
       <Footer />
       <CartSheet />
       <BackToTop />
+      <SauceNavigationTransition />
       <WhatsAppButton />
       <StickyCartPreview />
     </div>

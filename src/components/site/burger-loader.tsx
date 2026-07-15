@@ -96,6 +96,23 @@ interface LayerBody {
   profile: MaterialProfile;
 }
 
+interface BurgerAssembly {
+  recipe: BurgerRecipe;
+  root: THREE.Group;
+  stack: LayerBody[];
+  bottomY: number;
+  position: THREE.Vector3;
+  scale: number;
+}
+
+interface AssemblyBlueprint {
+  recipe: BurgerRecipe;
+  position: THREE.Vector3;
+  scale: number;
+  startDelay: number;
+  cadence: number;
+}
+
 const BURGER_RECIPES: BurgerRecipe[] = [
   {
     name: "La Clásica",
@@ -323,14 +340,30 @@ const GRAVITY = 31;
 const SPAWN_HEIGHT = 4.8;
 const SETTLE_WINDOW = 170;
 
-function chooseRecipe() {
+function randomIndex(length: number) {
+  if (length <= 1) return 0;
   try {
     const random = new Uint32Array(1);
     crypto.getRandomValues(random);
-    return BURGER_RECIPES[random[0] % BURGER_RECIPES.length];
+    return random[0] % length;
   } catch {
-    return BURGER_RECIPES[Math.floor(Math.random() * BURGER_RECIPES.length)];
+    return Math.floor(Math.random() * length);
   }
+}
+
+function chooseRecipe() {
+  return BURGER_RECIPES[randomIndex(BURGER_RECIPES.length)];
+}
+
+function chooseSupportingRecipes(lead: BurgerRecipe, count: number) {
+  const pool = BURGER_RECIPES.filter((recipe) => recipe.name !== lead.name);
+  const supporting: BurgerRecipe[] = [];
+
+  while (supporting.length < count && pool.length > 0) {
+    supporting.push(pool.splice(randomIndex(pool.length), 1)[0]);
+  }
+
+  return supporting;
 }
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
@@ -452,7 +485,14 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
     const recipeName = recipeNameRef.current;
     if (!mount) return;
 
+    const compactAtBoot =
+      window.innerWidth < 640 ||
+      window.innerWidth / Math.max(1, window.innerHeight) < 0.78;
     const recipe = chooseRecipe();
+    const supportingRecipes = chooseSupportingRecipes(
+      recipe,
+      compactAtBoot ? 1 : 2
+    );
     if (recipeName) recipeName.textContent = recipe.name;
 
     let renderer: THREE.WebGLRenderer;
@@ -713,86 +753,141 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
       }
     };
 
-    const layerCadence =
-      1500 / Math.max(1, recipe.layers.length - 1);
-    const stack: LayerBody[] = recipe.layers.map((layer, index) => {
-      const visual = makeLayer(layer.kind);
-      visual.updateWorldMatrix(true, true);
-      const bounds = new THREE.Box3().setFromObject(visual);
-      const root = new THREE.Group();
-      root.add(visual);
+    const layerCadence = 1500 / Math.max(1, recipe.layers.length - 1);
+    const supportingBlueprints: AssemblyBlueprint[] = compactAtBoot
+      ? supportingRecipes.map((supportingRecipe, index) => ({
+          recipe: supportingRecipe,
+          position: new THREE.Vector3(1.27, -0.92 - index * 0.08, -0.9),
+          scale: 0.34,
+          startDelay: 330 + index * 120,
+          cadence: 1220 / Math.max(1, supportingRecipe.layers.length - 1),
+        }))
+      : supportingRecipes.map((supportingRecipe, index) => ({
+          recipe: supportingRecipe,
+          position: new THREE.Vector3(
+            index === 0 ? -2.18 : 2.18,
+            index === 0 ? -0.43 : -0.36,
+            index === 0 ? -0.72 : -0.86
+          ),
+          scale: 0.47,
+          startDelay: 230 + index * 160,
+          cadence: 1240 / Math.max(1, supportingRecipe.layers.length - 1),
+        }));
+    const assemblyBlueprints: AssemblyBlueprint[] = [
+      {
+        recipe,
+        position: new THREE.Vector3(0, 0, 0),
+        scale: 1,
+        startDelay: 0,
+        cadence: layerCadence,
+      },
+      ...supportingBlueprints,
+    ];
 
-      const profile = MATERIAL_PROFILES[layer.kind];
-      const direction = index % 2 === 0 ? -1 : 1;
-      const massResponse = Math.min(
-        1.48,
-        Math.max(0.72, 1 / Math.sqrt(profile.mass))
-      );
-      const compactAngle = index * Math.PI * (3 - Math.sqrt(5)) - Math.PI / 2;
-      const compactStrength =
-        (1.15 + (index % 3) * 0.28) * (0.78 + massResponse * 0.22);
+    const assemblies: BurgerAssembly[] = assemblyBlueprints.map(
+      (blueprint, assemblyIndex) => {
+        const stack: LayerBody[] = blueprint.recipe.layers.map(
+          (layer, index) => {
+            const visual = makeLayer(layer.kind);
+            visual.updateWorldMatrix(true, true);
+            const bounds = new THREE.Box3().setFromObject(visual);
+            const root = new THREE.Group();
+            root.add(visual);
 
-      return {
-        kind: layer.kind,
-        root,
-        visual,
-        minY: bounds.min.y,
-        maxY: bounds.max.y,
-        targetY: 0,
-        velocity: new THREE.Vector3(
-          direction *
-            (1.3 + (index % 3) * 0.38) *
-            (0.8 + massResponse * 0.2),
-          (2.3 + index * 0.4) * (0.8 + massResponse * 0.2),
-          direction * 0.32
-        ),
-        compactVelocity: new THREE.Vector3(
-          Math.cos(compactAngle) * compactStrength,
-          (2.45 + index * 0.34) * (0.78 + massResponse * 0.22),
-          Math.sin(compactAngle) * 0.36
-        ),
-        spin:
-          direction *
-          (2.4 + index * 0.35) *
-          (0.88 + profile.wobble * 0.35),
-        vy: 0,
-        angle: 0,
-        angularVelocity: 0,
-        compression: 0,
-        compressionVelocity: 0,
-        active: false,
-        sleeping: false,
-        sleepFrames: 0,
-        inContact: false,
-        startTime: index * layerCadence,
-        profile,
-      };
-    });
+            const profile = MATERIAL_PROFILES[layer.kind];
+            const direction =
+              (index + assemblyIndex) % 2 === 0 ? -1 : 1;
+            const massResponse = Math.min(
+              1.48,
+              Math.max(0.72, 1 / Math.sqrt(profile.mass))
+            );
+            const compactAngle =
+              (index + assemblyIndex * 3) * Math.PI * (3 - Math.sqrt(5)) -
+              Math.PI / 2;
+            const compactStrength =
+              (1.15 + (index % 3) * 0.28) *
+              (0.78 + massResponse * 0.22);
 
-    for (let index = 1; index < stack.length; index += 1) {
-      const lower = stack[index - 1];
-      const upper = stack[index];
-      upper.targetY =
-        lower.targetY +
-        lower.maxY -
-        upper.minY +
-        Math.max(lower.profile.clearance, upper.profile.clearance);
-    }
-    const bottomEdge = stack[0].targetY + stack[0].minY;
-    const topLayer = stack[stack.length - 1];
-    const topEdge = topLayer.targetY + topLayer.maxY;
-    const stackOffset = -0.28 - (bottomEdge + topEdge) / 2;
-    const stackBottomY = bottomEdge + stackOffset;
-    stack.forEach((layer, index) => {
-      layer.targetY += stackOffset;
-      layer.root.position.set(
-        0,
-        layer.targetY + SPAWN_HEIGHT + index * 0.06,
-        0
-      );
-      layer.root.visible = false;
-      burger.add(layer.root);
-    });
+            return {
+              kind: layer.kind,
+              root,
+              visual,
+              minY: bounds.min.y,
+              maxY: bounds.max.y,
+              targetY: 0,
+              velocity: new THREE.Vector3(
+                direction *
+                  (1.3 + (index % 3) * 0.38) *
+                  (0.8 + massResponse * 0.2),
+                (2.3 + index * 0.4) * (0.8 + massResponse * 0.2),
+                direction * 0.32
+              ),
+              compactVelocity: new THREE.Vector3(
+                Math.cos(compactAngle) * compactStrength,
+                (2.45 + index * 0.34) * (0.78 + massResponse * 0.22),
+                Math.sin(compactAngle) * 0.36
+              ),
+              spin:
+                direction *
+                (2.4 + index * 0.35) *
+                (0.88 + profile.wobble * 0.35),
+              vy: 0,
+              angle: 0,
+              angularVelocity: 0,
+              compression: 0,
+              compressionVelocity: 0,
+              active: false,
+              sleeping: false,
+              sleepFrames: 0,
+              inContact: false,
+              startTime: blueprint.startDelay + index * blueprint.cadence,
+              profile,
+            };
+          }
+        );
+
+        for (let index = 1; index < stack.length; index += 1) {
+          const lower = stack[index - 1];
+          const upper = stack[index];
+          upper.targetY =
+            lower.targetY +
+            lower.maxY -
+            upper.minY +
+            Math.max(lower.profile.clearance, upper.profile.clearance);
+        }
+
+        const bottomEdge = stack[0].targetY + stack[0].minY;
+        const topLayer = stack[stack.length - 1];
+        const topEdge = topLayer.targetY + topLayer.maxY;
+        const stackOffset = -0.28 - (bottomEdge + topEdge) / 2;
+        const assemblyRoot = new THREE.Group();
+        assemblyRoot.position.copy(blueprint.position);
+        assemblyRoot.scale.setScalar(blueprint.scale);
+
+        stack.forEach((layer, index) => {
+          layer.targetY += stackOffset;
+          layer.root.position.set(
+            0,
+            layer.targetY + SPAWN_HEIGHT + index * 0.06,
+            0
+          );
+          layer.root.visible = false;
+          assemblyRoot.add(layer.root);
+        });
+
+        burger.add(assemblyRoot);
+        return {
+          recipe: blueprint.recipe,
+          root: assemblyRoot,
+          stack,
+          bottomY: bottomEdge + stackOffset,
+          position: blueprint.position,
+          scale: blueprint.scale,
+        };
+      }
+    );
+    const allLayers = assemblies.flatMap((assembly) => assembly.stack);
+    const stackBottomY = assemblies[0].bottomY;
 
     const contactScaleY = (layer: LayerBody) =>
       Math.max(0.68, 1 - layer.compression);
@@ -824,7 +919,7 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
     };
 
     const snapStack = () => {
-      stack.forEach((layer) => {
+      allLayers.forEach((layer) => {
         layer.active = true;
         layer.sleeping = true;
         layer.sleepFrames = 12;
@@ -846,168 +941,182 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
         return;
       }
 
-      stack.forEach((layer, index) => {
-        if (!layer.active && simulationMs >= layer.startTime) {
-          layer.active = true;
-          layer.root.visible = true;
-          layer.vy = -0.32 - index * 0.025;
-        }
-        if (!layer.active) return;
-
-        layer.inContact = false;
-        layer.compressionVelocity +=
-          (-layer.profile.stiffness * layer.compression -
-            layer.profile.compressionDamping *
-              layer.compressionVelocity) *
-          delta;
-        layer.compression += layer.compressionVelocity * delta;
-        if (layer.compression <= 0) {
-          layer.compression = 0;
-          layer.compressionVelocity = Math.max(
-            0,
-            layer.compressionVelocity
-          );
-        } else if (layer.compression >= layer.profile.maxCompression) {
-          layer.compression = layer.profile.maxCompression;
-          layer.compressionVelocity = Math.min(
-            0,
-            layer.compressionVelocity
-          );
-        }
-
-        layer.angularVelocity +=
-          (-layer.angle * 24 -
-            layer.angularVelocity * layer.profile.angularDamping) *
-          delta;
-        layer.angle += layer.angularVelocity * delta;
-
-        if (!layer.sleeping) {
-          layer.vy -= GRAVITY * delta;
-          layer.vy *= Math.exp(-layer.profile.linearDamping * delta);
-          layer.root.position.y += layer.vy * delta;
-        }
-      });
-
-      // Four bottom-up projections are enough for seven one-dimensional bodies
-      // and prevent even a soft layer from crossing through the one below it.
-      for (let iteration = 0; iteration < 4; iteration += 1) {
-        const bottom = stack[0];
-        if (
-          bottom.active &&
-          bottom.root.position.y <= bottom.targetY + 0.002
-        ) {
-          bottom.root.position.y = Math.max(
-            bottom.root.position.y,
-            bottom.targetY
-          );
-          bottom.inContact = true;
-          if (bottom.vy < 0) {
-            const impactSpeed = -bottom.vy;
-            bottom.vy = impactSpeed * bottom.profile.restitution;
-            registerContactImpact(bottom, impactSpeed, -1);
-            if (bottom.vy < 0.075) bottom.vy = 0;
-          }
-        }
-
-        for (let index = 1; index < stack.length; index += 1) {
-          const lower = stack[index - 1];
-          const upper = stack[index];
-          if (!lower.active || !upper.active) continue;
-
-          const clearance = Math.max(
-            lower.profile.clearance,
-            upper.profile.clearance
-          );
-          const lowerTop =
-            lower.root.position.y + lower.maxY * contactScaleY(lower);
-          const upperBottom =
-            upper.root.position.y + upper.minY * contactScaleY(upper);
-          const gap = upperBottom - lowerTop - clearance;
-          if (gap > 0.003) continue;
-
-          upper.inContact = true;
-          if (gap < 0) upper.root.position.y -= gap;
-
-          const relativeVelocity = upper.vy - lower.vy;
-          if (relativeVelocity >= 0) continue;
-
-          const impactSpeed = -relativeVelocity;
-          const inverseUpperMass = 1 / upper.profile.mass;
-          const inverseLowerMass =
-            lower.inContact || lower.sleeping ? 0 : 1 / lower.profile.mass;
-          const restitution = Math.min(
-            upper.profile.restitution,
-            lower.profile.restitution
-          );
-          const impulse =
-            (-(1 + restitution) * relativeVelocity) /
-            (inverseUpperMass + inverseLowerMass);
-          upper.vy += impulse * inverseUpperMass;
-          lower.vy -= impulse * inverseLowerMass;
-          registerContactImpact(
-            upper,
-            impactSpeed,
-            index % 2 === 0 ? -1 : 1
-          );
-          registerContactImpact(
-            lower,
-            impactSpeed * 0.42,
-            index % 2 === 0 ? 1 : -1
-          );
-        }
-      }
-
-      stack.forEach((layer) => {
-        if (!layer.active) return;
-        if (
-          layer.inContact &&
-          Math.abs(layer.vy) < 0.065 &&
-          Math.abs(layer.compressionVelocity) < 0.12
-        ) {
-          layer.sleepFrames += 1;
-          if (layer.sleepFrames >= 10) {
-            layer.sleeping = true;
-            layer.vy = 0;
-          }
-        } else {
-          layer.sleepFrames = 0;
-          if (!layer.inContact) layer.sleeping = false;
-        }
-      });
-
       const settleProgress = clamp01(
         (simulationMs - (TIMELINE.assembleEnd - SETTLE_WINDOW)) /
           SETTLE_WINDOW
       );
-      if (settleProgress > 0) {
-        const settleStrength = Math.min(
-          1,
-          delta * (12 + easeOutCubic(settleProgress) * 38)
-        );
+      const settleStrength = Math.min(
+        1,
+        delta * (12 + easeOutCubic(settleProgress) * 38)
+      );
+
+      assemblies.forEach(({ stack }) => {
+        stack.forEach((layer, index) => {
+          if (!layer.active && simulationMs >= layer.startTime) {
+            layer.active = true;
+            layer.root.visible = true;
+            layer.vy = -0.32 - index * 0.025;
+          }
+          if (!layer.active) return;
+
+          layer.inContact = false;
+          layer.compressionVelocity +=
+            (-layer.profile.stiffness * layer.compression -
+              layer.profile.compressionDamping *
+                layer.compressionVelocity) *
+            delta;
+          layer.compression += layer.compressionVelocity * delta;
+          if (layer.compression <= 0) {
+            layer.compression = 0;
+            layer.compressionVelocity = Math.max(
+              0,
+              layer.compressionVelocity
+            );
+          } else if (layer.compression >= layer.profile.maxCompression) {
+            layer.compression = layer.profile.maxCompression;
+            layer.compressionVelocity = Math.min(
+              0,
+              layer.compressionVelocity
+            );
+          }
+
+          layer.angularVelocity +=
+            (-layer.angle * 24 -
+              layer.angularVelocity * layer.profile.angularDamping) *
+            delta;
+          layer.angle += layer.angularVelocity * delta;
+
+          if (!layer.sleeping) {
+            layer.vy -= GRAVITY * delta;
+            layer.vy *= Math.exp(-layer.profile.linearDamping * delta);
+            layer.root.position.y += layer.vy * delta;
+          }
+        });
+
+        // Four bottom-up projections are enough for each one-dimensional
+        // burger stack and prevent even a soft layer from crossing its base.
+        for (let iteration = 0; iteration < 4; iteration += 1) {
+          const bottom = stack[0];
+          if (
+            bottom.active &&
+            bottom.root.position.y <= bottom.targetY + 0.002
+          ) {
+            bottom.root.position.y = Math.max(
+              bottom.root.position.y,
+              bottom.targetY
+            );
+            bottom.inContact = true;
+            if (bottom.vy < 0) {
+              const impactSpeed = -bottom.vy;
+              bottom.vy = impactSpeed * bottom.profile.restitution;
+              registerContactImpact(bottom, impactSpeed, -1);
+              if (bottom.vy < 0.075) bottom.vy = 0;
+            }
+          }
+
+          for (let index = 1; index < stack.length; index += 1) {
+            const lower = stack[index - 1];
+            const upper = stack[index];
+            if (!lower.active || !upper.active) continue;
+
+            const clearance = Math.max(
+              lower.profile.clearance,
+              upper.profile.clearance
+            );
+            const lowerTop =
+              lower.root.position.y + lower.maxY * contactScaleY(lower);
+            const upperBottom =
+              upper.root.position.y + upper.minY * contactScaleY(upper);
+            const gap = upperBottom - lowerTop - clearance;
+            if (gap > 0.003) continue;
+
+            upper.inContact = true;
+            if (gap < 0) upper.root.position.y -= gap;
+
+            const relativeVelocity = upper.vy - lower.vy;
+            if (relativeVelocity >= 0) continue;
+
+            const impactSpeed = -relativeVelocity;
+            const inverseUpperMass = 1 / upper.profile.mass;
+            const inverseLowerMass =
+              lower.inContact || lower.sleeping ? 0 : 1 / lower.profile.mass;
+            const restitution = Math.min(
+              upper.profile.restitution,
+              lower.profile.restitution
+            );
+            const impulse =
+              (-(1 + restitution) * relativeVelocity) /
+              (inverseUpperMass + inverseLowerMass);
+            upper.vy += impulse * inverseUpperMass;
+            lower.vy -= impulse * inverseLowerMass;
+            registerContactImpact(
+              upper,
+              impactSpeed,
+              index % 2 === 0 ? -1 : 1
+            );
+            registerContactImpact(
+              lower,
+              impactSpeed * 0.42,
+              index % 2 === 0 ? 1 : -1
+            );
+          }
+        }
+
         stack.forEach((layer) => {
           if (!layer.active) return;
-          layer.root.position.y = THREE.MathUtils.lerp(
-            layer.root.position.y,
-            layer.targetY,
-            settleStrength
-          );
-          layer.vy *= 1 - settleStrength;
-          layer.angle *= 1 - settleStrength;
-          layer.angularVelocity *= 1 - settleStrength;
-          layer.compression *= 1 - settleStrength;
-          layer.compressionVelocity *= 1 - settleStrength;
+          if (
+            layer.inContact &&
+            Math.abs(layer.vy) < 0.065 &&
+            Math.abs(layer.compressionVelocity) < 0.12
+          ) {
+            layer.sleepFrames += 1;
+            if (layer.sleepFrames >= 10) {
+              layer.sleeping = true;
+              layer.vy = 0;
+            }
+          } else {
+            layer.sleepFrames = 0;
+            if (!layer.inContact) layer.sleeping = false;
+          }
         });
-      }
+
+        if (settleProgress > 0) {
+          stack.forEach((layer) => {
+            if (!layer.active) return;
+            layer.root.position.y = THREE.MathUtils.lerp(
+              layer.root.position.y,
+              layer.targetY,
+              settleStrength
+            );
+            layer.vy *= 1 - settleStrength;
+            layer.angle *= 1 - settleStrength;
+            layer.angularVelocity *= 1 - settleStrength;
+            layer.compression *= 1 - settleStrength;
+            layer.compressionVelocity *= 1 - settleStrength;
+          });
+        }
+      });
     };
 
-    const shadow = new THREE.Mesh(
-      tracked(new THREE.CircleGeometry(1.35, 32)),
-      flat(0x4c0016, { transparent: true, opacity: 0.16, depthWrite: false })
-    );
+    const shadowGeometry = tracked(new THREE.CircleGeometry(1.35, 32));
+    const shadowMaterial = flat(0x4c0016, {
+      transparent: true,
+      opacity: 0.16,
+      depthWrite: false,
+    });
+    const shadow = new THREE.Mesh(shadowGeometry, shadowMaterial);
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.set(0, -1.42, -0.05);
     shadow.scale.y = 0.35;
     scene.add(shadow);
+    const supportingShadows = assemblies.slice(1).map((assembly) => {
+      const supportingShadow = new THREE.Mesh(shadowGeometry, shadowMaterial);
+      supportingShadow.rotation.x = -Math.PI / 2;
+      supportingShadow.position.copy(assembly.position);
+      supportingShadow.scale.set(assembly.scale, assembly.scale * 0.3, assembly.scale);
+      scene.add(supportingShadow);
+      return supportingShadow;
+    });
 
     // A tiny cartoon line cook who means well and handles the spatula badly.
     const cook = new THREE.Group();
@@ -1140,6 +1249,20 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
         burgerBaseY +
         stackBottomY * (compactLayout ? 0.84 : 1) -
         0.055;
+      const stageScale = compactLayout ? 0.84 : 1;
+      supportingShadows.forEach((supportingShadow, index) => {
+        const assembly = assemblies[index + 1];
+        const scale = assembly.scale * stageScale;
+        supportingShadow.position.set(
+          assembly.position.x * stageScale,
+          burgerBaseY +
+            (assembly.position.y + assembly.bottomY * assembly.scale) *
+              stageScale -
+            0.035,
+          assembly.position.z * stageScale
+        );
+        supportingShadow.scale.set(scale * 1.1, scale * 0.34, scale * 1.1);
+      });
       camera.updateProjectionMatrix();
       ketchupMaterial.uniforms.uAspect.value = width / height;
     };
@@ -1206,7 +1329,7 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
         if (elapsed >= TIMELINE.assembleEnd) snapStack();
       }
 
-      stack.forEach((layer, index) => {
+      allLayers.forEach((layer, index) => {
         if (elapsed < TIMELINE.impact) {
           if (!layer.active) {
             layer.root.visible = false;
