@@ -51,10 +51,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-MX">
-      <body
-        className={`${mouseMemoirs.variable} ${modak.variable} ${inter.variable} font-sans bg-cream text-ink antialiased`}
-      >
+    <html lang="es-MX" className={`${mouseMemoirs.variable} ${modak.variable} ${inter.variable}`}>
+      <body className="font-sans bg-cream text-ink antialiased">
         {children}
         <SonnerToaster position="bottom-right" richColors closeButton />
       </body>

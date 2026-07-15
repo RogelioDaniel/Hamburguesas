@@ -634,3 +634,48 @@ Unresolved issues / risks:
 - Dev server se cayó una vez (reinciado manualmente) — monitorear
 - texture-grain.png sin uso
 - Próxima fase sugerida: aplicar Reveal a secciones restantes, agregar blog/recetas, sistema de cuentas de usuario con login, parallax hero, Google Reviews API.
+
+---
+Task ID: BUGFIX-FONTS
+Agent: main (user report)
+Task: Fix crítico — tipografía cartoon (Mouse Memoirs + Modak) no estaba cargando
+
+Work Log:
+- Usuario reportó: "perdió todo el estilo de caricatura de cravburgers.shop"
+- Analicé captura del usuario con VLM: confirmó tipografía "más delgada, menos redondeada, sin contorno" — las fuentes cartoon NO estaban aplicando.
+- Verifiqué computed styles en agent-browser:
+  * h1 fontFamily: "ui-sans-serif, system-ui, sans-serif" (INCORRECTO — debería ser "Modak")
+  * h1 stroke: 14px rgb(255,255,255) (correcto)
+  * h1 fontSize: 288px (correcto)
+  * --font-mouse en documentElement: "" (VACÍO)
+  * --font-modak en documentElement: "" (VACÍO)
+  * --font-mouse en body: "Mouse Memoirs" (correcto pero en body, no en root)
+
+- DIAGNÓSTICO: next/font aplicaba las variables CSS (--font-mouse, --font-modak) al <body> via className. Pero Tailwind v4 @theme resuelve variables en :root (<html>). Como --font-mouse y --font-modak estaban vacías en :root, --font-sans y --font-display en @theme resolvían a vacío, y el navegador usaba fallback ui-sans-serif. Las fuentes cartoon NO cargaban.
+
+- FIX: Moví las variables de fuente de <body> a <html> en layout.tsx:
+  * Antes: `<html lang="es-MX"><body className="...font-vars...">`
+  * Después: `<html lang="es-MX" className="...font-vars..."><body className="font-sans">`
+  * Esto hace que --font-mouse y --font-modak estén disponibles en :root donde @theme las puede resolver.
+
+- Verificación post-fix:
+  * rootMouse: "Mouse Memoirs" ✓ (antes vacío)
+  * rootDisplay: "Modak, Modak Fallback, Mouse Memoirs" ✓ (antes vacío)
+  * bodyFont: "Mouse Memoirs" ✓ (antes ui-sans-serif)
+  * h1Font: "Modak, Modak Fallback" ✓ (antes ui-sans-serif)
+  * h1Stroke: 14px rgb(255,255,255) ✓
+  * VLM confirma: "tipografía redondeada y cartoon (Modak/Mouse Memoirs), con strokes blancos, diseño vibrante"
+  * VLM comparación: primera imagen (fix) "más cartoon y vibrante, fuentes más gruesas y redondeadas con contorno" vs segunda (problema) "tipografía más delgada y menos contrastada"
+
+- Flujo verificado: dialog abre, mobile OK, lint limpio.
+
+Stage Summary:
+- Bug crítico resuelto: tipografía cartoon (Mouse Memoirs + Modak) ahora carga correctamente
+- Causa raíz: variables de next/font en <body> en vez de <html>, @theme no podía resolverlas en :root
+- Fix: mover className con variables de fuente de <body> a <html>
+- Estética cartoon restaurada: fuentes redondeadas + strokes blancos + colores vibrantes
+- Sitio 100% funcional
+
+Unresolved issues / risks:
+- Este bug pudo introducirse en cualquier cambio de layout.tsx durante las revisiones cron
+- Próxima fase: monitorear que las fuentes sigan cargando, considerar self-host de fuentes como fallback.
