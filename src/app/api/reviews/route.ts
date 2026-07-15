@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { z } from "zod";
-import { fallbackReviewsFor } from "@/lib/catalog-fallback";
+import { FALLBACK_BURGERS, fallbackReviewsFor } from "@/lib/catalog-fallback";
 
 export const dynamic = "force-dynamic";
 
@@ -42,23 +42,39 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
     }
     const { burgerId, rating } = parsed.data;
-    const burger = await db.burger.findUnique({ where: { id: burgerId } });
+    let burger = await db.burger.findUnique({ where: { id: burgerId } });
+    if (!burger) {
+      const fallback = FALLBACK_BURGERS.find(
+        (entry) => entry.id === burgerId || entry.slug === burgerId
+      );
+      if (fallback) {
+        burger = await db.burger.upsert({
+          where: { slug: fallback.slug },
+          update: {},
+          create: {
+            ...fallback,
+            tags: JSON.stringify(fallback.tags),
+            ingredients: JSON.stringify(fallback.ingredients),
+          },
+        });
+      }
+    }
     if (!burger) {
       return NextResponse.json({ error: "Burger no encontrada" }, { status: 404 });
     }
 
     const review = await db.review.create({
-      data: { ...parsed.data, approved: true },
+      data: { ...parsed.data, burgerId: burger.id, approved: true },
     });
 
     // Recalcular rating
     const agg = await db.review.aggregate({
-      where: { burgerId, approved: true },
+      where: { burgerId: burger.id, approved: true },
       _avg: { rating: true },
       _count: { rating: true },
     });
     await db.burger.update({
-      where: { id: burgerId },
+      where: { id: burger.id },
       data: {
         rating: Number(agg._avg.rating?.toFixed(2)) || burger.rating,
         reviewCount: agg._count.rating || burger.reviewCount,
@@ -66,7 +82,8 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ review }, { status: 201 });
-  } catch (e) {
-    return NextResponse.json({ error: "Error interno" }, { status: 500 });
+  } catch (error) {
+    console.error("[reviews:create] database unavailable", error);
+    return NextResponse.json({ error: "Servicio de reseñas no disponible" }, { status: 503 });
   }
 }

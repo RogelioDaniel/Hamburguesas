@@ -4,7 +4,7 @@ Landing y sistema de pedidos de Carne Viva. La aplicación usa Next.js Route Han
 
 ## Desarrollo local
 
-1. Copia `.env.example` a `.env.local` y coloca las conexiones de un proyecto Supabase de desarrollo.
+1. Copia `.env.example` a `.env` y coloca las conexiones de un proyecto Supabase de desarrollo. Prisma CLI carga `.env` directamente; Next.js también la usa en desarrollo local.
 2. Instala dependencias: `npm install`.
 3. Genera el cliente: `npm run db:generate`.
 4. Aplica el esquema: `npm run db:deploy`.
@@ -22,7 +22,7 @@ El catálogo público conserva su fallback empacado cuando PostgreSQL no respond
 6. Despliega el proyecto en Vercel. El backend vive en `/api/*`; no hace falta un servicio separado en Render.
 7. Verifica `GET /api/health`. Debe responder `200` y `database: "connected"`.
 
-La migración inicial está en `prisma/migrations/20260715090000_init_postgresql`. El catálogo fallback se inserta bajo demanda al crear una orden, sin sobrescribir productos que ya existan por `slug`.
+La migración inicial está en `prisma/migrations/20260715090000_init_postgresql`. El catálogo fallback se inserta bajo demanda al crear órdenes, reservas o reseñas, sin sobrescribir registros que ya existan por `slug`.
 
 > La base SQLite local anterior no se convierte automáticamente. Si contiene datos reales, expórtalos antes de cambiar la URL y cárgalos en PostgreSQL mediante un script de migración controlado.
 
@@ -39,6 +39,7 @@ Endpoints operativos:
 
 - `GET /api/orders/track?code=...`: vista pública sanitizada por código de alta entropía.
 - `GET /api/orders`: últimas 50 órdenes; requiere `Authorization: Bearer $ORDER_ADMIN_TOKEN`.
+- `GET /api/reservations`: últimas 50 reservas; requiere el mismo token administrativo.
 - `PATCH /api/orders/{code}/status`: actualiza estado e historial; requiere el mismo token.
 - `GET /api/health`: estado de la conexión a PostgreSQL, sin exponer secretos.
 

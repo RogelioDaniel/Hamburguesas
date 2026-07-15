@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ShoppingBag, X, Plus, Minus, Trash2, Loader2, CheckCircle2, Tag, Clock, MapPin,
+  ShoppingBag, Plus, Minus, Trash2, Loader2, CheckCircle2, Tag, Clock, MapPin,
 } from "lucide-react";
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription,
@@ -141,18 +141,19 @@ export function CartSheet() {
       <SheetContent
         side="right"
         className="flex w-full flex-col gap-0 border-l-2 border-blood/30 bg-cream p-0 sm:max-w-md"
+        style={{
+          paddingTop: "env(safe-area-inset-top, 0px)",
+          paddingBottom: "env(safe-area-inset-bottom, 0px)",
+        }}
       >
-        <SheetHeader className="border-b-2 border-ink/15 bg-cream px-5 py-4">
-          <div className="flex items-center justify-between">
+        <SheetHeader className="border-b-2 border-ink/15 bg-cream py-4 pl-5 pr-16">
+          <div className="flex items-center">
             <SheetTitle className="flex items-center gap-2 font-display text-3xl text-blood stroke-white-sm">
               <ShoppingBag className="h-6 w-6 text-blood" />
               {step === "cart" && "Tu carrito"}
               {step === "checkout" && "Checkout"}
               {step === "done" && "¡Listo!"}
             </SheetTitle>
-            <Button variant="ghost" size="icon" onClick={close} className="h-9 w-9 rounded-full" aria-label="Cerrar">
-              <X className="h-5 w-5" />
-            </Button>
           </div>
           <SheetDescription className="sr-only">Carrito de compras</SheetDescription>
         </SheetHeader>
@@ -168,7 +169,7 @@ export function CartSheet() {
                   </div>
                   <h3 className="mt-6 font-display text-3xl text-blood">Tu carrito está vacío</h3>
                   <p className="mt-2 text-sm text-ink/60">Explora el menú y añade tus burgers favoritas.</p>
-                  <Button asChild className="mt-6 rounded-full bg-blood text-cream hover:bg-ink">
+                  <Button asChild className="mt-6 h-11 rounded-full bg-blood text-cream hover:bg-ink">
                     <a href="#menu" onClick={close}>Ver el menú</a>
                   </Button>
                 </div>
@@ -197,7 +198,11 @@ export function CartSheet() {
                         <div className="flex flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">
                             <h4 className="font-display text-xl text-blood leading-none">{item.name}</h4>
-                            <button onClick={() => remove(item.id)} aria-label={`Eliminar ${item.name}`} className="text-ink/40 hover:text-blood">
+                            <button
+                              onClick={() => remove(item.id)}
+                              aria-label={`Eliminar ${item.name}`}
+                              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink/40 transition-colors hover:bg-blood/10 hover:text-blood"
+                            >
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
@@ -206,11 +211,11 @@ export function CartSheet() {
                           )}
                           <div className="mt-auto flex items-center justify-between pt-2">
                             <div className="flex items-center gap-2">
-                              <button onClick={() => updateQty(item.id, item.quantity - 1)} aria-label="Disminuir" className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink/20 hover:border-blood hover:text-blood">
+                              <button onClick={() => updateQty(item.id, item.quantity - 1)} aria-label="Disminuir" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/20 hover:border-blood hover:text-blood">
                                 <Minus className="h-3 w-3" />
                               </button>
                               <span className="w-6 text-center font-mono font-bold">{item.quantity}</span>
-                              <button onClick={() => updateQty(item.id, item.quantity + 1)} aria-label="Aumentar" className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink/20 hover:border-blood hover:text-blood">
+                              <button onClick={() => updateQty(item.id, item.quantity + 1)} aria-label="Aumentar" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/20 hover:border-blood hover:text-blood">
                                 <Plus className="h-3 w-3" />
                               </button>
                             </div>
@@ -235,10 +240,10 @@ export function CartSheet() {
                       placeholder="Código de promoción"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
-                      className="h-9 rounded-full border-2 border-ink/15 pl-9 text-sm"
+                      className="h-11 rounded-full border-2 border-ink/15 pl-9 text-sm"
                     />
                   </div>
-                  <Button onClick={applyPromo} disabled={promoChecking || !promoCode.trim()} variant="outline" size="sm" className="h-9 rounded-full border-2 border-ink/20">
+                  <Button onClick={applyPromo} disabled={promoChecking || !promoCode.trim()} variant="outline" size="sm" className="h-11 rounded-full border-2 border-ink/20">
                     {promoChecking ? <Loader2 className="h-4 w-4 animate-spin" /> : "Aplicar"}
                   </Button>
                 </div>
@@ -274,18 +279,18 @@ export function CartSheet() {
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
               <div className="space-y-1.5">
                 <Label htmlFor="customerName" className="text-xs uppercase tracking-wide text-ink/70">Nombre</Label>
-                <Input id="customerName" name="customerName" required minLength={2} placeholder="Tu nombre" className="rounded-xl border-2 border-ink/15 bg-white/50" />
+                <Input id="customerName" name="customerName" required minLength={2} placeholder="Tu nombre" className="h-11 rounded-xl border-2 border-ink/15 bg-white/50" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="customerPhone" className="text-xs uppercase tracking-wide text-ink/70">Teléfono</Label>
-                <Input id="customerPhone" name="customerPhone" type="tel" required placeholder="+52 55 ..." className="rounded-xl border-2 border-ink/15 bg-white/50" />
+                <Input id="customerPhone" name="customerPhone" type="tel" required placeholder="+52 55 ..." className="h-11 rounded-xl border-2 border-ink/15 bg-white/50" />
               </div>
 
               <div className="space-y-1.5">
                 <Label htmlFor="locationId" className="text-xs uppercase tracking-wide text-ink/70">
                   <MapPin className="mr-1 inline h-3 w-3" />Sucursal
                 </Label>
-                <select id="locationId" name="locationId" required defaultValue="" className="h-10 w-full rounded-xl border-2 border-ink/15 bg-white/50 px-3 focus:outline-none focus:border-blood">
+                <select id="locationId" name="locationId" required defaultValue="" className="h-11 w-full rounded-xl border-2 border-ink/15 bg-white/50 px-3 focus:border-blood focus:outline-none">
                   <option value="" disabled>Elige sucursal</option>
                   {locations.map((l) => <option key={l.id} value={l.id}>{l.name} — {l.area}</option>)}
                 </select>
@@ -327,7 +332,7 @@ export function CartSheet() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="notes" className="text-xs uppercase tracking-wide text-ink/70">Notas</Label>
-                <Input id="notes" name="notes" placeholder="Cocción, alergias..." className="rounded-xl border-2 border-ink/15 bg-white/50" />
+                <Input id="notes" name="notes" placeholder="Cocción, alergias..." className="h-11 rounded-xl border-2 border-ink/15 bg-white/50" />
               </div>
 
               <div className="rounded-2xl bg-blood/10 p-4">
@@ -394,7 +399,7 @@ export function CartSheet() {
               </div>
             </div>
 
-            <Button onClick={() => { setStep("cart"); close(); }} className="mt-8 rounded-full bg-blood text-cream hover:bg-ink">
+            <Button onClick={() => { setStep("cart"); close(); }} className="mt-8 h-11 rounded-full bg-blood text-cream hover:bg-ink">
               Seguir explorando
             </Button>
           </div>

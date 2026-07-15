@@ -34,6 +34,12 @@ yarn-error.log*
 .env*
 !.env.example
 
+# Local databases and journals may contain customer data.
+/db/*.db
+/db/*.db-*
+/prisma/*.db
+/prisma/*.db-*
+
 # vercel
 .vercel
 

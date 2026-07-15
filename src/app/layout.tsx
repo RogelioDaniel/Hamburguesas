@@ -60,6 +60,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es-MX" className={`${mouseMemoirs.variable} ${modak.variable} ${inter.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{history.scrollRestoration="manual";var reset=function(){if(location.hash){history.replaceState(history.state,"",location.pathname+location.search)}scrollTo(0,0)};reset();addEventListener("DOMContentLoaded",reset,{once:true});addEventListener("load",reset,{once:true})}catch(_){}})();`,
+          }}
+        />
+      </head>
       <body className="font-sans bg-cream text-ink antialiased">
         <IntroGate />
         {children}

@@ -32,7 +32,7 @@ export function Navbar() {
   const count = hydrated ? storedCount : 0;
   const openCart = useCart((s) => s.open);
   const reduceMotion = Boolean(useReducedMotion());
-  const forcedVisibleUntilRef = React.useRef(0);
+  const navigationVisibilityLockRef = React.useRef(false);
 
   React.useEffect(() => {
     let frame = 0;
@@ -41,11 +41,25 @@ export function Navbar() {
     let travelled = 0;
 
     const forceVisible = () => {
-      forcedVisibleUntilRef.current = performance.now() + 1800;
+      navigationVisibilityLockRef.current = true;
       setHidden(false);
       direction = 0;
       travelled = 0;
       lastY = Math.max(0, window.scrollY);
+    };
+
+    const releaseNavigationLock = () => {
+      if (!navigationVisibilityLockRef.current) return;
+      navigationVisibilityLockRef.current = false;
+      direction = 0;
+      travelled = 0;
+      lastY = Math.max(0, window.scrollY);
+    };
+
+    const releaseNavigationLockWithKeyboard = (event: KeyboardEvent) => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+        releaseNavigationLock();
+      }
     };
 
     const update = () => {
@@ -56,7 +70,7 @@ export function Navbar() {
       setScrolled(y > 24);
 
       if (
-        performance.now() < forcedVisibleUntilRef.current ||
+        navigationVisibilityLockRef.current ||
         reduceMotion ||
         mobileOpen ||
         y <= 32
@@ -102,9 +116,15 @@ export function Navbar() {
     });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("carneviva:show-navbar", forceVisible);
+    window.addEventListener("wheel", releaseNavigationLock, { passive: true });
+    window.addEventListener("touchstart", releaseNavigationLock, { passive: true });
+    window.addEventListener("keydown", releaseNavigationLockWithKeyboard);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("carneviva:show-navbar", forceVisible);
+      window.removeEventListener("wheel", releaseNavigationLock);
+      window.removeEventListener("touchstart", releaseNavigationLock);
+      window.removeEventListener("keydown", releaseNavigationLockWithKeyboard);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [mobileOpen, reduceMotion]);
