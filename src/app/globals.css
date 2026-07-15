@@ -56,7 +56,9 @@
   --mustard-dark: #F4A804;
   --ink: #1B1B1B;
   --burgundy: #4C0016;
+  --nav-bar-height: 5rem;
   --promo-bar-height: 0px;
+  --site-header-offset: calc(var(--nav-bar-height) + var(--promo-bar-height));
 }
 
 @layer base {
@@ -480,6 +482,24 @@
   transform-origin: 50% 88%;
 }
 
+@keyframes hero-content-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Progressive fallback: the CSS intro already uncovers the page at 11.5s.
+   Reveal its principal content at the same boundary if hydration never ran. */
+.hero-copy[data-ready="false"] > .hero-presenter,
+.hero-copy[data-ready="false"] .hero-title-letter,
+.hero-copy[data-ready="false"] > .hero-lede,
+.hero-copy[data-ready="false"] > .hero-cta-row,
+.hero-character-stage[data-ready="false"],
+.hero-order-ticket[data-ready="false"] {
+  animation: hero-content-failsafe 0s 11.45s forwards;
+}
+
 @keyframes hero-letter-aftershock {
   0%, 100% { transform: translateY(0) rotate(0) scale(1); }
   38% { transform: translateY(-7px) rotate(-2deg) scale(1.06, 0.95); }
@@ -493,6 +513,10 @@
 .hero-character-stage {
   isolation: isolate;
   filter: drop-shadow(0 20px 0 rgba(76, 0, 22, 0.13));
+}
+
+.hero-content-frame {
+  min-height: calc(100svh - 5rem - var(--promo-bar-height, 0px));
 }
 
 .hero-comic-burst {
@@ -666,6 +690,10 @@
   isolation: isolate;
   overflow: clip;
   background: var(--beige);
+}
+
+main section[id] {
+  scroll-margin-top: calc(5rem + var(--promo-bar-height, 0px) + 0.75rem);
 }
 
 .burger-chapter {
@@ -1587,8 +1615,8 @@
 .back-to-top-cluster {
   position: fixed;
   z-index: 70;
-  right: 1.5rem;
-  bottom: 1.5rem;
+  right: calc(1.5rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: flex-end;
   gap: 0.75rem;
@@ -1634,8 +1662,13 @@
 
 .footer-up-mascot {
   position: relative;
-  width: clamp(150px, 14vw, 205px);
+  width: clamp(132px, 11vw, 170px);
   filter: drop-shadow(7px 8px 0 rgba(27, 27, 27, 0.18));
+  pointer-events: none;
+}
+
+.footer-return-sentinel {
+  height: 7.5rem;
   pointer-events: none;
 }
 
@@ -1734,18 +1767,115 @@
 }
 
 @media (max-width: 640px) {
+  html {
+    scroll-padding-top: calc(4.5rem + var(--promo-bar-height, 0px));
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  .burger-chapter > section {
+    padding-block: clamp(4.5rem, 18vw, 5.75rem) !important;
+  }
+
+  .hero-top-bun {
+    min-height: auto;
+  }
+
+  .hero-content-frame {
+    min-height: calc(100svh - 8.15rem - var(--promo-bar-height, 0px));
+    padding-top: 0.85rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .hero-main-grid {
+    gap: 0.35rem;
+  }
+
+  .hero-presenter {
+    min-height: 2.35rem;
+    margin-bottom: 0.45rem;
+    padding: 0.35rem 0.75rem;
+    border-width: 2px;
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    box-shadow: 3px 4px 0 var(--ink);
+  }
+
   .hero-comic-title {
-    font-size: clamp(4.65rem, 25vw, 7.2rem);
+    font-size: clamp(3.35rem, 15vw, 4.25rem);
+    line-height: 0.7;
     filter: drop-shadow(5px 6px 0 rgba(27, 27, 27, 0.16));
   }
 
+  .hero-lede {
+    margin-top: 0.7rem;
+    max-width: 34rem;
+    font-size: 0.9rem;
+    line-height: 1.22;
+  }
+
+  .hero-cta-row {
+    margin-top: 0.8rem;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .hero-cta-row .sauce-cta {
+    min-height: 2.65rem;
+    flex: 1 1 0;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.73rem;
+    white-space: nowrap;
+  }
+
   .hero-character-stage {
-    max-width: 390px;
-    margin-top: -0.5rem;
+    max-width: min(54vw, 220px);
+    margin-top: 0;
+    filter: drop-shadow(0 10px 0 rgba(76, 0, 22, 0.12));
   }
 
   .hero-order-ticket {
-    margin-inline: 0.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin-top: 0.35rem;
+    margin-inline: 0.1rem;
+    padding: 0.45rem;
+    border-width: 2px;
+    box-shadow: 4px 5px 0 rgba(27, 27, 27, 0.16);
+  }
+
+  .hero-order-ticket span {
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 0;
+    font-size: 0.55rem;
+    line-height: 1.05;
+    letter-spacing: 0.025em;
+    text-align: center;
+  }
+
+  .hero-order-ticket strong {
+    width: 1.45rem;
+    height: 1.45rem;
+    flex: 0 0 1.45rem;
+    font-size: 0.55rem;
+  }
+
+  .ingredient-rail {
+    padding-block: 0.45rem;
+  }
+
+  .ingredient-rail span {
+    margin-inline: 0.75rem;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+  }
+
+  .stat-cartoon-card {
+    min-height: 132px;
+    padding: 0.8rem;
   }
 
   .burger-chapter-label {
@@ -1753,6 +1883,10 @@
     right: 0.75rem;
     max-width: calc(100% - 1.5rem);
     font-size: 0.64rem;
+  }
+
+  .burger-chapter-label strong {
+    display: none;
   }
 
   .burger-material-transition {
@@ -1768,7 +1902,7 @@
   .burger-chapter-tomato > .burger-chapter-label,
   .burger-chapter-onion > .burger-chapter-label,
   .burger-chapter-cheese:has(> .burger-material-transition) > .burger-chapter-label {
-    top: 4.4rem;
+    top: 3.75rem;
   }
 
   .menu-title-card,
@@ -1778,7 +1912,7 @@
 
   .menu-comic-title {
     max-width: 88%;
-    font-size: clamp(3.45rem, 17vw, 5.2rem);
+    font-size: clamp(3rem, 13.8vw, 4.45rem);
     -webkit-text-stroke-width: 5px;
   }
 
@@ -1860,8 +1994,29 @@
   }
 
   .reservation-comic-title {
-    font-size: clamp(3.7rem, 18vw, 5.7rem);
+    font-size: clamp(3.15rem, 14vw, 4.7rem);
     -webkit-text-stroke-width: 5px;
+  }
+
+  .burger-detail-dialog {
+    width: calc(100% - 1rem);
+  }
+
+  .burger-detail-layout {
+    min-height: 0;
+    grid-template-rows: minmax(145px, 29dvh) minmax(0, 1fr);
+  }
+
+  .burger-detail-image {
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .burger-detail-copy {
+    max-height: none;
+    min-height: 0;
+    padding: 1.1rem;
+    overscroll-behavior: contain;
   }
 
   .reservation-form-header {
@@ -1879,16 +2034,16 @@
   }
 
   .back-to-top-cluster {
-    right: 1rem;
-    bottom: 1rem;
-    flex-direction: column;
+    right: calc(0.75rem + env(safe-area-inset-right, 0px));
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    flex-direction: row;
     align-items: flex-end;
-    gap: 0.25rem;
+    gap: 0.4rem;
   }
 
   .footer-up-mascot {
-    width: 130px;
-    margin-right: 0.25rem;
+    width: 96px;
+    margin-right: 0;
   }
 
   .footer-up-speech {
@@ -1903,8 +2058,42 @@
     flex-basis: 3.5rem;
   }
 
+  .footer-return-sentinel {
+    height: 6.5rem;
+  }
+
   .ketchup-return-copy {
     font-size: clamp(2.7rem, 16vw, 4.2rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-card-rail {
+    display: flex !important;
+    gap: 1rem !important;
+    margin-inline: -1rem;
+    padding: 0.8rem 1rem 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-card-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-card-rail > * {
+    min-width: 0;
+    flex: 0 0 min(84vw, 20rem);
+    scroll-snap-align: start;
+  }
+
+  .ingredients-cartoon-grid .ingredient-cartoon-card {
+    min-height: 370px;
   }
 }
 

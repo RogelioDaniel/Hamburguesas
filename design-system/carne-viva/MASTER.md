@@ -87,6 +87,14 @@ Rules:
 - Motion never carries meaning alone; keyboard and reduced-motion behavior remains equivalent.
 - Public catalog GET routes include deterministic house data when the deployed SQLite database is unavailable; Vercel must never render an empty menu, review wall, location list, or promotion block because of storage topology.
 
+### Responsive motion and navigation contract
+
+- Intro ingredients collide from their measured Three.js bounds, not from a decorative fixed gap. Every layer uses a material profile for mass, restitution, damping, squash and wobble, so buns compress softly, meat lands heavily, vegetables flex and cheese settles without intersecting its neighbors. The deterministic fixed-step solver must always reach the same stable stack for a chosen recipe.
+- At 375–400px the loader keeps the same ingredient models, narrows the camera and sends the cook down from above. The full stack, recipe label, skip control and ketchup reveal must remain inside the safe viewport.
+- Mobile navigation is one coordinated stack: `--promo-bar-height`, `--nav-bar-height` and `--site-header-offset` are the only offsets used by the navbar, anchors and sticky order filters. Down-scroll hiding uses hysteresis plus a short fade/slide; opening the drawer always restores the navbar and the drawer sits above the promotion.
+- Card-by-card exploration is selective, never global. At 480px and below, ingredients, promotions, reviews and loyalty tiers may use an `84vw` horizontal rail with `scroll-snap-type: x proximity` and a visible slice of the next card. Forms, FAQ, menu results, chapters, gallery and footer keep native vertical scrolling.
+- The footer mascot is revealed by a dedicated end sentinel, not by the first footer intersection. Mobile size is deliberately smaller and the sentinel reserves its visual space, so neither the mascot nor the return arrow covers legal copy or opening hours.
+
 ## Accessibility and QA
 
 - Contrast target: 4.5:1 for body copy and controls.

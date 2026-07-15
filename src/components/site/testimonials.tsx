@@ -106,7 +106,7 @@ export function Testimonials() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Reviews grid */}
             <div className="lg:col-span-8">
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="mobile-card-rail grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {reviews.slice(0, 8).map((r, i) => (
                   <motion.figure
                     key={r.id}

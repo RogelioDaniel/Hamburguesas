@@ -101,14 +101,14 @@ export function BackToTop() {
   }, []);
 
   React.useEffect(() => {
-    const footer = document.querySelector(".burger-footer");
-    if (!footer) return;
+    const sentinel = document.querySelector("[data-footer-return-sentinel]");
+    if (!sentinel) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setAtFooter(entry.isIntersecting && entry.intersectionRatio >= 0.08),
-      { threshold: [0, 0.08, 0.2] }
+      ([entry]) => setAtFooter(entry.isIntersecting && entry.intersectionRatio >= 0.98),
+      { threshold: [0, 0.98] }
     );
-    observer.observe(footer);
+    observer.observe(sentinel);
     return () => observer.disconnect();
   }, []);
 

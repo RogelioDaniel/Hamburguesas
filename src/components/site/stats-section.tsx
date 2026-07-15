@@ -43,7 +43,7 @@ function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
 
 export function StatsSection() {
   return (
-    <section className="relative overflow-hidden bg-cream py-16 sm:py-20">
+    <section className="mobile-story-panel relative overflow-hidden bg-cream py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="mb-10 text-center">
           <div className="mb-4 flex justify-center">
@@ -56,7 +56,7 @@ export function StatsSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="stats-mobile-rail grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {STATS.map((stat, i) => (
             <motion.div
               key={stat.label}

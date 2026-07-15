@@ -72,7 +72,7 @@ export function PromosSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mobile-card-rail grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {promos.map((p, i) => {
             const tilts = [-2, 1.5, -1];
             return (

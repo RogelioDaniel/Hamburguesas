@@ -101,7 +101,7 @@ export function LoyaltySection() {
         </div>
 
         {/* Tiers grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mobile-card-rail grid grid-cols-1 gap-6 md:grid-cols-3">
           {TIERS.map((tier, i) => {
             const Icon = tier.icon;
             return (

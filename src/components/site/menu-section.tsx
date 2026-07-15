@@ -95,7 +95,10 @@ export function MenuSection() {
   return (
     <section
       id="menu"
-      className="menu-cartoon-section relative scroll-mt-20 bg-red py-20 sm:py-28"
+      className="menu-cartoon-section relative bg-red py-20 sm:py-28"
+      style={{
+        scrollMarginTop: "calc(var(--nav-bar-height, 5rem) + var(--promo-bar-height, 0px))",
+      }}
       aria-label="Menú de hamburguesas"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
@@ -130,7 +133,12 @@ export function MenuSection() {
         </div>
 
         {/* Filters bar */}
-        <div className="menu-filter-ticket sticky top-20 z-30 -mx-4 px-4 py-3 sm:mx-0 sm:rounded-2xl">
+        <div
+          className="menu-filter-ticket sticky z-30 -mx-4 px-4 py-3 transition-[top] duration-200 ease-out motion-reduce:transition-none sm:mx-0 sm:rounded-2xl"
+          style={{
+            top: "var(--site-header-offset, calc(var(--nav-bar-height, 5rem) + var(--promo-bar-height, 0px)))",
+          }}
+        >
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-1 items-center gap-2 overflow-x-auto pb-1">
               {CATEGORIES.map((c) => (
@@ -148,8 +156,8 @@ export function MenuSection() {
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2">
-              <div className="relative">
+            <div className="grid min-w-0 grid-cols-2 items-center gap-2">
+              <div className="relative min-w-0">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50" />
                 <Input
                   type="search"
@@ -159,12 +167,12 @@ export function MenuSection() {
                   className="h-11 w-full rounded-full border-2 border-ink/30 bg-cream pl-9 pr-4 text-sm text-ink placeholder:text-ink/45 sm:w-48"
                 />
               </div>
-              <div className="relative">
+              <div className="relative min-w-0">
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
                   aria-label="Ordenar"
-                  className="h-11 appearance-none rounded-full border-2 border-ink/30 bg-cream pl-9 pr-8 text-sm font-bold text-ink focus:outline-none"
+                  className="h-11 w-full min-w-0 appearance-none rounded-full border-2 border-ink/30 bg-cream pl-9 pr-8 text-sm font-bold text-ink focus:outline-none"
                 >
                   {SORTS.map((s) => (
                     <option key={s.id} value={s.id} className="text-ink">

@@ -57,6 +57,42 @@ interface BurgerRecipe {
   layers: RecipeLayer[];
 }
 
+interface MaterialProfile {
+  mass: number;
+  restitution: number;
+  linearDamping: number;
+  angularDamping: number;
+  stiffness: number;
+  compressionDamping: number;
+  maxCompression: number;
+  poisson: number;
+  wobble: number;
+  clearance: number;
+}
+
+interface LayerBody {
+  kind: IngredientKind;
+  root: THREE.Group;
+  visual: THREE.Object3D;
+  minY: number;
+  maxY: number;
+  targetY: number;
+  velocity: THREE.Vector3;
+  compactVelocity: THREE.Vector3;
+  spin: number;
+  vy: number;
+  angle: number;
+  angularVelocity: number;
+  compression: number;
+  compressionVelocity: number;
+  active: boolean;
+  sleeping: boolean;
+  sleepFrames: number;
+  inContact: boolean;
+  startTime: number;
+  profile: MaterialProfile;
+}
+
 const BURGER_RECIPES: BurgerRecipe[] = [
   {
     name: "La Clásica",
@@ -119,21 +155,170 @@ const BURGER_RECIPES: BurgerRecipe[] = [
   },
 ];
 
-const LAYER_SPACING: Record<IngredientKind, number> = {
-  bottomBun: 0.43,
-  beefPatty: 0.35,
-  veggiePatty: 0.35,
-  cheddar: 0.23,
-  oaxaca: 0.24,
-  lettuce: 0.23,
-  tomato: 0.22,
-  avocado: 0.25,
-  pickle: 0.18,
-  jalapeno: 0.19,
-  onion: 0.2,
-  bacon: 0.2,
-  topBun: 0,
+const MATERIAL_PROFILES: Record<IngredientKind, MaterialProfile> = {
+  bottomBun: {
+    mass: 0.75,
+    restitution: 0.18,
+    linearDamping: 0.45,
+    angularDamping: 9,
+    stiffness: 100,
+    compressionDamping: 14,
+    maxCompression: 0.18,
+    poisson: 0.42,
+    wobble: 0.24,
+    clearance: 0.012,
+  },
+  beefPatty: {
+    mass: 1.8,
+    restitution: 0.05,
+    linearDamping: 0.55,
+    angularDamping: 12,
+    stiffness: 170,
+    compressionDamping: 22,
+    maxCompression: 0.055,
+    poisson: 0.24,
+    wobble: 0.08,
+    clearance: 0.008,
+  },
+  veggiePatty: {
+    mass: 1.5,
+    restitution: 0.05,
+    linearDamping: 0.58,
+    angularDamping: 11,
+    stiffness: 145,
+    compressionDamping: 20,
+    maxCompression: 0.08,
+    poisson: 0.28,
+    wobble: 0.11,
+    clearance: 0.008,
+  },
+  cheddar: {
+    mass: 0.35,
+    restitution: 0.02,
+    linearDamping: 0.8,
+    angularDamping: 15,
+    stiffness: 65,
+    compressionDamping: 15,
+    maxCompression: 0.2,
+    poisson: 0.5,
+    wobble: 0.2,
+    clearance: 0.006,
+  },
+  oaxaca: {
+    mass: 0.3,
+    restitution: 0.01,
+    linearDamping: 0.86,
+    angularDamping: 16,
+    stiffness: 58,
+    compressionDamping: 16,
+    maxCompression: 0.26,
+    poisson: 0.55,
+    wobble: 0.22,
+    clearance: 0.006,
+  },
+  lettuce: {
+    mass: 0.18,
+    restitution: 0.28,
+    linearDamping: 0.34,
+    angularDamping: 7,
+    stiffness: 72,
+    compressionDamping: 12,
+    maxCompression: 0.3,
+    poisson: 0.46,
+    wobble: 0.64,
+    clearance: 0.01,
+  },
+  tomato: {
+    mass: 0.45,
+    restitution: 0.1,
+    linearDamping: 0.68,
+    angularDamping: 12,
+    stiffness: 92,
+    compressionDamping: 17,
+    maxCompression: 0.16,
+    poisson: 0.45,
+    wobble: 0.2,
+    clearance: 0.008,
+  },
+  avocado: {
+    mass: 0.48,
+    restitution: 0.08,
+    linearDamping: 0.72,
+    angularDamping: 13,
+    stiffness: 84,
+    compressionDamping: 17,
+    maxCompression: 0.18,
+    poisson: 0.48,
+    wobble: 0.18,
+    clearance: 0.008,
+  },
+  pickle: {
+    mass: 0.18,
+    restitution: 0.2,
+    linearDamping: 0.42,
+    angularDamping: 9,
+    stiffness: 105,
+    compressionDamping: 15,
+    maxCompression: 0.12,
+    poisson: 0.38,
+    wobble: 0.38,
+    clearance: 0.007,
+  },
+  jalapeno: {
+    mass: 0.15,
+    restitution: 0.24,
+    linearDamping: 0.38,
+    angularDamping: 8,
+    stiffness: 112,
+    compressionDamping: 14,
+    maxCompression: 0.1,
+    poisson: 0.34,
+    wobble: 0.48,
+    clearance: 0.007,
+  },
+  onion: {
+    mass: 0.15,
+    restitution: 0.2,
+    linearDamping: 0.44,
+    angularDamping: 9,
+    stiffness: 102,
+    compressionDamping: 15,
+    maxCompression: 0.1,
+    poisson: 0.34,
+    wobble: 0.42,
+    clearance: 0.007,
+  },
+  bacon: {
+    mass: 0.22,
+    restitution: 0.12,
+    linearDamping: 0.5,
+    angularDamping: 10,
+    stiffness: 120,
+    compressionDamping: 17,
+    maxCompression: 0.08,
+    poisson: 0.32,
+    wobble: 0.34,
+    clearance: 0.007,
+  },
+  topBun: {
+    mass: 0.65,
+    restitution: 0.22,
+    linearDamping: 0.42,
+    angularDamping: 9,
+    stiffness: 94,
+    compressionDamping: 13,
+    maxCompression: 0.22,
+    poisson: 0.45,
+    wobble: 0.3,
+    clearance: 0.012,
+  },
 };
+
+const PHYSICS_STEP = 1 / 60;
+const MAX_PHYSICS_STEPS = 3;
+const GRAVITY = 31;
+const SPAWN_HEIGHT = 4.8;
+const SETTLE_WINDOW = 170;
 
 function chooseRecipe() {
   try {
@@ -473,34 +658,292 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
       }
     };
 
-    let cursorY = 0;
-    const recipeLayers = recipe.layers.map((layer) => {
-      const y = cursorY;
-      cursorY += LAYER_SPACING[layer.kind];
-      return { ...layer, mesh: makeLayer(layer.kind), rawY: y };
-    });
-    const firstY = recipeLayers[0]?.rawY ?? 0;
-    const lastY = recipeLayers[recipeLayers.length - 1]?.rawY ?? 0;
-    const verticalOffset = -0.28 - (firstY + lastY) / 2;
-    const stack = recipeLayers.map((layer, index) => {
+    const layerCadence =
+      1500 / Math.max(1, recipe.layers.length - 1);
+    const stack: LayerBody[] = recipe.layers.map((layer, index) => {
+      const visual = makeLayer(layer.kind);
+      visual.updateWorldMatrix(true, true);
+      const bounds = new THREE.Box3().setFromObject(visual);
+      const root = new THREE.Group();
+      root.add(visual);
+
+      const profile = MATERIAL_PROFILES[layer.kind];
       const direction = index % 2 === 0 ? -1 : 1;
+      const massResponse = Math.min(
+        1.48,
+        Math.max(0.72, 1 / Math.sqrt(profile.mass))
+      );
+      const compactAngle = index * Math.PI * (3 - Math.sqrt(5)) - Math.PI / 2;
+      const compactStrength =
+        (1.15 + (index % 3) * 0.28) * (0.78 + massResponse * 0.22);
+
       return {
-        mesh: layer.mesh,
-        y: layer.rawY + verticalOffset,
+        kind: layer.kind,
+        root,
+        visual,
+        minY: bounds.min.y,
+        maxY: bounds.max.y,
+        targetY: 0,
         velocity: new THREE.Vector3(
-          direction * (1.3 + (index % 3) * 0.38),
-          2.3 + index * 0.4,
+          direction *
+            (1.3 + (index % 3) * 0.38) *
+            (0.8 + massResponse * 0.2),
+          (2.3 + index * 0.4) * (0.8 + massResponse * 0.2),
           direction * 0.32
         ),
-        spin: direction * (2.4 + index * 0.35),
+        compactVelocity: new THREE.Vector3(
+          Math.cos(compactAngle) * compactStrength,
+          (2.45 + index * 0.34) * (0.78 + massResponse * 0.22),
+          Math.sin(compactAngle) * 0.36
+        ),
+        spin:
+          direction *
+          (2.4 + index * 0.35) *
+          (0.88 + profile.wobble * 0.35),
+        vy: 0,
+        angle: 0,
+        angularVelocity: 0,
+        compression: 0,
+        compressionVelocity: 0,
+        active: false,
+        sleeping: false,
+        sleepFrames: 0,
+        inContact: false,
+        startTime: index * layerCadence,
+        profile,
       };
     });
-    const layerCadence = 1500 / Math.max(1, stack.length - 1);
-    stack.forEach(({ mesh, y }) => {
-      mesh.position.y = y;
-      mesh.visible = false;
-      burger.add(mesh);
+
+    for (let index = 1; index < stack.length; index += 1) {
+      const lower = stack[index - 1];
+      const upper = stack[index];
+      upper.targetY =
+        lower.targetY +
+        lower.maxY -
+        upper.minY +
+        Math.max(lower.profile.clearance, upper.profile.clearance);
+    }
+    const bottomEdge = stack[0].targetY + stack[0].minY;
+    const topLayer = stack[stack.length - 1];
+    const topEdge = topLayer.targetY + topLayer.maxY;
+    const stackOffset = -0.28 - (bottomEdge + topEdge) / 2;
+    const stackBottomY = bottomEdge + stackOffset;
+    stack.forEach((layer, index) => {
+      layer.targetY += stackOffset;
+      layer.root.position.set(
+        0,
+        layer.targetY + SPAWN_HEIGHT + index * 0.06,
+        0
+      );
+      layer.root.visible = false;
+      burger.add(layer.root);
     });
+
+    const contactScaleY = (layer: LayerBody) =>
+      Math.max(0.68, 1 - layer.compression);
+    const wakeLayer = (layer: LayerBody) => {
+      layer.sleeping = false;
+      layer.sleepFrames = 0;
+    };
+    const registerContactImpact = (
+      layer: LayerBody,
+      speed: number,
+      direction: number
+    ) => {
+      if (speed < 0.08) return;
+      const compressionKick = Math.min(
+        layer.profile.maxCompression * 8,
+        speed * layer.profile.maxCompression * 0.65
+      );
+      layer.compressionVelocity = Math.min(
+        layer.profile.maxCompression * 9,
+        layer.compressionVelocity + compressionKick
+      );
+      layer.angularVelocity = THREE.MathUtils.clamp(
+        layer.angularVelocity +
+          direction * speed * layer.profile.wobble * 0.12,
+        -1.7,
+        1.7
+      );
+      wakeLayer(layer);
+    };
+
+    const snapStack = () => {
+      stack.forEach((layer) => {
+        layer.active = true;
+        layer.sleeping = true;
+        layer.sleepFrames = 12;
+        layer.inContact = true;
+        layer.vy = 0;
+        layer.angle = 0;
+        layer.angularVelocity = 0;
+        layer.compression = 0;
+        layer.compressionVelocity = 0;
+        layer.root.visible = true;
+        layer.root.position.set(0, layer.targetY, 0);
+        layer.root.rotation.set(0, 0, 0);
+      });
+    };
+
+    const stepPhysics = (delta: number, simulationMs: number) => {
+      if (simulationMs >= TIMELINE.assembleEnd) {
+        snapStack();
+        return;
+      }
+
+      stack.forEach((layer, index) => {
+        if (!layer.active && simulationMs >= layer.startTime) {
+          layer.active = true;
+          layer.root.visible = true;
+          layer.vy = -0.32 - index * 0.025;
+        }
+        if (!layer.active) return;
+
+        layer.inContact = false;
+        layer.compressionVelocity +=
+          (-layer.profile.stiffness * layer.compression -
+            layer.profile.compressionDamping *
+              layer.compressionVelocity) *
+          delta;
+        layer.compression += layer.compressionVelocity * delta;
+        if (layer.compression <= 0) {
+          layer.compression = 0;
+          layer.compressionVelocity = Math.max(
+            0,
+            layer.compressionVelocity
+          );
+        } else if (layer.compression >= layer.profile.maxCompression) {
+          layer.compression = layer.profile.maxCompression;
+          layer.compressionVelocity = Math.min(
+            0,
+            layer.compressionVelocity
+          );
+        }
+
+        layer.angularVelocity +=
+          (-layer.angle * 24 -
+            layer.angularVelocity * layer.profile.angularDamping) *
+          delta;
+        layer.angle += layer.angularVelocity * delta;
+
+        if (!layer.sleeping) {
+          layer.vy -= GRAVITY * delta;
+          layer.vy *= Math.exp(-layer.profile.linearDamping * delta);
+          layer.root.position.y += layer.vy * delta;
+        }
+      });
+
+      // Four bottom-up projections are enough for seven one-dimensional bodies
+      // and prevent even a soft layer from crossing through the one below it.
+      for (let iteration = 0; iteration < 4; iteration += 1) {
+        const bottom = stack[0];
+        if (
+          bottom.active &&
+          bottom.root.position.y <= bottom.targetY + 0.002
+        ) {
+          bottom.root.position.y = Math.max(
+            bottom.root.position.y,
+            bottom.targetY
+          );
+          bottom.inContact = true;
+          if (bottom.vy < 0) {
+            const impactSpeed = -bottom.vy;
+            bottom.vy = impactSpeed * bottom.profile.restitution;
+            registerContactImpact(bottom, impactSpeed, -1);
+            if (bottom.vy < 0.075) bottom.vy = 0;
+          }
+        }
+
+        for (let index = 1; index < stack.length; index += 1) {
+          const lower = stack[index - 1];
+          const upper = stack[index];
+          if (!lower.active || !upper.active) continue;
+
+          const clearance = Math.max(
+            lower.profile.clearance,
+            upper.profile.clearance
+          );
+          const lowerTop =
+            lower.root.position.y + lower.maxY * contactScaleY(lower);
+          const upperBottom =
+            upper.root.position.y + upper.minY * contactScaleY(upper);
+          const gap = upperBottom - lowerTop - clearance;
+          if (gap > 0.003) continue;
+
+          upper.inContact = true;
+          if (gap < 0) upper.root.position.y -= gap;
+
+          const relativeVelocity = upper.vy - lower.vy;
+          if (relativeVelocity >= 0) continue;
+
+          const impactSpeed = -relativeVelocity;
+          const inverseUpperMass = 1 / upper.profile.mass;
+          const inverseLowerMass =
+            lower.inContact || lower.sleeping ? 0 : 1 / lower.profile.mass;
+          const restitution = Math.min(
+            upper.profile.restitution,
+            lower.profile.restitution
+          );
+          const impulse =
+            (-(1 + restitution) * relativeVelocity) /
+            (inverseUpperMass + inverseLowerMass);
+          upper.vy += impulse * inverseUpperMass;
+          lower.vy -= impulse * inverseLowerMass;
+          registerContactImpact(
+            upper,
+            impactSpeed,
+            index % 2 === 0 ? -1 : 1
+          );
+          registerContactImpact(
+            lower,
+            impactSpeed * 0.42,
+            index % 2 === 0 ? 1 : -1
+          );
+        }
+      }
+
+      stack.forEach((layer) => {
+        if (!layer.active) return;
+        if (
+          layer.inContact &&
+          Math.abs(layer.vy) < 0.065 &&
+          Math.abs(layer.compressionVelocity) < 0.12
+        ) {
+          layer.sleepFrames += 1;
+          if (layer.sleepFrames >= 10) {
+            layer.sleeping = true;
+            layer.vy = 0;
+          }
+        } else {
+          layer.sleepFrames = 0;
+          if (!layer.inContact) layer.sleeping = false;
+        }
+      });
+
+      const settleProgress = clamp01(
+        (simulationMs - (TIMELINE.assembleEnd - SETTLE_WINDOW)) /
+          SETTLE_WINDOW
+      );
+      if (settleProgress > 0) {
+        const settleStrength = Math.min(
+          1,
+          delta * (12 + easeOutCubic(settleProgress) * 38)
+        );
+        stack.forEach((layer) => {
+          if (!layer.active) return;
+          layer.root.position.y = THREE.MathUtils.lerp(
+            layer.root.position.y,
+            layer.targetY,
+            settleStrength
+          );
+          layer.vy *= 1 - settleStrength;
+          layer.angle *= 1 - settleStrength;
+          layer.angularVelocity *= 1 - settleStrength;
+          layer.compression *= 1 - settleStrength;
+          layer.compressionVelocity *= 1 - settleStrength;
+        });
+      }
+    };
 
     const shadow = new THREE.Mesh(
       tracked(new THREE.CircleGeometry(1.35, 32)),
@@ -611,20 +1054,49 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
 
     let width = 1;
     let height = 1;
+    let compactLayout = false;
+    let layoutLocked = false;
+    let burgerBaseY = 0.18;
     const resize = () => {
       width = Math.max(1, mount.clientWidth);
       height = Math.max(1, mount.clientHeight);
       renderer.setSize(width, height);
       camera.aspect = width / height;
-      camera.position.z = camera.aspect < 0.78 ? 8.25 : 7.1;
+      if (!layoutLocked) {
+        compactLayout = width < 640 || camera.aspect < 0.78;
+      }
+      burgerBaseY = compactLayout ? -0.12 : 0.18;
+      camera.fov = compactLayout ? 42 : 36;
+      camera.position.set(
+        0,
+        compactLayout ? 0.48 : 0.55,
+        compactLayout ? 8.8 : 7.1
+      );
+      camera.lookAt(0, compactLayout ? -0.08 : 0.1, 0);
+      burger.position.y = burgerBaseY;
+      burger.scale.setScalar(compactLayout ? 0.84 : 1);
+      cook.scale.setScalar(compactLayout ? 0.72 : 1);
+      shadow.scale.set(
+        compactLayout ? 0.86 : 1,
+        compactLayout ? 0.3 : 0.35,
+        compactLayout ? 0.86 : 1
+      );
+      shadow.position.y =
+        burgerBaseY +
+        stackBottomY * (compactLayout ? 0.84 : 1) -
+        0.055;
       camera.updateProjectionMatrix();
       ketchupMaterial.uniforms.uAspect.value = width / height;
     };
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(mount);
     resize();
+    layoutLocked = true;
 
-    const startedAt = performance.now();
+    let activeElapsed = 0;
+    let lastFrameAt = performance.now();
+    let physicsElapsed = 0;
+    let physicsAccumulator = 0;
     let raf = 0;
     let running = true;
     let hidden = document.hidden;
@@ -650,60 +1122,148 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
 
     const renderFrame = (now: number) => {
       if (!running || hidden) return;
-      const elapsed = now - startedAt;
+      const rawFrameMs = Math.max(0, now - lastFrameAt);
+      const activeFrameMs = Math.min(100, rawFrameMs);
+      const physicsFrameMs = Math.min(50, rawFrameMs);
+      lastFrameAt = now;
+      activeElapsed += activeFrameMs;
+      const elapsed = activeElapsed;
       updateStatus(elapsed);
 
-      stack.forEach((layer, index) => {
-        const layerStart = index * layerCadence;
-        const local = clamp01((elapsed - layerStart) / 650);
-        if (local <= 0) {
-          layer.mesh.visible = false;
-          return;
+      if (elapsed < TIMELINE.impact) {
+        physicsAccumulator += physicsFrameMs / 1000;
+        let physicsSteps = 0;
+        while (
+          physicsAccumulator >= PHYSICS_STEP &&
+          physicsSteps < MAX_PHYSICS_STEPS
+        ) {
+          physicsElapsed += PHYSICS_STEP * 1000;
+          stepPhysics(PHYSICS_STEP, physicsElapsed);
+          physicsAccumulator -= PHYSICS_STEP;
+          physicsSteps += 1;
         }
-        layer.mesh.visible = true;
+        if (
+          physicsSteps === MAX_PHYSICS_STEPS &&
+          physicsAccumulator > PHYSICS_STEP
+        ) {
+          physicsAccumulator = PHYSICS_STEP;
+        }
+        if (elapsed >= TIMELINE.assembleEnd) snapStack();
+      }
 
+      stack.forEach((layer, index) => {
         if (elapsed < TIMELINE.impact) {
-          const eased = easeOutBack(local);
-          layer.mesh.position.set(0, THREE.MathUtils.lerp(layer.y + 4.8, layer.y, eased), 0);
-          const landing = Math.sin(clamp01((local - 0.72) / 0.28) * Math.PI);
-          const grow = THREE.MathUtils.lerp(0.72, 1, clamp01(local * 1.3));
-          layer.mesh.scale.set(
-            grow * (1 + landing * 0.11),
-            grow * (1 - landing * 0.16),
-            grow * (1 + landing * 0.11)
+          if (!layer.active) {
+            layer.root.visible = false;
+            return;
+          }
+          layer.root.visible = true;
+          const grow = THREE.MathUtils.lerp(
+            0.74,
+            1,
+            easeOutCubic(clamp01((elapsed - layer.startTime) / 230))
           );
+          const squash = layer.compression;
+          const spread = 1 + squash * layer.profile.poisson;
+          layer.visual.scale.set(
+            grow * spread,
+            grow * (1 - squash),
+            grow * spread
+          );
+          layer.root.rotation.x =
+            layer.angle * 0.22 * (index % 2 === 0 ? -1 : 1);
+          layer.root.rotation.z = layer.angle;
         } else {
           const flight = (elapsed - TIMELINE.impact) / 1000;
-          layer.mesh.position.set(
-            layer.velocity.x * flight,
-            layer.y + layer.velocity.y * flight - 3.8 * flight * flight,
-            layer.velocity.z * flight
+          const velocity = compactLayout
+            ? layer.compactVelocity
+            : layer.velocity;
+          layer.root.visible = true;
+          layer.visual.scale.setScalar(1);
+          layer.root.position.set(
+            velocity.x * flight,
+            layer.targetY + velocity.y * flight - 3.8 * flight * flight,
+            velocity.z * flight
           );
-          layer.mesh.rotation.x = layer.spin * flight * 0.6;
-          layer.mesh.rotation.z = layer.spin * flight;
+          layer.root.rotation.x = layer.spin * flight * 0.6;
+          layer.root.rotation.z = layer.spin * flight;
         }
       });
 
       if (elapsed > TIMELINE.assembleEnd && elapsed < TIMELINE.impact) {
         const admire = (elapsed - TIMELINE.assembleEnd) / 1000;
         burger.rotation.y = Math.sin(admire * 5) * 0.18;
-        burger.position.y = 0.18 + Math.sin(admire * 9) * 0.035;
+        burger.position.y = burgerBaseY + Math.sin(admire * 9) * 0.035;
+      } else if (elapsed <= TIMELINE.assembleEnd) {
+        burger.rotation.y = 0;
+        burger.position.y = burgerBaseY;
       }
 
       if (elapsed >= TIMELINE.admireEnd) {
         cook.visible = true;
         const enter = clamp01((elapsed - TIMELINE.admireEnd) / 390);
-        cook.position.x = THREE.MathUtils.lerp(4.2, 2.05, easeOutCubic(enter));
-        cook.position.y = -0.88 + Math.abs(Math.sin(enter * Math.PI * 3)) * 0.09;
-
         const swing = clamp01((elapsed - (TIMELINE.impact - 270)) / 270);
-        spatulaPivot.rotation.z = THREE.MathUtils.lerp(-0.42, 1.28, easeInCubic(swing));
-        cook.rotation.z = THREE.MathUtils.lerp(0, -0.18, swing);
-        if (elapsed >= TIMELINE.impact) {
-          const recoil = clamp01((elapsed - TIMELINE.impact) / 330);
-          cook.position.x += easeOutCubic(recoil) * 0.7;
-          cook.rotation.z = -0.18 + Math.sin(recoil * Math.PI) * 0.35;
-          spatulaPivot.rotation.z = 1.28 - recoil * 0.85;
+        if (compactLayout) {
+          let cookX = THREE.MathUtils.lerp(
+            0.95,
+            0.38,
+            easeOutBack(enter)
+          );
+          let cookY = THREE.MathUtils.lerp(
+            3.25,
+            1.95,
+            easeOutCubic(enter)
+          );
+          let cookRotation = -Math.sin(enter * Math.PI) * 0.08;
+          let pivotY = 0.55;
+          let pivotRotation = THREE.MathUtils.lerp(-0.24, -0.18, enter);
+          if (swing > 0) {
+            const strike = easeInCubic(swing);
+            cookX = THREE.MathUtils.lerp(cookX, 0.38, strike);
+            cookY = THREE.MathUtils.lerp(cookY, 1.45, strike);
+            cookRotation = THREE.MathUtils.lerp(cookRotation, 0.08, strike);
+            pivotY = THREE.MathUtils.lerp(0.55, -0.12, strike);
+            pivotRotation = THREE.MathUtils.lerp(-0.18, 0.08, strike);
+          }
+          if (elapsed >= TIMELINE.impact) {
+            const recoil = clamp01((elapsed - TIMELINE.impact) / 330);
+            const easedRecoil = easeOutCubic(recoil);
+            cookX = 0.38 + easedRecoil * 0.22;
+            cookY = 1.45 + easedRecoil * 1.02;
+            cookRotation =
+              0.08 - Math.sin(recoil * Math.PI) * 0.22;
+            pivotY = THREE.MathUtils.lerp(-0.12, 0.38, easedRecoil);
+            pivotRotation = THREE.MathUtils.lerp(0.08, -0.2, recoil);
+          }
+          cook.position.set(cookX, cookY, 0.34);
+          cook.rotation.z = cookRotation;
+          spatulaPivot.position.set(-0.28, pivotY, 0.02);
+          spatulaPivot.rotation.z = pivotRotation;
+        } else {
+          let cookX = THREE.MathUtils.lerp(
+            4.2,
+            2.05,
+            easeOutCubic(enter)
+          );
+          const cookY =
+            -0.88 + Math.abs(Math.sin(enter * Math.PI * 3)) * 0.09;
+          let cookRotation = THREE.MathUtils.lerp(0, -0.18, swing);
+          let pivotRotation = THREE.MathUtils.lerp(
+            -0.42,
+            1.28,
+            easeInCubic(swing)
+          );
+          if (elapsed >= TIMELINE.impact) {
+            const recoil = clamp01((elapsed - TIMELINE.impact) / 330);
+            cookX += easeOutCubic(recoil) * 0.7;
+            cookRotation =
+              -0.18 + Math.sin(recoil * Math.PI) * 0.35;
+            pivotRotation = 1.28 - recoil * 0.85;
+          }
+          cook.position.set(cookX, cookY, 0.3);
+          cook.rotation.z = cookRotation;
+          spatulaPivot.position.set(-0.28, 0.55, 0.02);
+          spatulaPivot.rotation.z = pivotRotation;
         }
       }
 
@@ -777,10 +1337,16 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
       }
       ketchupMaterial.uniforms.uTime.value = elapsed;
 
-      renderer.clear();
-      renderer.render(scene, camera);
-      renderer.clearDepth();
-      renderer.render(ketchupScene, ketchupCamera);
+      if (elapsed < TIMELINE.ketchupHoldEnd) {
+        renderer.clear();
+        if (elapsed < TIMELINE.splatEnd) {
+          renderer.render(scene, camera);
+        }
+        if (elapsed >= TIMELINE.impact) {
+          renderer.clearDepth();
+          renderer.render(ketchupScene, ketchupCamera);
+        }
+      }
 
       if (elapsed >= TIMELINE.drainEnd) {
         running = false;
@@ -795,6 +1361,7 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
       if (hidden) {
         cancelAnimationFrame(raf);
       } else if (running) {
+        lastFrameAt = performance.now();
         raf = requestAnimationFrame(renderFrame);
       }
     };

@@ -76,10 +76,10 @@ export function BurgerDetailDialog({ burger, open, onOpenChange }: BurgerDetailD
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-4xl overflow-hidden rounded-3xl border-2 border-blood/20 bg-cream p-0 sm:max-w-4xl">
-        <div className="grid grid-cols-1 md:grid-cols-2">
+      <DialogContent className="burger-detail-dialog max-h-[calc(100dvh-1rem)] max-w-4xl overflow-hidden rounded-3xl border-2 border-blood/20 bg-cream p-0 sm:max-w-4xl">
+        <div className="burger-detail-layout grid grid-cols-1 md:grid-cols-2">
           {/* Image side */}
-          <div className="relative aspect-square bg-cream">
+          <div className="burger-detail-image relative aspect-square bg-cream">
             <Image
               src={burger.image}
               alt={`Hamburguesa ${burger.name}`}
@@ -102,7 +102,7 @@ export function BurgerDetailDialog({ burger, open, onOpenChange }: BurgerDetailD
           </div>
 
           {/* Content side */}
-          <div className="flex max-h-[80vh] flex-col overflow-y-auto p-6 sm:p-8">
+          <div className="burger-detail-copy flex min-h-0 max-h-[80vh] flex-col overflow-y-auto p-6 sm:p-8">
             <DialogHeader className="space-y-2">
               <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-mustard-dark">
                 <span>{categoryLabel(burger.category)}</span>

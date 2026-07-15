@@ -111,16 +111,15 @@ export function Hero() {
       <div className="hero-halftone pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div
-        className="relative mx-auto flex max-w-7xl flex-col justify-center px-4 pb-8 pt-8 sm:px-6 lg:px-10 lg:pb-12"
-        style={{ minHeight: "calc(100svh - 5rem - var(--promo-bar-height, 0px))" }}
+        className="hero-content-frame relative mx-auto flex max-w-7xl flex-col justify-center px-4 pb-8 pt-8 sm:px-6 lg:px-10 lg:pb-12"
       >
-        <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-4">
+        <div className="hero-main-grid grid items-center gap-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-4">
           <div className="hero-copy relative z-20" data-ready={ready ? "true" : "false"}>
             <motion.div
               initial={false}
               animate={ready ? { opacity: 1, x: 0, rotate: -2 } : { opacity: 0, x: -45, rotate: -8 }}
               transition={{ type: "spring", stiffness: 220, damping: 17, delay: 0.15 }}
-              className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-full border-[3px] border-ink bg-cream px-4 py-2 text-sm font-bold uppercase tracking-[0.14em] text-ink shadow-[5px_5px_0_#1b1b1b]"
+              className="hero-presenter mb-4 inline-flex min-h-11 items-center gap-2 rounded-full border-[3px] border-ink bg-cream px-4 py-2 text-sm font-bold uppercase tracking-[0.14em] text-ink shadow-[5px_5px_0_#1b1b1b]"
             >
               <Zap className="h-4 w-4 fill-mustard text-blood" aria-hidden="true" />
               Carne Viva presenta
@@ -135,7 +134,7 @@ export function Hero() {
               initial={false}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
               transition={{ duration: 0.45, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 max-w-xl text-xl leading-[1.25] text-ink sm:text-2xl"
+              className="hero-lede mt-6 max-w-xl text-xl leading-[1.25] text-ink sm:text-2xl"
             >
               Una hamburguesa mexicana de autor con energía de caricatura, costra de plancha y queso Oaxaca cayendo sin pedir permiso.
             </motion.p>
@@ -144,7 +143,7 @@ export function Hero() {
               initial={false}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
               transition={{ duration: 0.45, delay: 1.08, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-7 flex flex-wrap gap-3"
+              className="hero-cta-row mt-7 flex flex-wrap gap-3"
             >
               <a className="sauce-cta" href="#menu">
                 <Flame className="h-5 w-5" aria-hidden="true" />
@@ -202,6 +201,7 @@ export function Hero() {
           animate={ready ? { opacity: 1, y: 0, rotate: -0.5 } : { opacity: 0, y: 26, rotate: -2 }}
           transition={{ duration: 0.55, delay: 1.25, ease: [0.16, 1, 0.3, 1] }}
           className="hero-order-ticket relative z-20 mt-5 grid gap-3 sm:grid-cols-3"
+          data-ready={ready ? "true" : "false"}
         >
           <span><strong>01</strong> Carne Angus</span>
           <span><strong>02</strong> Producto CDMX</span>

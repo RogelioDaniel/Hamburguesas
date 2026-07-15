@@ -94,7 +94,7 @@ export function Ingredients() {
           </p>
         </div>
 
-        <div className="ingredients-cartoon-grid mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="mobile-card-rail ingredients-cartoon-grid mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {INGREDIENTS.map((ingredient, index) => (
             <motion.article
               key={ingredient.name}

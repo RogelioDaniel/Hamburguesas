@@ -174,6 +174,12 @@ export function Footer() {
             <a href="#" className="hover:text-blood">Cookies</a>
           </div>
         </div>
+
+        <div
+          className="footer-return-sentinel"
+          data-footer-return-sentinel
+          aria-hidden="true"
+        />
       </div>
     </footer>
   );

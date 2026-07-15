@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, ShoppingBag, Flame } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Menu, ShoppingBag } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Sheet,
   SheetContent,
@@ -31,31 +31,99 @@ export function Navbar() {
   const storedCount = useCart((s) => s.count());
   const count = hydrated ? storedCount : 0;
   const openCart = useCart((s) => s.open);
-  const lastY = React.useRef(0);
+  const reduceMotion = Boolean(useReducedMotion());
 
   React.useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
+    let frame = 0;
+    let lastY = Math.max(0, window.scrollY);
+    let direction: -1 | 0 | 1 = 0;
+    let travelled = 0;
+
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastY;
+
       setScrolled(y > 24);
-      // auto-hide past hero (like crav)
-      if (y > window.innerHeight * 0.9 && y > lastY.current) {
-        setHidden(true);
-      } else {
+
+      if (reduceMotion || mobileOpen || y <= 32) {
         setHidden(false);
+        direction = 0;
+        travelled = 0;
+        lastY = y;
+        return;
       }
-      lastY.current = y;
+
+      lastY = y;
+      if (Math.abs(delta) < 1.5) return;
+
+      const nextDirection: -1 | 1 = delta > 0 ? 1 : -1;
+      if (nextDirection !== direction) {
+        direction = nextDirection;
+        travelled = Math.abs(delta);
+      } else {
+        travelled += Math.abs(delta);
+      }
+
+      const pastHero = y > window.innerHeight * 0.9;
+      if (direction === 1 && pastHero && travelled >= 24) {
+        setHidden(true);
+        travelled = 0;
+      } else if (direction === -1 && travelled >= 10) {
+        setHidden(false);
+        travelled = 0;
+      }
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      lastY = Math.max(0, window.scrollY);
+      setScrolled(lastY > 24);
+      setHidden(false);
+    });
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [mobileOpen, reduceMotion]);
+
+  const handleMobileOpenChange = React.useCallback((open: boolean) => {
+    if (open) setHidden(false);
+    setMobileOpen(open);
   }, []);
+
+  const navHidden = hidden && !mobileOpen && !reduceMotion;
+
+  React.useEffect(() => {
+    const offset = navHidden
+      ? "var(--promo-bar-height, 0px)"
+      : "calc(var(--promo-bar-height, 0px) + var(--nav-bar-height, 5rem))";
+    document.documentElement.style.setProperty("--site-header-offset", offset);
+
+    return () => {
+      document.documentElement.style.setProperty(
+        "--site-header-offset",
+        "calc(var(--promo-bar-height, 0px) + var(--nav-bar-height, 5rem))"
+      );
+    };
+  }, [navHidden]);
 
   return (
     <header
       style={{ top: "var(--promo-bar-height, 0px)" }}
+      inert={navHidden ? true : undefined}
+      aria-hidden={navHidden}
       className={cn(
-        "fixed inset-x-0 z-50 transition-[top,transform] duration-500",
-        hidden ? "-translate-y-full" : "translate-y-0"
+        "fixed inset-x-0 z-50 transform-gpu transition-[transform,opacity,top] will-change-transform motion-reduce:transition-none",
+        navHidden
+          ? "pointer-events-none -translate-y-full opacity-0 duration-200 ease-in"
+          : "translate-y-0 opacity-100 duration-300 ease-out"
       )}
     >
       <nav
@@ -124,7 +192,7 @@ export function Navbar() {
           </button>
 
           {/* Mobile menu */}
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+          <Sheet open={mobileOpen} onOpenChange={handleMobileOpenChange}>
             <SheetTrigger asChild>
               <button
                 className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/15 bg-cream/50 backdrop-blur lg:hidden"
@@ -133,8 +201,15 @@ export function Navbar() {
                 <Menu className="h-5 w-5" />
               </button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full max-w-sm border-l-2 border-blood/20 bg-cream p-0">
-              <SheetHeader className="px-6 pt-6">
+            <SheetContent
+              side="right"
+              className="w-full max-w-sm border-l-2 border-blood/20 bg-cream p-0"
+              style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+            >
+              <SheetHeader
+                className="px-6 pt-6"
+                style={{ paddingTop: "calc(1.5rem + env(safe-area-inset-top, 0px))" }}
+              >
                 <SheetTitle className="font-display text-5xl text-blood stroke-white-sm">
                   Menú
                 </SheetTitle>
