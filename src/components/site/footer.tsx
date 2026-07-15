@@ -37,21 +37,17 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-auto overflow-hidden bg-cream text-ink">
-      {/* Top marquee */}
-      <div className="border-y-2 border-ink/15 py-3 text-ink/80">
-        <div className="flex w-max animate-marquee-x">
-          {["Carne Angus", "Fuego a leña", "Producto mexicano", "Sin conservadores", "Hecho en CDMX", "Desde MMXIX"].map((t, i) => (
-            <span key={i} className="mx-6 inline-flex items-center gap-6 text-lg uppercase">
-              {t}
-              <span className="text-blood">✦</span>
-            </span>
+    <footer className="burger-footer relative mt-auto overflow-hidden text-ink">
+      <div className="burger-footer-ticket border-y-[3px] border-ink px-4 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-1 text-sm font-bold uppercase tracking-[0.12em] text-ink/80">
+          {["Carne Angus", "Fuego a leña", "Producto mexicano", "Hecho en CDMX"].map((text) => (
+            <span key={text}>{text}</span>
           ))}
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2">
@@ -89,7 +85,7 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink/20 text-ink/70 transition-all hover:border-blood hover:bg-blood hover:text-cream"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/20 text-ink/70 transition-all hover:border-blood hover:bg-blood hover:text-cream"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -133,24 +129,25 @@ export function Footer() {
               </li>
             </ul>
             <div className="mt-4 flex items-center gap-2 rounded-full bg-blood px-3 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-mustard animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-mustard" />
               <span className="text-xs font-bold uppercase text-cream">Abierto ahora</span>
             </div>
           </div>
         </div>
 
-        {/* Big wordmark */}
-        <div className="mt-16 border-t-2 border-ink/15 pt-12">
-          <div
-            className="font-display text-blood stroke-white-xl text-center h-mega"
-            aria-hidden
-          >
-            CARNEVIVA
+        <div className="mt-10 border-t-2 border-ink/15 pt-8">
+          <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+            <div className="font-display text-6xl leading-none text-blood stroke-white-md sm:text-7xl" aria-hidden="true">
+              CARNE VIVA
+            </div>
+            <p className="max-w-xs text-center text-sm uppercase tracking-[0.16em] text-ink/65 sm:text-right">
+              El pan inferior. Llegaste hasta el último bocado.
+            </p>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t-2 border-ink/15 pt-6 text-xs uppercase text-ink/50 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t-2 border-ink/15 pt-5 text-xs uppercase text-ink/50 sm:flex-row">
           <p>© {new Date().getFullYear()} Carne Viva. Todos los derechos reservados.</p>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-blood">Privacidad</a>

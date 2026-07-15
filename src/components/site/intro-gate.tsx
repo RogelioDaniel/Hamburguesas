@@ -3,7 +3,6 @@
 import * as React from "react";
 import dynamic from "next/dynamic";
 
-const SESSION_KEY = "cv-burger-intro-v2";
 type Mode = "pending" | "full" | "reduced" | "off";
 
 function IntroFallback({ label = "Calentando la plancha" }: { label?: string }) {
@@ -47,29 +46,13 @@ function supportsWebGL() {
 
 export function IntroGate() {
   const [mode, setMode] = React.useState<Mode>("pending");
+  const completeIntro = React.useCallback(() => {
+    window.dispatchEvent(new Event("carneviva:intro-complete"));
+    setMode("off");
+  }, []);
 
   React.useEffect(() => {
     const resolveMode = window.setTimeout(() => {
-      let seen = false;
-      const replayRequested =
-        new URLSearchParams(window.location.search).get("intro") === "replay";
-      try {
-        seen = sessionStorage.getItem(SESSION_KEY) === "1";
-      } catch {
-        // Storage can be blocked; the intro still has a hard timeout.
-      }
-
-      if (seen && !replayRequested) {
-        setMode("off");
-        return;
-      }
-
-      try {
-        sessionStorage.setItem(SESSION_KEY, "1");
-      } catch {
-        // A blocked session store should never block the page.
-      }
-
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
@@ -90,19 +73,19 @@ export function IntroGate() {
 
   React.useEffect(() => {
     if (mode !== "reduced") return;
-    const timeout = window.setTimeout(() => setMode("off"), 420);
+    const timeout = window.setTimeout(completeIntro, 420);
     return () => clearTimeout(timeout);
-  }, [mode]);
+  }, [completeIntro, mode]);
 
   React.useEffect(() => {
     if (mode !== "full") return;
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setMode("off");
+      if (event.matches) completeIntro();
     };
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
-  }, [mode]);
+  }, [completeIntro, mode]);
 
   React.useEffect(() => {
     if (mode === "off") return;
@@ -113,13 +96,11 @@ export function IntroGate() {
     };
   }, [mode]);
 
-  const handleDone = React.useCallback(() => setMode("off"), []);
-
   if (mode === "off") return null;
   if (mode === "pending") return <IntroFallback />;
   if (mode === "reduced") {
     return <IntroFallback label="La mesa está lista" />;
   }
 
-  return <BurgerLoader onDone={handleDone} />;
+  return <BurgerLoader onDone={completeIntro} />;
 }

@@ -1,141 +1,186 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChefHat, Flame } from "lucide-react";
+import { ChefHat, Flame, Zap } from "lucide-react";
+import { CartoonBurger } from "./cartoon-burger";
 import { Sticker } from "./primitives";
 
 const INGREDIENTS = [
   "Carne Angus",
   "Chile ancho",
   "Queso Oaxaca",
-  "Cochinita pibil",
-  "Huitlacoche",
-  "Mole negro",
-  "Aguacate hass",
-  "Chapulines",
-  "Ajo negro",
-  "Cilantro",
+  "Aguacate Hass",
   "Jalapeño tatemado",
-  "Epazote",
+  "Pan brioche",
 ];
 
+const INTRO_COMPLETE_EVENT = "carneviva:intro-complete";
+
+function AnimatedWord({
+  word,
+  ready,
+  offset,
+}: {
+  word: string;
+  ready: boolean;
+  offset: number;
+}) {
+  return (
+    <span className="block whitespace-nowrap" aria-hidden="true">
+      {Array.from(word).map((letter, index) => (
+        <motion.span
+          key={`${letter}-${index}`}
+          className="hero-title-letter inline-block"
+          initial={false}
+          animate={
+            ready
+              ? { opacity: 1, y: 0, rotate: 0, scale: 1 }
+              : {
+                  opacity: 0,
+                  y: index % 2 === 0 ? 90 : -75,
+                  rotate: index % 2 === 0 ? -14 : 12,
+                  scale: 0.58,
+                }
+          }
+          transition={{
+            type: "spring",
+            stiffness: 260,
+            damping: 15,
+            delay: offset + index * 0.075,
+          }}
+        >
+          <span
+            className="hero-title-letter-inner inline-block"
+            style={{ animationDelay: `${offset + 0.9 + index * 0.08}s` }}
+          >
+            {letter}
+          </span>
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
 export function Hero() {
+  const [ready, setReady] = React.useState(false);
+
+  React.useEffect(() => {
+    const reveal = () => setReady(true);
+    window.addEventListener(INTRO_COMPLETE_EVENT, reveal);
+    const failsafe = window.setTimeout(reveal, 11500);
+    return () => {
+      window.removeEventListener(INTRO_COMPLETE_EVENT, reveal);
+      window.clearTimeout(failsafe);
+    };
+  }, []);
+
   return (
     <section
-      className="relative min-h-[100svh] w-full overflow-hidden bg-cream pt-20"
+      className="hero-top-bun relative min-h-[100svh] w-full overflow-hidden"
+      style={{ paddingTop: "calc(5rem + var(--promo-bar-height, 0px))" }}
       aria-label="Carne Viva — hamburguesería de autor en CDMX"
     >
-      <div className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl flex-col items-center justify-between px-4 pb-8 pt-6 sm:px-6 lg:px-10">
-        {/* Top: headline + stickers */}
-        <div className="relative mt-4 flex w-full flex-col items-center">
-          {/* Sticker top-left */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0, rotate: -30 }}
-            animate={{ opacity: 1, scale: 1, rotate: 15 }}
-            transition={{ duration: 0.7, delay: 0.8, type: "spring" }}
-            className="absolute left-2 top-0 z-30 sm:left-8 lg:left-16"
-          >
-            <Sticker rotate={15} variant="mustard-dark" className="text-2xl sm:text-3xl">
-              CARNE<br />ANGUS
-            </Sticker>
-          </motion.div>
+      <div className="hero-halftone pointer-events-none absolute inset-0" aria-hidden="true" />
 
-          {/* Sticker top-right */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0, rotate: 30 }}
-            animate={{ opacity: 1, scale: 1, rotate: -15 }}
-            transition={{ duration: 0.7, delay: 0.95, type: "spring" }}
-            className="absolute right-2 top-4 z-30 sm:right-8 lg:right-16"
-          >
-            <Sticker rotate={-15} variant="red" className="text-2xl sm:text-3xl">
-              FUEGO<br />A LEÑA
-            </Sticker>
-          </motion.div>
+      <div
+        className="relative mx-auto flex max-w-7xl flex-col justify-center px-4 pb-8 pt-8 sm:px-6 lg:px-10 lg:pb-12"
+        style={{ minHeight: "calc(100svh - 5rem - var(--promo-bar-height, 0px))" }}
+      >
+        <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-4">
+          <div className="hero-copy relative z-20" data-ready={ready ? "true" : "false"}>
+            <motion.div
+              initial={false}
+              animate={ready ? { opacity: 1, x: 0, rotate: -2 } : { opacity: 0, x: -45, rotate: -8 }}
+              transition={{ type: "spring", stiffness: 220, damping: 17, delay: 0.15 }}
+              className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-full border-[3px] border-ink bg-cream px-4 py-2 text-sm font-bold uppercase tracking-[0.14em] text-ink shadow-[5px_5px_0_#1b1b1b]"
+            >
+              <Zap className="h-4 w-4 fill-mustard text-blood" aria-hidden="true" />
+              Carne Viva presenta
+            </motion.div>
 
-          {/* Headline "LA BURGER" — top, fully visible */}
-          <h1 className="relative z-10 mt-4 text-center font-display text-blood stroke-white-lg h-hero">
-            <span className="pop-in inline-block" style={{ animationDelay: "0.1s" }}>LA</span>{" "}
-            <span className="pop-in inline-block" style={{ animationDelay: "0.25s" }}>BURGER</span>
-          </h1>
+            <h1 className="hero-comic-title font-display text-blood stroke-white-lg" aria-label="La Burger">
+              <AnimatedWord word="LA" ready={ready} offset={0.12} />
+              <AnimatedWord word="BURGER" ready={ready} offset={0.25} />
+            </h1>
 
-          {/* Burger cutout — centered between the two headlines */}
-          <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.85 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="hero-burger-stage relative z-20 -my-[4vw] w-[50vw] max-w-xs sm:w-[35vw] sm:max-w-sm lg:w-[24vw] lg:max-w-md"
-          >
-            <div className="relative transition-transform duration-300 ease-out hover:-translate-y-2 hover:-rotate-1">
-              <span className="hero-steam hero-steam-1" aria-hidden="true" />
-              <span className="hero-steam hero-steam-2" aria-hidden="true" />
-              <span className="hero-steam hero-steam-3" aria-hidden="true" />
-              <Image
-                src="/images/hero-burger.png"
-                alt="Hamburguesa de autor Carne Viva con queso Oaxaca derretido"
-                width={600}
-                height={600}
-                className="cutout-strong h-auto w-full"
-                priority
-                sizes="(max-width: 768px) 50vw, 24vw"
-              />
-            </div>
-          </motion.div>
+            <motion.p
+              initial={false}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
+              transition={{ duration: 0.45, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 max-w-xl text-xl leading-[1.25] text-ink sm:text-2xl"
+            >
+              Una hamburguesa mexicana de autor con energía de caricatura, costra de plancha y queso Oaxaca cayendo sin pedir permiso.
+            </motion.p>
 
-          {/* "CARNE VIVA" wordmark — bottom, fully visible */}
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="relative z-10 text-center font-display text-mustard-dark stroke-white-lg h-section"
-          >
-            <span className="pop-in inline-block" style={{ animationDelay: "0.7s" }}>CARNE</span>{" "}
-            <span className="pop-in inline-block" style={{ animationDelay: "0.85s" }}>VIVA</span>
-          </motion.h2>
+            <motion.div
+              initial={false}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+              transition={{ duration: 0.45, delay: 1.08, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-7 flex flex-wrap gap-3"
+            >
+              <a className="sauce-cta" href="#menu">
+                <Flame className="h-5 w-5" aria-hidden="true" />
+                Ver el menú
+              </a>
+              <a className="sauce-cta" data-sauce="mustard" href="#combo-builder">
+                <ChefHat className="h-5 w-5" aria-hidden="true" />
+                Arma tu burger
+              </a>
+            </motion.div>
+          </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1 }}
-            className="relative z-30 mt-5 flex flex-wrap items-center justify-center gap-3"
+            initial={false}
+            animate={ready ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.68, rotate: 7 }}
+            transition={{ type: "spring", stiffness: 175, damping: 14, delay: 0.35 }}
+            className="hero-character-stage relative z-10 mx-auto w-full max-w-[560px]"
+            data-ready={ready ? "true" : "false"}
           >
-            <a className="sauce-cta" href="#menu">
-              <Flame className="h-5 w-5" aria-hidden="true" />
-              Ver el menú
-            </a>
-            <a className="sauce-cta" data-sauce="mustard" href="#combo-builder">
-              <ChefHat className="h-5 w-5" aria-hidden="true" />
-              Arma tu burger
-            </a>
+            <div className="hero-comic-burst absolute inset-[4%]" aria-hidden="true" />
+            <CartoonBurger active={ready} />
+
+            <motion.div
+              initial={false}
+              animate={ready ? { opacity: 1, scale: 1, rotate: -12 } : { opacity: 0, scale: 0, rotate: -28 }}
+              transition={{ type: "spring", stiffness: 280, damping: 13, delay: 1.35 }}
+              className="absolute left-0 top-[9%] sm:left-3"
+            >
+              <Sticker rotate={-12} variant="red" className="text-xl sm:text-2xl">
+                ¡CHISSS!
+              </Sticker>
+            </motion.div>
+            <motion.div
+              initial={false}
+              animate={ready ? { opacity: 1, scale: 1, rotate: 11 } : { opacity: 0, scale: 0, rotate: 25 }}
+              transition={{ type: "spring", stiffness: 280, damping: 13, delay: 1.5 }}
+              className="absolute right-0 top-[16%] sm:right-2"
+            >
+              <Sticker rotate={11} variant="mustard-dark" className="text-lg sm:text-xl">
+                FUEGO<br />A LEÑA
+              </Sticker>
+            </motion.div>
           </motion.div>
         </div>
 
-        {/* Bottom row: body text left + right */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.1 }}
-          className="grid w-full grid-cols-1 gap-4 border-t-2 border-ink/10 pt-6 sm:grid-cols-2 lg:gap-12"
+          initial={false}
+          animate={ready ? { opacity: 1, y: 0, rotate: -0.5 } : { opacity: 0, y: 26, rotate: -2 }}
+          transition={{ duration: 0.55, delay: 1.25, ease: [0.16, 1, 0.3, 1] }}
+          className="hero-order-ticket relative z-20 mt-5 grid gap-3 sm:grid-cols-3"
         >
-          <p className="text-body-lg max-w-xs text-ink sm:max-w-sm">
-            Smashed al fuego, nuestras hamburguesas de res Angus sellan la jugosidad bajo una costra
-            caramelizada.
-          </p>
-          <p className="text-body-lg max-w-xs text-right text-ink sm:ml-auto sm:max-w-sm">
-            Coronadas con queso Oaxaca derretido y nuestro glaseado de chile ancho. Hechas en CDMX
-            desde 2019.
-          </p>
+          <span><strong>01</strong> Carne Angus</span>
+          <span><strong>02</strong> Producto CDMX</span>
+          <span><strong>03</strong> Smashed al fuego</span>
         </motion.div>
       </div>
 
-      {/* Ingredient rail — explorable, not an endless decorative marquee. */}
-      <div className="ingredient-rail relative overflow-x-auto border-y-2 border-ink/10 bg-cream py-3" aria-label="Ingredientes de la casa">
+      <div className="ingredient-rail relative z-20 overflow-x-auto border-y-[3px] border-ink bg-cream/90 py-3" aria-label="Ingredientes de la casa">
         <div className="mx-auto flex w-max min-w-full justify-center px-4">
-          {INGREDIENTS.map((ing) => (
-            <span key={ing} className="mx-5 inline-flex items-center gap-5 whitespace-nowrap text-lg uppercase text-ink">
-              {ing}
-              <span className="h-2 w-2 rounded-full bg-blood" aria-hidden="true" />
+          {INGREDIENTS.map((ingredient) => (
+            <span key={ingredient} className="mx-5 inline-flex items-center gap-5 whitespace-nowrap text-lg font-bold uppercase text-ink">
+              {ingredient}
+              <span className="h-2.5 w-2.5 rotate-45 bg-blood" aria-hidden="true" />
             </span>
           ))}
         </div>

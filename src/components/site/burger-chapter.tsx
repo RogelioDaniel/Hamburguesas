@@ -1,0 +1,32 @@
+import type { ReactNode } from "react";
+
+export type BurgerLayer =
+  | "lettuce"
+  | "tomato"
+  | "cheese"
+  | "patty"
+  | "onion"
+  | "sauce";
+
+interface BurgerChapterProps {
+  children: ReactNode;
+  layer: BurgerLayer;
+  label: string;
+  step: number;
+}
+
+export function BurgerChapter({ children, layer, label, step }: BurgerChapterProps) {
+  return (
+    <div
+      className={`burger-chapter burger-chapter-${layer}`}
+      data-burger-layer={layer}
+      data-burger-step={step}
+    >
+      <div className="burger-chapter-label" aria-hidden="true">
+        <span>CAPA {String(step).padStart(2, "0")}</span>
+        <strong>{label}</strong>
+      </div>
+      {children}
+    </div>
+  );
+}

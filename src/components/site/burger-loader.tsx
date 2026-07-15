@@ -4,25 +4,146 @@ import * as React from "react";
 import * as THREE from "three";
 
 const TIMELINE = {
-  assembleEnd: 2200,
-  admireEnd: 2650,
-  impact: 3120,
-  splatEnd: 3820,
-  drainEnd: 5400,
-  hardStop: 7600,
+  assembleEnd: 2400,
+  admireEnd: 2950,
+  impact: 3500,
+  splatEnd: 4400,
+  ketchupHoldEnd: 5900,
+  drainEnd: 8500,
+  hardStop: 10800,
 };
 
 const BRAND = {
   bun: 0xe5a64a,
   bunTop: 0xf0b85a,
   patty: 0x5a2e1b,
+  veggiePatty: 0x713d25,
   cheese: 0xffd750,
+  oaxaca: 0xffefbd,
   lettuce: 0x72aa35,
   tomato: 0xe83a25,
+  avocado: 0x9fc84a,
+  pickle: 0x557d27,
+  jalapeno: 0x3f7f2b,
+  onion: 0xa95c91,
+  bacon: 0xb83b27,
   cream: 0xf5e3cd,
   ink: 0x1b1b1b,
   white: 0xffffff,
 };
+
+type IngredientKind =
+  | "bottomBun"
+  | "beefPatty"
+  | "veggiePatty"
+  | "cheddar"
+  | "oaxaca"
+  | "lettuce"
+  | "tomato"
+  | "avocado"
+  | "pickle"
+  | "jalapeno"
+  | "onion"
+  | "bacon"
+  | "topBun";
+
+interface RecipeLayer {
+  kind: IngredientKind;
+  status: string;
+}
+
+interface BurgerRecipe {
+  name: string;
+  layers: RecipeLayer[];
+}
+
+const BURGER_RECIPES: BurgerRecipe[] = [
+  {
+    name: "La Clásica",
+    layers: [
+      { kind: "bottomBun", status: "Tostando el pan" },
+      { kind: "beefPatty", status: "Carne Angus al fuego" },
+      { kind: "cheddar", status: "Cheddar fundido" },
+      { kind: "lettuce", status: "Lechuga crujiente" },
+      { kind: "tomato", status: "Jitomate de la casa" },
+      { kind: "topBun", status: "Cerrando la burger" },
+    ],
+  },
+  {
+    name: "La Oaxaca",
+    layers: [
+      { kind: "bottomBun", status: "Tostando el pan" },
+      { kind: "beefPatty", status: "Carne Angus al fuego" },
+      { kind: "oaxaca", status: "Queso Oaxaca" },
+      { kind: "lettuce", status: "Lechuga crujiente" },
+      { kind: "tomato", status: "Jitomate de la casa" },
+      { kind: "avocado", status: "Aguacate Hass" },
+      { kind: "topBun", status: "Cerrando la burger" },
+    ],
+  },
+  {
+    name: "Doble Fuego",
+    layers: [
+      { kind: "bottomBun", status: "Tostando el pan" },
+      { kind: "beefPatty", status: "Primera carne al fuego" },
+      { kind: "cheddar", status: "Cheddar fundido" },
+      { kind: "beefPatty", status: "Va la doble carne" },
+      { kind: "oaxaca", status: "Queso Oaxaca" },
+      { kind: "jalapeno", status: "Jalapeño tatemado" },
+      { kind: "topBun", status: "Cerrando la burger" },
+    ],
+  },
+  {
+    name: "La Norteña",
+    layers: [
+      { kind: "bottomBun", status: "Tostando el pan" },
+      { kind: "beefPatty", status: "Carne Angus al fuego" },
+      { kind: "cheddar", status: "Cheddar fundido" },
+      { kind: "bacon", status: "Tocino bien crujiente" },
+      { kind: "onion", status: "Cebolla morada" },
+      { kind: "pickle", status: "Pepinillos de la casa" },
+      { kind: "topBun", status: "Cerrando la burger" },
+    ],
+  },
+  {
+    name: "La Verde",
+    layers: [
+      { kind: "bottomBun", status: "Tostando el pan" },
+      { kind: "veggiePatty", status: "Medallón a la plancha" },
+      { kind: "avocado", status: "Aguacate Hass" },
+      { kind: "tomato", status: "Jitomate de la casa" },
+      { kind: "onion", status: "Cebolla morada" },
+      { kind: "lettuce", status: "Lechuga crujiente" },
+      { kind: "topBun", status: "Cerrando la burger" },
+    ],
+  },
+];
+
+const LAYER_SPACING: Record<IngredientKind, number> = {
+  bottomBun: 0.43,
+  beefPatty: 0.35,
+  veggiePatty: 0.35,
+  cheddar: 0.23,
+  oaxaca: 0.24,
+  lettuce: 0.23,
+  tomato: 0.22,
+  avocado: 0.25,
+  pickle: 0.18,
+  jalapeno: 0.19,
+  onion: 0.2,
+  bacon: 0.2,
+  topBun: 0,
+};
+
+function chooseRecipe() {
+  try {
+    const random = new Uint32Array(1);
+    crypto.getRandomValues(random);
+    return BURGER_RECIPES[random[0] % BURGER_RECIPES.length];
+  } catch {
+    return BURGER_RECIPES[Math.floor(Math.random() * BURGER_RECIPES.length)];
+  }
+}
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const easeOutCubic = (value: number) => 1 - Math.pow(1 - value, 3);
@@ -123,6 +244,7 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
   const curtainRef = React.useRef<SVGSVGElement>(null);
   const curtainPathRef = React.useRef<SVGPathElement>(null);
   const copyRef = React.useRef<HTMLDivElement>(null);
+  const recipeNameRef = React.useRef<HTMLSpanElement>(null);
   const statusIndexRef = React.useRef(-1);
   const doneRef = React.useRef(false);
   const [status, setStatus] = React.useState("Tostando el pan");
@@ -139,14 +261,17 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
     const curtain = curtainRef.current;
     const curtainPath = curtainPathRef.current;
     const copy = copyRef.current;
+    const recipeName = recipeNameRef.current;
     if (!mount) return;
+
+    const recipe = chooseRecipe();
+    if (recipeName) recipeName.textContent = recipe.name;
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
-        alpha: true,
-        premultipliedAlpha: false,
+        alpha: false,
         powerPreference: "high-performance",
       });
     } catch {
@@ -155,7 +280,7 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
     }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.35));
-    renderer.setClearColor(0x000000, 0);
+    renderer.setClearColor(BRAND.cream, 1);
     renderer.autoClear = false;
     renderer.domElement.setAttribute("aria-hidden", "true");
     mount.appendChild(renderer.domElement);
@@ -175,13 +300,28 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
 
     const gradientMap = makeToonGradient();
     const resources: { dispose: () => void }[] = [gradientMap];
+    const toonMaterials = new Map<number, THREE.MeshToonMaterial>();
+    const flatMaterials = new Map<string, THREE.MeshBasicMaterial>();
     const toon = (color: number) => {
+      const existing = toonMaterials.get(color);
+      if (existing) return existing;
       const material = new THREE.MeshToonMaterial({ color, gradientMap });
+      toonMaterials.set(color, material);
       resources.push(material);
       return material;
     };
     const flat = (color: number, options?: THREE.MeshBasicMaterialParameters) => {
+      const key = [
+        color,
+        options?.side ?? THREE.FrontSide,
+        options?.transparent ? 1 : 0,
+        options?.opacity ?? 1,
+        options?.depthWrite === false ? 0 : 1,
+      ].join(":");
+      const existing = flatMaterials.get(key);
+      if (existing) return existing;
       const material = new THREE.MeshBasicMaterial({ color, ...options });
+      flatMaterials.set(key, material);
       resources.push(material);
       return material;
     };
@@ -214,69 +354,148 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
       return outlinedMesh(geometry, color);
     };
 
-    const bottomBun = roundedLayer(1.02, 0.43, BRAND.bun);
-    const patty = roundedLayer(1.12, 0.27, BRAND.patty);
-    const cheese = outlinedMesh(
-      tracked(new THREE.BoxGeometry(1.65, 0.12, 1.65, 1, 1, 1)),
-      BRAND.cheese
-    );
-    cheese.rotation.y = Math.PI / 4;
-    const lettuceGeometry = tracked(new THREE.IcosahedronGeometry(1.25, 2));
-    const lettucePosition = lettuceGeometry.attributes
-      .position as THREE.BufferAttribute;
-    for (let i = 0; i < lettucePosition.count; i += 1) {
-      const x = lettucePosition.getX(i);
-      const y = lettucePosition.getY(i);
-      const z = lettucePosition.getZ(i);
-      const wrinkle = 1 + 0.11 * Math.sin(x * 7) * Math.cos(z * 6);
-      lettucePosition.setXYZ(i, x * wrinkle, y, z * wrinkle);
-    }
-    lettuceGeometry.scale(1, 0.14, 1);
-    lettuceGeometry.computeVertexNormals();
-    const lettuce = outlinedMesh(lettuceGeometry, BRAND.lettuce);
-    const tomato = roundedLayer(1.08, 0.14, BRAND.tomato);
-    const topBunGeometry = tracked(
-      new THREE.SphereGeometry(
-        1.12,
-        30,
-        20,
-        0,
-        Math.PI * 2,
-        0,
-        Math.PI / 2
-      )
-    );
-    topBunGeometry.scale(1, 0.9, 1);
-    const topBun = outlinedMesh(topBunGeometry, BRAND.bunTop);
-
-    const sesameGeometry = tracked(new THREE.SphereGeometry(0.055, 7, 5));
-    sesameGeometry.scale(1.7, 0.6, 0.85);
-    const sesameMaterial = toon(0xffedbd);
-    const sesame = new THREE.InstancedMesh(sesameGeometry, sesameMaterial, 10);
-    const sesameDummy = new THREE.Object3D();
-    for (let i = 0; i < 10; i += 1) {
-      const angle = i * 2.27;
-      const radial = 0.25 + (i % 3) * 0.23;
-      sesameDummy.position.set(
-        Math.cos(angle) * radial,
-        0.78 - radial * 0.19,
-        Math.sin(angle) * radial
+    const makeCheese = (color: number) => {
+      const cheese = outlinedMesh(
+        tracked(new THREE.BoxGeometry(1.65, 0.12, 1.65)),
+        color
       );
-      sesameDummy.rotation.set(0.1 + radial, angle, angle * 0.25);
-      sesameDummy.updateMatrix();
-      sesame.setMatrixAt(i, sesameDummy.matrix);
-    }
-    sesame.instanceMatrix.needsUpdate = true;
-    topBun.add(sesame);
+      cheese.rotation.y = Math.PI / 4;
+      return cheese;
+    };
 
-    const stack = [
-      { mesh: bottomBun, y: -1.12, velocity: new THREE.Vector3(-1.5, 2.3, 0.4), spin: -2.4 },
-      { mesh: patty, y: -0.7, velocity: new THREE.Vector3(1.2, 2.75, -0.2), spin: 2.8 },
-      { mesh: cheese, y: -0.4, velocity: new THREE.Vector3(-2.1, 3.35, 0.65), spin: -3.6 },
-      { mesh: lettuce, y: -0.14, velocity: new THREE.Vector3(2.4, 3.65, -0.45), spin: 4.5 },
-      { mesh: tomato, y: 0.14, velocity: new THREE.Vector3(-1.0, 4.1, 0.4), spin: -4.2 },
-      { mesh: topBun, y: 0.5, velocity: new THREE.Vector3(1.8, 4.7, -0.3), spin: 3.2 },
-    ];
+    const makeLettuce = () => {
+      const geometry = tracked(new THREE.IcosahedronGeometry(1.25, 2));
+      const positions = geometry.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < positions.count; i += 1) {
+        const x = positions.getX(i);
+        const y = positions.getY(i);
+        const z = positions.getZ(i);
+        const wrinkle = 1 + 0.11 * Math.sin(x * 7) * Math.cos(z * 6);
+        positions.setXYZ(i, x * wrinkle, y, z * wrinkle);
+      }
+      geometry.scale(1, 0.14, 1);
+      geometry.computeVertexNormals();
+      return outlinedMesh(geometry, BRAND.lettuce);
+    };
+
+    const makeRing = (color: number, radius = 0.72) => {
+      const ring = outlinedMesh(
+        tracked(new THREE.TorusGeometry(radius, 0.1, 8, 32)),
+        color,
+        0.055
+      );
+      ring.rotation.x = Math.PI / 2;
+      return ring;
+    };
+
+    const makeBacon = () => {
+      const bacon = new THREE.Group();
+      [-0.21, 0.21].forEach((z, index) => {
+        const strip = outlinedMesh(
+          tracked(new THREE.BoxGeometry(1.7, 0.1, 0.38)),
+          BRAND.bacon,
+          0.055
+        );
+        strip.position.set(0, index === 0 ? -0.025 : 0.025, z);
+        strip.rotation.y = index === 0 ? -0.16 : 0.16;
+        bacon.add(strip);
+      });
+      return bacon;
+    };
+
+    const makeTopBun = () => {
+      const geometry = tracked(
+        new THREE.SphereGeometry(
+          1.12,
+          30,
+          20,
+          0,
+          Math.PI * 2,
+          0,
+          Math.PI / 2
+        )
+      );
+      geometry.scale(1, 0.9, 1);
+      const topBun = outlinedMesh(geometry, BRAND.bunTop);
+      const sesameGeometry = tracked(new THREE.SphereGeometry(0.055, 7, 5));
+      sesameGeometry.scale(1.7, 0.6, 0.85);
+      const sesame = new THREE.InstancedMesh(
+        sesameGeometry,
+        toon(0xffedbd),
+        10
+      );
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 10; i += 1) {
+        const angle = i * 2.27;
+        const radial = 0.25 + (i % 3) * 0.23;
+        dummy.position.set(
+          Math.cos(angle) * radial,
+          0.78 - radial * 0.19,
+          Math.sin(angle) * radial
+        );
+        dummy.rotation.set(0.1 + radial, angle, angle * 0.25);
+        dummy.updateMatrix();
+        sesame.setMatrixAt(i, dummy.matrix);
+      }
+      sesame.instanceMatrix.needsUpdate = true;
+      topBun.add(sesame);
+      return topBun;
+    };
+
+    const makeLayer = (kind: IngredientKind): THREE.Object3D => {
+      switch (kind) {
+        case "bottomBun":
+          return roundedLayer(1.02, 0.43, BRAND.bun);
+        case "beefPatty":
+          return roundedLayer(1.12, 0.27, BRAND.patty);
+        case "veggiePatty":
+          return roundedLayer(1.1, 0.25, BRAND.veggiePatty);
+        case "cheddar":
+          return makeCheese(BRAND.cheese);
+        case "oaxaca":
+          return makeCheese(BRAND.oaxaca);
+        case "lettuce":
+          return makeLettuce();
+        case "tomato":
+          return roundedLayer(1.08, 0.14, BRAND.tomato);
+        case "avocado":
+          return roundedLayer(1.01, 0.17, BRAND.avocado);
+        case "pickle":
+          return roundedLayer(0.9, 0.1, BRAND.pickle);
+        case "jalapeno":
+          return makeRing(BRAND.jalapeno, 0.78);
+        case "onion":
+          return makeRing(BRAND.onion, 0.74);
+        case "bacon":
+          return makeBacon();
+        case "topBun":
+          return makeTopBun();
+      }
+    };
+
+    let cursorY = 0;
+    const recipeLayers = recipe.layers.map((layer) => {
+      const y = cursorY;
+      cursorY += LAYER_SPACING[layer.kind];
+      return { ...layer, mesh: makeLayer(layer.kind), rawY: y };
+    });
+    const firstY = recipeLayers[0]?.rawY ?? 0;
+    const lastY = recipeLayers[recipeLayers.length - 1]?.rawY ?? 0;
+    const verticalOffset = -0.28 - (firstY + lastY) / 2;
+    const stack = recipeLayers.map((layer, index) => {
+      const direction = index % 2 === 0 ? -1 : 1;
+      return {
+        mesh: layer.mesh,
+        y: layer.rawY + verticalOffset,
+        velocity: new THREE.Vector3(
+          direction * (1.3 + (index % 3) * 0.38),
+          2.3 + index * 0.4,
+          direction * 0.32
+        ),
+        spin: direction * (2.4 + index * 0.35),
+      };
+    });
+    const layerCadence = 1500 / Math.max(1, stack.length - 1);
     stack.forEach(({ mesh, y }) => {
       mesh.position.y = y;
       mesh.visible = false;
@@ -411,16 +630,14 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
     let hidden = document.hidden;
 
     const updateStatus = (elapsed: number) => {
-      const statuses = [
-        [0, "Tostando el pan"],
-        [520, "Carne al fuego"],
-        [980, "Queso Oaxaca"],
-        [1450, "Lechuga crujiente"],
-        [1900, "Último toque"],
-        [2350, "¡Quedó preciosa!"],
+      const statuses: Array<readonly [number, string]> = [
+        ...recipe.layers.map(
+          (layer, index) => [index * layerCadence, layer.status] as const
+        ),
+        [2550, `¡${recipe.name} quedó preciosa!`] as const,
         [TIMELINE.impact - 80, "¡Ay, no!"],
         [TIMELINE.impact + 260, "Mucho ketchup…"],
-      ] as const;
+      ];
       let next = 0;
       statuses.forEach(([threshold], index) => {
         if (elapsed >= threshold) next = index;
@@ -437,8 +654,8 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
       updateStatus(elapsed);
 
       stack.forEach((layer, index) => {
-        const layerStart = index * 320;
-        const local = clamp01((elapsed - layerStart) / 690);
+        const layerStart = index * layerCadence;
+        const local = clamp01((elapsed - layerStart) / 650);
         if (local <= 0) {
           layer.mesh.visible = false;
           return;
@@ -491,60 +708,71 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
       }
 
       if (elapsed < TIMELINE.impact) {
+        mount.style.opacity = "1";
         ketchupMaterial.uniforms.uMode.value = 0;
         if (curtain) curtain.style.opacity = "0";
       } else if (elapsed < TIMELINE.splatEnd) {
+        mount.style.opacity = "1";
         ketchupMaterial.uniforms.uMode.value = 1;
         if (curtain) curtain.style.opacity = "0";
         ketchupMaterial.uniforms.uProgress.value = easeOutCubic(
           clamp01((elapsed - TIMELINE.impact) / (TIMELINE.splatEnd - TIMELINE.impact))
         );
-      } else if (elapsed < TIMELINE.splatEnd + 160) {
+      } else if (elapsed < TIMELINE.ketchupHoldEnd) {
+        mount.style.opacity = "1";
         ketchupMaterial.uniforms.uMode.value = 2;
         ketchupMaterial.uniforms.uProgress.value = 1;
         if (curtain) curtain.style.opacity = "0";
         if (backdrop) backdrop.style.opacity = "0";
       } else {
+        mount.style.opacity = "0";
         ketchupMaterial.uniforms.uMode.value = 0;
-        const drainProgress = easeInOutCubic(
-          clamp01(
-            (elapsed - TIMELINE.splatEnd - 160) /
-              (TIMELINE.drainEnd - TIMELINE.splatEnd - 160)
-          )
+        const drainProgress = clamp01(
+          (elapsed - TIMELINE.ketchupHoldEnd) /
+            (TIMELINE.drainEnd - TIMELINE.ketchupHoldEnd)
         );
-        const edge = -13 + drainProgress * 136;
-        const dripScale = 1 - drainProgress * 0.35;
+        const viscosityProfiles = [
+          { x: 0, lag: 0, stretch: 3 },
+          { x: 8, lag: 0.05, stretch: 10 },
+          { x: 17, lag: 0.01, stretch: 5 },
+          { x: 26, lag: 0.16, stretch: 22 },
+          { x: 36, lag: 0.04, stretch: 8 },
+          { x: 47, lag: 0.11, stretch: 17 },
+          { x: 58, lag: 0.02, stretch: 6 },
+          { x: 68, lag: 0.19, stretch: 25 },
+          { x: 78, lag: 0.07, stretch: 12 },
+          { x: 88, lag: 0.14, stretch: 19 },
+          { x: 100, lag: 0.03, stretch: 5 },
+        ];
+        const edgePoints = viscosityProfiles.map((profile, index) => {
+          const local = clamp01(
+            (drainProgress - profile.lag) / (1 - profile.lag)
+          );
+          const fall = easeInOutCubic(local);
+          const elasticTether = Math.sin(local * Math.PI) * profile.stretch;
+          const wobble =
+            Math.sin(elapsed * 0.0042 + index * 1.73) *
+            (1 - local) *
+            1.35;
+          return {
+            x: profile.x,
+            y: -14 + fall * 140 - elasticTether + wobble,
+          };
+        });
+        const curtainCommands = [`M ${edgePoints[0].x} ${edgePoints[0].y}`];
+        for (let i = 1; i < edgePoints.length; i += 1) {
+          const previous = edgePoints[i - 1];
+          const current = edgePoints[i];
+          const controlX = (previous.x + current.x) / 2;
+          curtainCommands.push(
+            `Q ${controlX} ${previous.y} ${current.x} ${current.y}`
+          );
+        }
+        curtainCommands.push("L 100 100 L 0 100 Z");
         if (curtain) curtain.style.opacity = "1";
         if (copy) copy.style.opacity = "0";
         if (curtainPath) {
-          curtainPath.setAttribute(
-            "d",
-            [
-              `M 0 ${edge}`,
-              `L 7 ${edge + 1}`,
-              `L 9 ${edge - 12 * dripScale}`,
-              `L 11 ${edge + 2}`,
-              `L 19 ${edge - 1}`,
-              `L 23 ${edge - 19 * dripScale}`,
-              `L 25 ${edge + 1}`,
-              `L 34 ${edge + 2}`,
-              `L 38 ${edge - 25 * dripScale}`,
-              `L 40 ${edge + 1}`,
-              `L 51 ${edge - 2}`,
-              `L 55 ${edge - 15 * dripScale}`,
-              `L 57 ${edge + 2}`,
-              `L 66 ${edge}`,
-              `L 70 ${edge - 22 * dripScale}`,
-              `L 72 ${edge + 1}`,
-              `L 82 ${edge - 2}`,
-              `L 87 ${edge - 13 * dripScale}`,
-              `L 89 ${edge + 2}`,
-              `L 96 ${edge}`,
-              `L 98 ${edge - 18 * dripScale}`,
-              `L 100 ${edge + 1}`,
-              "L 100 100 L 0 100 Z",
-            ].join(" ")
-          );
+          curtainPath.setAttribute("d", curtainCommands.join(" "));
         }
       }
       ketchupMaterial.uniforms.uTime.value = elapsed;
@@ -623,7 +851,9 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
         <span className="font-display text-4xl leading-none text-blood stroke-white-sm sm:text-5xl">
           {status}
         </span>
-        <span className="rounded-full border-2 border-ink/10 bg-cream/80 px-4 py-1 text-xs font-bold uppercase tracking-[0.18em] text-ink/65 backdrop-blur-sm">
+        <span className="rounded-full border-2 border-ink/10 bg-cream/80 px-4 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink/65 backdrop-blur-sm">
+          <span ref={recipeNameRef}>Receta sorpresa</span>
+          <span aria-hidden="true"> · </span>
           Cocina en movimiento
         </span>
       </div>

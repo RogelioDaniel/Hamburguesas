@@ -20,28 +20,49 @@ import { BackToTop } from "@/components/site/back-to-top";
 import { PromoBanner } from "@/components/site/promo-banner";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { StickyCartPreview } from "@/components/site/sticky-cart-preview";
+import { BurgerChapter } from "@/components/site/burger-chapter";
+import { BurgerScrollGuide } from "@/components/site/burger-scroll-guide";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-cream text-ink">
       <PromoBanner />
       <Navbar />
-      <main className="flex-1">
+      <main className="burger-page flex-1">
+        <BurgerScrollGuide />
         <Hero />
-        <StatsSection />
-        <Manifesto />
-        <MenuSection />
-        <Ingredients />
-        <ComboBuilder />
-        <PromosSection />
-        <Locations />
-        <Reservation />
-        <Testimonials />
-        <GallerySection />
-        <OrderTracker />
-        <FAQSection />
-        <LoyaltySection />
-        <Newsletter />
+        <BurgerChapter layer="lettuce" label="Lechuga crujiente" step={1}>
+          <StatsSection />
+          <Manifesto />
+        </BurgerChapter>
+        <BurgerChapter layer="tomato" label="Jitomate de la casa" step={2}>
+          <MenuSection />
+        </BurgerChapter>
+        <BurgerChapter layer="cheese" label="Queso fundido" step={3}>
+          <Ingredients />
+          <ComboBuilder />
+        </BurgerChapter>
+        <BurgerChapter layer="patty" label="Carne a la plancha" step={4}>
+          <PromosSection />
+        </BurgerChapter>
+        <BurgerChapter layer="cheese" label="Queso dorado" step={5}>
+          <Locations />
+        </BurgerChapter>
+        <BurgerChapter layer="onion" label="Cebolla morada" step={6}>
+          <Reservation />
+          <Testimonials />
+        </BurgerChapter>
+        <BurgerChapter layer="lettuce" label="Verde de la casa" step={7}>
+          <GallerySection />
+        </BurgerChapter>
+        <BurgerChapter layer="sauce" label="Salsa especial" step={8}>
+          <OrderTracker />
+          <FAQSection />
+          <LoyaltySection />
+        </BurgerChapter>
+        <BurgerChapter layer="cheese" label="Última capa" step={9}>
+          <Newsletter />
+        </BurgerChapter>
       </main>
       <Footer />
       <CartSheet />

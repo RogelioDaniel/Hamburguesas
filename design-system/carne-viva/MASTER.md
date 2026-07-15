@@ -4,7 +4,7 @@ This file records the revised design direction after checking the generated UI d
 
 ## Visual thesis
 
-Carne Viva should feel like a hand-painted taquería poster met a bright neighborhood burger counter: juicy, imperfect, direct, and joyful. The one high-complexity moment is the opening kitchen mishap. Everything after it stays readable and product-led.
+Carne Viva should feel like a hand-painted taquería poster met a Saturday-morning cartoon from 1997: juicy, imperfect, direct, loud, and joyful. The opening kitchen mishap is the signature set piece; the rest of the page continues the story as one enormous burger instead of falling back to a generic restaurant template.
 
 ## Subject vocabulary
 
@@ -37,14 +37,20 @@ Layout:
 - Oversized display type may overlap the product, but never controls or body copy.
 - Rounded order controls contrast with irregular sticker shapes.
 - Mobile first; minimum interactive target is 44×44px.
+- The hero is the toasted top bun. Its product art is a code-native cartoon, never a rectangular stock-photo cutout.
+- Scrolling travels through lettuce, tomato, cheese, patty, onion, sauce, and the final bottom bun.
+- Ingredient boundaries may be irregular, but content containers stay stable and legible.
+- The footer is a compact bottom bun, not a second oversized hero.
 
 ## Motion thesis
 
-Signature event, once per session:
+Signature event, on every full page load by explicit product direction:
 
 | Subject cue | Trigger | Response | Purpose |
 | --- | --- | --- | --- |
-| Burger assembly + clumsy cook + ketchup | First load | Three.js layers stack, a cartoon cook hits them, ketchup fills the camera and drains down | Introduce the kitchen personality and reveal the page |
+| Coherent recipe assembly + clumsy cook + ketchup | Every page load | Three.js chooses a valid house recipe, stacks its layers, a cartoon cook hits them, and ketchup fills the camera and drains down | Make each visit feel freshly prepared and reveal the page |
+
+The full intro lasts about 8.5 seconds. The ketchup impact is followed by a readable full-screen hold, then an uneven column-based descent with delayed edges, elastic tethers, and wobble so the sauce reads as a viscous semi-solid instead of a rigid wipe.
 
 Supporting responses:
 
@@ -54,15 +60,19 @@ Supporting responses:
 | Ketchup squeeze | Add to cart | Small sauce splat and copy confirmation | Confirm the action after cart state updates |
 | Condiment drip | Hero CTA hover/focus | Button sauce forms one drip | Make primary actions feel branded |
 | Heat/steam | Hero product hover | Three short steam wisps | Reward product inspection |
+| Opening title card | Intro completion | The split hero title, cartoon burger, stickers, and order ticket enter with short squash-and-stretch reactions | Carry the 90s-cartoon energy into the first section |
+| Ingredient journey | Scroll between chapters | Each content group becomes a recognizable burger layer while a small desktop stack marks progress | Turn ordinary page depth into the act of assembling and eating through a burger |
 
 Rules:
 
 - Three.js is required for the signature event and must be a real production import.
+- Randomness selects from named, valid recipes; it never produces arbitrary ingredient combinations.
 - Use one WebGL renderer and cap DPR at 1.35.
 - The page is functional beneath the overlay; the intro has a hard timeout and a skip control.
 - Skip WebGL for reduced motion, Save-Data, or unsupported contexts.
 - Never show fake percentage progress.
 - No permanent bobbing, generic particles, cursor glows, or infinite marquees.
+- Hero reactions are finite and begin only after the loader has revealed the page; scroll is never hijacked.
 - Motion never carries meaning alone; keyboard and reduced-motion behavior remains equivalent.
 
 ## Accessibility and QA

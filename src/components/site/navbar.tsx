@@ -52,8 +52,9 @@ export function Navbar() {
 
   return (
     <header
+      style={{ top: "var(--promo-bar-height, 0px)" }}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-transform duration-500",
+        "fixed inset-x-0 z-50 transition-[top,transform] duration-500",
         hidden ? "-translate-y-full" : "translate-y-0"
       )}
     >
