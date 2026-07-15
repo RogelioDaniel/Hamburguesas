@@ -51,6 +51,45 @@ export function IntroGate() {
     setMode("off");
   }, []);
 
+  React.useLayoutEffect(() => {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    const previousRestoration = window.history.scrollRestoration;
+    let restoreTimer = 0;
+
+    window.history.scrollRestoration = "manual";
+    root.style.scrollBehavior = "auto";
+
+    const resetToHero = () => {
+      if (window.location.hash) {
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${window.location.pathname}${window.location.search}`
+        );
+      }
+      window.scrollTo(0, 0);
+    };
+
+    // Browsers can restore a hash position once before hydration and once
+    // again after layout settles. Reset both moments while the intro covers
+    // the page so a refresh always begins at the hero.
+    resetToHero();
+    const frame = window.requestAnimationFrame(resetToHero);
+    const settleTimer = window.setTimeout(resetToHero, 80);
+    restoreTimer = window.setTimeout(() => {
+      root.style.scrollBehavior = previousScrollBehavior;
+    }, 160);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(settleTimer);
+      window.clearTimeout(restoreTimer);
+      root.style.scrollBehavior = previousScrollBehavior;
+      window.history.scrollRestoration = previousRestoration;
+    };
+  }, []);
+
   React.useEffect(() => {
     const resolveMode = window.setTimeout(() => {
       const reducedMotion = window.matchMedia(

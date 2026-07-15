@@ -7,9 +7,9 @@ type Sauce = "ketchup" | "mustard" | "mayo";
 type SaucePhase = "covering" | "revealing" | null;
 
 const SAUCE_COPY: Record<Sauce, { label: string; sublabel: string }> = {
-  ketchup: { label: "KETCHUP EN CAMINO", sublabel: "LLEGANDO CON SABOR" },
-  mustard: { label: "MOSTAZA AL RESCATE", sublabel: "SIGUIENTE MORDIDA" },
-  mayo: { label: "MAYO SUAVECITA", sublabel: "CAMBIO DE CAPA" },
+  ketchup: { label: "KETCHUP", sublabel: "EN MARCHA" },
+  mustard: { label: "MOSTAZA", sublabel: "EN MARCHA" },
+  mayo: { label: "MAYONESA", sublabel: "EN MARCHA" },
 };
 
 const LANE_ORDER = [3, 0, 5, 1, 6, 2, 7, 4];
@@ -62,8 +62,8 @@ function SauceCurtain({ sauce, phase, destination }: {
           }
           transition={{ duration: 0.22, delay: phase === "covering" ? 0.24 : 0 }}
         >
-          <strong>{copy.label}</strong>
-          <span>{copy.sublabel}</span>
+          <span>{copy.label} · {copy.sublabel}</span>
+          <strong>{destination}</strong>
         </motion.div>
       </div>
     </div>
@@ -98,6 +98,7 @@ export function SauceNavigationTransition() {
     // programmatic-only focus stop makes the movement equally clear to
     // keyboard and screen-reader users without adding another tab stop.
     if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    window.dispatchEvent(new Event("carneviva:show-navbar"));
     root.style.scrollBehavior = "auto";
     target.scrollIntoView({ block: "start", behavior: "auto" });
     window.history.pushState(null, "", `#${target.id}`);
@@ -135,7 +136,16 @@ export function SauceNavigationTransition() {
       if (!target) return;
 
       event.preventDefault();
-      const targetName = anchor.getAttribute("aria-label") || anchor.textContent?.trim() || "esa sección";
+      const targetName = (
+        anchor.getAttribute("aria-label") ||
+        anchor.textContent ||
+        "esa sección"
+      )
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 42) || "esa sección";
+
+      window.dispatchEvent(new Event("carneviva:show-navbar"));
 
       if (reduceMotion) {
         scrollToTarget(target);

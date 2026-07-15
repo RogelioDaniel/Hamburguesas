@@ -32,12 +32,21 @@ export function Navbar() {
   const count = hydrated ? storedCount : 0;
   const openCart = useCart((s) => s.open);
   const reduceMotion = Boolean(useReducedMotion());
+  const forcedVisibleUntilRef = React.useRef(0);
 
   React.useEffect(() => {
     let frame = 0;
     let lastY = Math.max(0, window.scrollY);
     let direction: -1 | 0 | 1 = 0;
     let travelled = 0;
+
+    const forceVisible = () => {
+      forcedVisibleUntilRef.current = performance.now() + 1800;
+      setHidden(false);
+      direction = 0;
+      travelled = 0;
+      lastY = Math.max(0, window.scrollY);
+    };
 
     const update = () => {
       frame = 0;
@@ -46,7 +55,12 @@ export function Navbar() {
 
       setScrolled(y > 24);
 
-      if (reduceMotion || mobileOpen || y <= 32) {
+      if (
+        performance.now() < forcedVisibleUntilRef.current ||
+        reduceMotion ||
+        mobileOpen ||
+        y <= 32
+      ) {
         setHidden(false);
         direction = 0;
         travelled = 0;
@@ -87,8 +101,10 @@ export function Navbar() {
       setHidden(false);
     });
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("carneviva:show-navbar", forceVisible);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("carneviva:show-navbar", forceVisible);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [mobileOpen, reduceMotion]);

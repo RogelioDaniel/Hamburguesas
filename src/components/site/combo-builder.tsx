@@ -164,6 +164,13 @@ export function ComboBuilder() {
       price: total,
       image: "/images/burger-toreada.png",
       extras: names,
+      customRecipe: {
+        pan: selected.pan,
+        carne: selected.carne,
+        queso: selected.queso,
+        toppings: [...selected.toppings],
+        salsas: [...selected.salsas],
+      },
     });
     toast.success("Tu burger custom añadida", {
       description: formatCurrency(total),
@@ -194,37 +201,37 @@ export function ComboBuilder() {
   return (
     <section
       id="combo-builder"
-      className="relative scroll-mt-20 overflow-hidden bg-cream py-24 sm:py-32"
+      className="combo-builder-section relative scroll-mt-20 overflow-hidden bg-cream py-24 sm:py-32"
       aria-label="Arma tu burger"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+      <div className="combo-builder-shell mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="combo-builder-header flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="mb-4">
+            <div className="combo-builder-sticker mb-4">
               <Sticker rotate={-7} variant="red" className="text-2xl sm:text-3xl">
                 ARMA LA TUYA
               </Sticker>
             </div>
-            <h2 className="font-display text-blood stroke-white-md h-section">
+            <h2 className="combo-builder-title font-display text-blood stroke-white-md h-section">
               <span className="block">TU BURGER,</span>
               <span className="block text-mustard-dark">TUS REGLAS.</span>
             </h2>
           </div>
-          <p className="max-w-md text-body-lg text-ink/80">
+          <p className="combo-builder-intro max-w-md text-body-lg text-ink/80">
             Elige pan, carne, queso, toppings y salsas. Base $159. Cada capa suma sabor (y precio).
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="combo-builder-workbench grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left: visual burger stack */}
-          <div className="lg:col-span-5">
-            <div className="sticky top-24 rounded-3xl border-2 border-ink/15 bg-white/40 p-6 backdrop-blur">
-              <div className="mb-4 flex items-center justify-between">
+          <div className="combo-builder-preview-column lg:col-span-5">
+            <div className="combo-builder-preview sticky top-24 rounded-3xl border-2 border-ink/15 bg-white/40 p-6 backdrop-blur">
+              <div className="combo-builder-preview-heading mb-4 flex items-center justify-between">
                 <h3 className="font-display text-2xl text-blood">Tu burger</h3>
                 <button
                   onClick={handleReset}
-                  className="flex items-center gap-1 rounded-full border-2 border-ink/20 px-3 py-1.5 text-xs font-bold uppercase text-ink/70 transition-all hover:border-blood hover:text-blood"
+                  className="combo-builder-reset flex min-h-11 items-center gap-1 rounded-full border-2 border-ink/20 px-3 py-1.5 text-xs font-bold uppercase text-ink/70 transition-all hover:border-blood hover:text-blood"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Reset
@@ -232,12 +239,12 @@ export function ComboBuilder() {
               </div>
 
               {/* Visual stack */}
-              <div className="flex min-h-[320px] flex-col-reverse items-center justify-start gap-1 rounded-2xl bg-cream/60 p-6">
+              <div className="combo-builder-stack flex min-h-[320px] flex-col-reverse items-center justify-start gap-1 rounded-2xl bg-cream/60 p-6">
                 <AnimatePresence mode="popLayout">
                   {/* Bottom bun (always) */}
                   <motion.div
                     layout
-                    className="flex h-8 w-48 items-center justify-center rounded-b-[50%] rounded-t-md bg-[#D4A574] shadow-inner"
+                    className="combo-builder-bottom-bun flex h-8 w-48 items-center justify-center rounded-b-[50%] rounded-t-md bg-[#D4A574] shadow-inner"
                   >
                     <span className="text-[10px] font-bold uppercase text-ink/50">Pan inferior</span>
                   </motion.div>
@@ -249,8 +256,9 @@ export function ComboBuilder() {
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.8, y: 20 }}
                       transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                      data-layer-category={layer.category}
                       className={cn(
-                        "flex items-center justify-center gap-2 rounded-full border-2 px-4 py-1.5 text-sm font-bold",
+                        "combo-builder-layer flex items-center justify-center gap-2 rounded-full border-2 px-4 py-1.5 text-sm font-bold",
                         layer.category === "pan" && "w-52 bg-[#D4A574] border-[#B8895A] text-ink",
                         layer.category === "carne" && "w-48 bg-[#8B4513] border-[#6B3410] text-cream",
                         layer.category === "queso" && "w-44 bg-[#FFD700] border-[#DAA520] text-ink",
@@ -268,7 +276,7 @@ export function ComboBuilder() {
                   {/* Top bun (always) */}
                   <motion.div
                     layout
-                    className="flex h-12 w-52 items-end justify-center rounded-t-[50%] rounded-b-md bg-[#D4A574] pb-2 shadow-inner"
+                    className="combo-builder-top-bun flex h-12 w-52 items-end justify-center rounded-t-[50%] rounded-b-md bg-[#D4A574] pb-2 shadow-inner"
                   >
                     <span className="text-[10px] font-bold uppercase text-ink/50">Pan superior</span>
                   </motion.div>
@@ -276,35 +284,39 @@ export function ComboBuilder() {
               </div>
 
               {/* Total + add */}
-              <div className="mt-4 flex items-center justify-between rounded-2xl bg-blood/10 p-4">
+              <div className="combo-builder-summary mt-4 flex items-center justify-between rounded-2xl bg-blood/10 p-4">
                 <div>
                   <div className="text-xs uppercase tracking-wide text-ink/60">Total</div>
                   <div className="font-mono text-3xl font-bold text-blood">{formatCurrency(total)}</div>
                 </div>
                 <Button
                   onClick={handleAdd}
-                  className="h-12 rounded-full bg-blood text-cream hover:bg-ink"
+                  className="combo-builder-add h-12 min-w-11 rounded-full bg-blood text-cream hover:bg-ink"
                 >
                   <ShoppingCart className="mr-2 h-4 w-4" />
                   Añadir
                 </Button>
               </div>
-              <p className="mt-2 text-center text-xs text-ink/50">
+              <p className="combo-builder-layer-count mt-2 text-center text-xs text-ink/50">
                 Base ${BASE_PRICE} · {currentLayers.length} capas
               </p>
             </div>
           </div>
 
           {/* Right: category tabs + options */}
-          <div className="lg:col-span-7">
+          <div className="combo-builder-controls min-h-0 lg:col-span-7">
             {/* Category tabs */}
-            <div className="mb-6 flex flex-wrap gap-2">
+            <div className="combo-builder-tabs mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Categorías de ingredientes">
               {CATEGORIES.map((cat) => {
                 const Icon = cat.Icon;
                 return (
                   <button
                     key={cat.id}
+                    id={`builder-tab-${cat.id}`}
                     onClick={() => setActiveCat(cat.id)}
+                    role="tab"
+                    aria-selected={activeCat === cat.id}
+                    aria-controls="builder-options"
                     className={cn(
                       "flex min-h-11 items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-bold uppercase transition-all",
                       activeCat === cat.id
@@ -320,7 +332,12 @@ export function ComboBuilder() {
             </div>
 
             {/* Options grid */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div
+              id="builder-options"
+              className="combo-builder-options grid grid-cols-1 gap-3 sm:grid-cols-2"
+              role="tabpanel"
+              aria-labelledby={`builder-tab-${activeCat}`}
+            >
               {filteredLayers.map((layer) => {
                 const isSelected =
                   layer.category === "topping"
@@ -350,7 +367,7 @@ export function ComboBuilder() {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className={cn(
-                      "flex items-center justify-between rounded-xl border-2 p-4 text-left transition-all",
+                      "combo-builder-option flex min-h-11 items-center justify-between rounded-xl border-2 p-4 text-left transition-all",
                       isSelected
                         ? "border-blood bg-blood/10"
                         : "border-ink/15 bg-white/40 hover:border-blood/40"
@@ -396,7 +413,7 @@ export function ComboBuilder() {
             </div>
 
             {/* Hint */}
-            <div className="mt-6 flex items-start gap-3 rounded-2xl bg-mustard/20 p-4">
+            <div className="combo-builder-hint mt-6 flex items-start gap-3 rounded-2xl bg-mustard/20 p-4">
               <ChevronRight className="mt-0.5 h-5 w-5 shrink-0 text-mustard-dark" />
               <p className="text-sm text-ink/70">
                 {activeCat === "topping" || activeCat === "salsa"

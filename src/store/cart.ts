@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { CustomBurgerRecipe } from "@/lib/order-pricing";
 
 export interface CartItem {
   id: string; // unique line id
@@ -12,6 +13,8 @@ export interface CartItem {
   quantity: number;
   image: string;
   extras: string[];
+  /** Canonical option IDs. The API recalculates custom burger pricing from this recipe. */
+  customRecipe?: CustomBurgerRecipe;
 }
 
 interface CartState {

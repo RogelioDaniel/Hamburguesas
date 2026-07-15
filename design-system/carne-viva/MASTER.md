@@ -48,7 +48,7 @@ Signature event, on every full page load by explicit product direction:
 
 | Subject cue | Trigger | Response | Purpose |
 | --- | --- | --- | --- |
-| Coherent recipe assembly + clumsy cook + ketchup | Every page load | Three.js chooses a valid lead recipe plus distinct supporting mini burgers, stacks every layer with its own material physics, a cartoon cook hits them, and ketchup fills the camera and drains down | Make each visit feel freshly prepared and reveal the page |
+| Coherent recipe assembly + clumsy cook + ketchup | Every page load | Three.js chooses one valid house recipe, stacks every layer with its own material physics, a cartoon cook hits it, and ketchup fills the camera and drains down | Make each visit feel freshly prepared and reveal the page without competing assemblies |
 
 The full intro lasts about 8.5 seconds. The ketchup impact is followed by a readable full-screen hold, then an uneven column-based descent with delayed edges, elastic tethers, and wobble so the sauce reads as a viscous semi-solid instead of a rigid wipe.
 
@@ -78,7 +78,7 @@ Rules:
 
 - Three.js is required for the signature event and must be a real production import.
 - Randomness selects from named, valid recipes; it never produces arbitrary ingredient combinations.
-- Each loader visit shows a lead burger and one or two non-duplicated supporting recipes; compact screens use only one supporting burger to protect the renderer budget.
+- Each loader visit shows exactly one coherent random recipe on every viewport.
 - Use one WebGL renderer and cap DPR at 1.35.
 - The page is functional beneath the overlay; the intro has a hard timeout and a skip control.
 - Skip WebGL for reduced motion, Save-Data, or unsupported contexts.
@@ -89,7 +89,8 @@ Rules:
 - Nested wrappers isolate animation responsibilities; two animation systems never write to the same `transform` property.
 - Cartoon objects belong to the subject: the menu bottle, skillet, location pin, reservation calendar, ingredient characters, and burger guide replace decorative generic shapes.
 - Motion never carries meaning alone; keyboard and reduced-motion behavior remains equivalent.
-- Public catalog GET routes include deterministic house data when the deployed SQLite database is unavailable; Vercel must never render an empty menu, review wall, location list, or promotion block because of storage topology.
+- Public catalog GET routes include deterministic house data when the production database is unavailable; Vercel must never render an empty menu, review wall, location list, or promotion block because of storage topology.
+- Production mutations run in Vercel Route Handlers against Supabase PostgreSQL. Prices, custom recipes, promotions, delivery fees and order status transitions are validated server-side; public tracking exposes only masked customer data.
 
 ### Responsive motion and navigation contract
 

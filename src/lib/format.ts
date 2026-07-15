@@ -61,6 +61,10 @@ export function cacheSet<T>(key: string, data: T, ttlMs = 60_000): void {
 
 export function orderCode(): string {
   const year = new Date().getFullYear();
-  const rand = Math.floor(Math.random() * 90000) + 10000;
-  return `CV-${year}-${rand}`;
+  const randomPart = globalThis.crypto?.randomUUID
+    ? globalThis.crypto.randomUUID().replaceAll("-", "").slice(0, 10).toUpperCase()
+    : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
+        .slice(-10)
+        .toUpperCase();
+  return `CV-${year}-${randomPart}`;
 }

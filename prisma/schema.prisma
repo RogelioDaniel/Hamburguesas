@@ -6,8 +6,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Burger {
@@ -88,31 +89,60 @@ model Reservation {
 
 model Order {
   id            String   @id @default(cuid())
-  code          String   @unique // CV-2024-00001
+  code          String   @unique // CV-2026-A1B2C3D4
   customerName  String
   customerPhone String
   locationId    String
   type          String   // "pickup" | "delivery"
   status        String   @default("received") // received | preparing | ready | completed | cancelled
-  total         Float
+  subtotal      Decimal  @db.Decimal(10, 2)
+  discount      Decimal  @default(0) @db.Decimal(10, 2)
+  deliveryFee   Decimal  @default(0) @db.Decimal(10, 2)
+  total         Decimal  @db.Decimal(10, 2)
+  promoCode     String?
   eta           Int      @default(25) // minutos
   notes         String?
   createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
-  location Location   @relation(fields: [locationId], references: [id])
-  items    OrderItem[]
+  location     Location           @relation(fields: [locationId], references: [id])
+  items        OrderItem[]
+  statusEvents OrderStatusEvent[]
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+  @@index([customerPhone, createdAt])
 }
 
 model OrderItem {
-  id        String @id @default(cuid())
-  orderId   String
-  burgerId  String
-  quantity  Int
-  unitPrice Float
-  extras    String @default("[]") // JSON array
+  id            String  @id @default(cuid())
+  orderId       String
+  burgerId      String?
+  kind          String  @default("catalog") // catalog | custom
+  itemName      String
+  itemImage     String?
+  quantity      Int
+  unitPrice     Decimal @db.Decimal(10, 2)
+  extras        String  @default("[]") // JSON array of labels (display snapshot)
+  configuration Json?   // canonical recipe/extras snapshot
 
-  order  Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  burger Burger @relation(fields: [burgerId], references: [id])
+  order  Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  burger Burger? @relation(fields: [burgerId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([burgerId])
+}
+
+model OrderStatusEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  status    String
+  note      String?
+  createdAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
 }
 
 model Newsletter {

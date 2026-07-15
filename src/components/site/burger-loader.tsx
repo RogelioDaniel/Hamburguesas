@@ -355,17 +355,6 @@ function chooseRecipe() {
   return BURGER_RECIPES[randomIndex(BURGER_RECIPES.length)];
 }
 
-function chooseSupportingRecipes(lead: BurgerRecipe, count: number) {
-  const pool = BURGER_RECIPES.filter((recipe) => recipe.name !== lead.name);
-  const supporting: BurgerRecipe[] = [];
-
-  while (supporting.length < count && pool.length > 0) {
-    supporting.push(pool.splice(randomIndex(pool.length), 1)[0]);
-  }
-
-  return supporting;
-}
-
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const easeOutCubic = (value: number) => 1 - Math.pow(1 - value, 3);
 const easeInCubic = (value: number) => value * value * value;
@@ -485,14 +474,7 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
     const recipeName = recipeNameRef.current;
     if (!mount) return;
 
-    const compactAtBoot =
-      window.innerWidth < 640 ||
-      window.innerWidth / Math.max(1, window.innerHeight) < 0.78;
     const recipe = chooseRecipe();
-    const supportingRecipes = chooseSupportingRecipes(
-      recipe,
-      compactAtBoot ? 1 : 2
-    );
     if (recipeName) recipeName.textContent = recipe.name;
 
     let renderer: THREE.WebGLRenderer;
@@ -754,25 +736,6 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
     };
 
     const layerCadence = 1500 / Math.max(1, recipe.layers.length - 1);
-    const supportingBlueprints: AssemblyBlueprint[] = compactAtBoot
-      ? supportingRecipes.map((supportingRecipe, index) => ({
-          recipe: supportingRecipe,
-          position: new THREE.Vector3(1.27, -0.92 - index * 0.08, -0.9),
-          scale: 0.34,
-          startDelay: 330 + index * 120,
-          cadence: 1220 / Math.max(1, supportingRecipe.layers.length - 1),
-        }))
-      : supportingRecipes.map((supportingRecipe, index) => ({
-          recipe: supportingRecipe,
-          position: new THREE.Vector3(
-            index === 0 ? -2.18 : 2.18,
-            index === 0 ? -0.43 : -0.36,
-            index === 0 ? -0.72 : -0.86
-          ),
-          scale: 0.47,
-          startDelay: 230 + index * 160,
-          cadence: 1240 / Math.max(1, supportingRecipe.layers.length - 1),
-        }));
     const assemblyBlueprints: AssemblyBlueprint[] = [
       {
         recipe,
@@ -781,7 +744,6 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
         startDelay: 0,
         cadence: layerCadence,
       },
-      ...supportingBlueprints,
     ];
 
     const assemblies: BurgerAssembly[] = assemblyBlueprints.map(
@@ -1109,14 +1071,6 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
     shadow.position.set(0, -1.42, -0.05);
     shadow.scale.y = 0.35;
     scene.add(shadow);
-    const supportingShadows = assemblies.slice(1).map((assembly) => {
-      const supportingShadow = new THREE.Mesh(shadowGeometry, shadowMaterial);
-      supportingShadow.rotation.x = -Math.PI / 2;
-      supportingShadow.position.copy(assembly.position);
-      supportingShadow.scale.set(assembly.scale, assembly.scale * 0.3, assembly.scale);
-      scene.add(supportingShadow);
-      return supportingShadow;
-    });
 
     // A tiny cartoon line cook who means well and handles the spatula badly.
     const cook = new THREE.Group();
@@ -1249,20 +1203,6 @@ export function BurgerLoader({ onDone }: BurgerLoaderProps) {
         burgerBaseY +
         stackBottomY * (compactLayout ? 0.84 : 1) -
         0.055;
-      const stageScale = compactLayout ? 0.84 : 1;
-      supportingShadows.forEach((supportingShadow, index) => {
-        const assembly = assemblies[index + 1];
-        const scale = assembly.scale * stageScale;
-        supportingShadow.position.set(
-          assembly.position.x * stageScale,
-          burgerBaseY +
-            (assembly.position.y + assembly.bottomY * assembly.scale) *
-              stageScale -
-            0.035,
-          assembly.position.z * stageScale
-        );
-        supportingShadow.scale.set(scale * 1.1, scale * 0.34, scale * 1.1);
-      });
       camera.updateProjectionMatrix();
       ketchupMaterial.uniforms.uAspect.value = width / height;
     };

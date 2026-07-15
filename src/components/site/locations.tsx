@@ -163,7 +163,7 @@ export function Locations() {
                   transition={{ duration: 0.4 }}
                   className="location-cartoon-detail overflow-hidden bg-cream"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden">
+                  <div className="location-detail-hero relative aspect-[4/3] overflow-hidden">
                     <Image
                       src={activeLoc.image}
                       alt={`Interior sucursal ${activeLoc.name}`}
@@ -171,12 +171,13 @@ export function Locations() {
                       className="object-cover"
                       sizes="(max-width: 1024px) 90vw, 40vw"
                     />
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <div className="flex items-center gap-2">
+                    <div className="location-detail-shade" aria-hidden="true" />
+                    <div className="location-detail-heading absolute bottom-4 left-4 right-4">
+                      <div className="location-detail-area flex items-center gap-2">
                         <MapPin className="h-4 w-4 text-blood" />
-                        <span className="text-xs uppercase tracking-wide text-cream/90">{activeLoc.area}</span>
+                        <span>{activeLoc.area}</span>
                       </div>
-                      <h3 className="mt-1 font-display text-4xl text-cream stroke-white-sm leading-none">
+                      <h3 className="location-detail-name mt-2 font-display text-cream leading-none">
                         {activeLoc.name}
                       </h3>
                     </div>

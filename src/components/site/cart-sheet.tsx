@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useCart } from "@/store/cart";
 import { formatCurrency } from "@/lib/format";
+import { DELIVERY_FEE } from "@/lib/order-pricing";
 import { toast } from "sonner";
 
 interface Location {
@@ -32,6 +33,7 @@ export function CartSheet() {
   const [promoCode, setPromoCode] = React.useState("");
   const [promoApplied, setPromoApplied] = React.useState<number | null>(null);
   const [promoChecking, setPromoChecking] = React.useState(false);
+  const [orderType, setOrderType] = React.useState<"pickup" | "delivery">("pickup");
 
   React.useEffect(() => {
     (async () => {
@@ -49,14 +51,18 @@ export function CartSheet() {
 
   React.useEffect(() => {
     if (!isOpen) {
-      const t = setTimeout(() => setStep("cart"), 300);
+      const t = setTimeout(() => {
+        setStep("cart");
+        setOrderType("pickup");
+      }, 300);
       return () => clearTimeout(t);
     }
   }, [isOpen]);
 
   const subtotal = total();
   const discount = promoApplied ? (subtotal * promoApplied) / 100 : 0;
-  const finalTotal = Math.max(0, subtotal - discount);
+  const deliveryFee = orderType === "delivery" ? DELIVERY_FEE : 0;
+  const finalTotal = Math.max(0, subtotal - discount + deliveryFee);
 
   const applyPromo = async () => {
     if (!promoCode.trim()) return;
@@ -88,9 +94,21 @@ export function CartSheet() {
       customerName: fd.get("customerName"),
       customerPhone: fd.get("customerPhone"),
       locationId: fd.get("locationId"),
-      type: fd.get("type"),
+      type: orderType,
+      promoCode: promoApplied ? promoCode.trim().toUpperCase() : undefined,
       notes: fd.get("notes") || null,
-      items: items.map((i) => ({ burgerId: i.burgerId, quantity: i.quantity, extras: i.extras })),
+      items: items.map((item) =>
+        item.customRecipe
+          ? { kind: "custom" as const, quantity: item.quantity, recipe: item.customRecipe }
+          : item.burgerId.startsWith("custom-")
+            ? { kind: "custom" as const, quantity: item.quantity, recipeLabels: item.extras }
+            : {
+                kind: "catalog" as const,
+                burgerId: item.burgerId,
+                quantity: item.quantity,
+                extras: item.extras,
+              }
+      ),
     };
 
     try {
@@ -108,6 +126,8 @@ export function CartSheet() {
       setEta(data.order.eta);
       setStep("done");
       clear();
+      setPromoApplied(null);
+      setPromoCode("");
       toast.success("Orden recibida", { description: `Código ${data.order.code}` });
     } catch {
       toast.error("Error de red");
@@ -148,8 +168,8 @@ export function CartSheet() {
                   </div>
                   <h3 className="mt-6 font-display text-3xl text-blood">Tu carrito está vacío</h3>
                   <p className="mt-2 text-sm text-ink/60">Explora el menú y añade tus burgers favoritas.</p>
-                  <Button onClick={close} className="mt-6 rounded-full bg-blood text-cream hover:bg-ink">
-                    Ver el menú
+                  <Button asChild className="mt-6 rounded-full bg-blood text-cream hover:bg-ink">
+                    <a href="#menu" onClick={close}>Ver el menú</a>
                   </Button>
                 </div>
               ) : (
@@ -275,14 +295,28 @@ export function CartSheet() {
                 <Label className="text-xs uppercase tracking-wide text-ink/70">Tipo de entrega</Label>
                 <div className="grid grid-cols-2 gap-2">
                   <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-ink/15 bg-white/50 p-3 has-[:checked]:border-blood has-[:checked]:bg-blood/10">
-                    <input type="radio" name="type" value="pickup" defaultChecked className="accent-blood" />
+                    <input
+                      type="radio"
+                      name="type"
+                      value="pickup"
+                      checked={orderType === "pickup"}
+                      onChange={() => setOrderType("pickup")}
+                      className="accent-blood"
+                    />
                     <div>
                       <div className="text-sm font-bold">Recoger</div>
                       <div className="text-[11px] text-ink/60">25 min · sin costo</div>
                     </div>
                   </label>
                   <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-ink/15 bg-white/50 p-3 has-[:checked]:border-blood has-[:checked]:bg-blood/10">
-                    <input type="radio" name="type" value="delivery" className="accent-blood" />
+                    <input
+                      type="radio"
+                      name="type"
+                      value="delivery"
+                      checked={orderType === "delivery"}
+                      onChange={() => setOrderType("delivery")}
+                      className="accent-blood"
+                    />
                     <div>
                       <div className="text-sm font-bold">Domicilio</div>
                       <div className="text-[11px] text-ink/60">40 min · $35</div>
@@ -305,6 +339,12 @@ export function CartSheet() {
                   <div className="mt-1 flex items-center justify-between text-sm text-blood">
                     <span>Descuento ({promoApplied}%)</span>
                     <span className="font-mono">-{formatCurrency(discount)}</span>
+                  </div>
+                )}
+                {deliveryFee > 0 && (
+                  <div className="mt-1 flex items-center justify-between text-sm text-ink/70">
+                    <span>Entrega</span>
+                    <span className="font-mono">{formatCurrency(deliveryFee)}</span>
                   </div>
                 )}
                 <div className="mt-2 flex items-center justify-between border-t-2 border-blood/20 pt-2 text-lg font-bold">
