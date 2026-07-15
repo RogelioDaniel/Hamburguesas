@@ -63,12 +63,13 @@ Supporting responses:
 | Opening title card | Intro completion | The split hero title, cartoon burger, stickers, and order ticket enter with short squash-and-stretch reactions | Carry the 90s-cartoon energy into the first section |
 | Ingredient journey | Scroll between chapters | Each content group becomes a recognizable burger layer while a small desktop stack marks progress | Turn ordinary page depth into the act of assembling and eating through a burger |
 | Hero mascot idle | While the hero is visible | The burger hops, waves, steams, and lets its ingredients lag behind with light squash-and-stretch | Make the house mascot feel alive without animating the whole interface |
-| Hero mascot exit | Scroll leaves the hero | Its face turns scared, the recipe visibly separates and floats for about one second, then the pieces leave upward in a short stagger | Turn the first scroll into a playful continuation of the loading accident |
+| Hero mascot exit | Scroll advances through the hero | Its face turns scared and every recipe layer separates, floats, and leaves upward on its own scroll interval; stopping or reversing the scroll stops or rebuilds the burger at that exact point | Turn the first scroll into a controllable continuation of the loading accident |
 | Ingredient cast | Pointer moves over the ingredient section | The illustrated chile, avocado, cheese, cilantro, and tomato follow the pointer with their pupils | Give the farm-to-table story a responsive cartoon cast |
 | Condiment boundaries | Scroll reaches tomato or cheese chapters | Ketchup or mustard stretches, hangs, and drains through uneven viscous paths | Make the burger-layer transitions read as real condiments instead of flat color waves |
 | Burger chapter guide | Scroll, hover, focus, or click | The current ingredient receives a high-contrast halo; every layer names its section and acts as a direct anchor | Make the progress mascot useful as navigation as well as decoration |
 | Sartén de filosofía | While the manifesto is visible | The pan periodically snaps and tosses its tomato and cheese with a readable `¡FLIP!` reaction | Keep the field-to-kitchen story alive after its entrance |
-| Questions and reviews | Section entry and interaction | A worried mustard bottle and a review megaphone react sparingly; open answers and review cards use comic speech-bubble framing | Give utility-heavy content the same cartoon authorship without harming readability |
+| Questions and reviews | Section entry and interaction | A worried mustard bottle occupies a reserved answer-station card while straight accordion tickets and review speech bubbles react sparingly | Give utility-heavy content the same cartoon authorship without harming alignment or readability |
+| Bottom-bun return | Footer enters the viewport and the up arrow is pressed | The house burger points at the arrow; ketchup rises in uneven columns, fully covers the viewport, performs an instant covered reset, holds briefly, and drains to reveal the ready hero | Make the return trip a clear, branded transition instead of an unexplained jump |
 
 Rules:
 
@@ -80,6 +81,8 @@ Rules:
 - Never show fake percentage progress.
 - No generic permanent bobbing, particles, cursor glows, or infinite marquees. The hero mascot is the deliberate exception: its restrained idle loop runs only while the hero is active and visible.
 - Hero reactions are finite and begin only after the loader has revealed the page; scroll is never hijacked.
+- Scroll-linked motion is derived directly from scroll progress, never from timers or threshold state jumps.
+- Nested wrappers isolate animation responsibilities; two animation systems never write to the same `transform` property.
 - Cartoon objects belong to the subject: the menu bottle, skillet, location pin, reservation calendar, ingredient characters, and burger guide replace decorative generic shapes.
 - Motion never carries meaning alone; keyboard and reduced-motion behavior remains equivalent.
 - Public catalog GET routes include deterministic house data when the deployed SQLite database is unavailable; Vercel must never render an empty menu, review wall, location list, or promotion block because of storage topology.

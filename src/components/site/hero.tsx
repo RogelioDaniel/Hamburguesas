@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ChefHat, Flame, Zap } from "lucide-react";
 import { CartoonBurger } from "./cartoon-burger";
 import { Sticker } from "./primitives";
@@ -16,7 +16,6 @@ const INGREDIENTS = [
 ];
 
 const INTRO_COMPLETE_EVENT = "carneviva:intro-complete";
-type MascotExitPhase = "idle" | "floating" | "flying";
 
 function AnimatedWord({
   word,
@@ -65,44 +64,15 @@ function AnimatedWord({
 
 export function Hero() {
   const [ready, setReady] = React.useState(false);
-  const [exitPhase, setExitPhase] = React.useState<MascotExitPhase>("idle");
   const sectionRef = React.useRef<HTMLElement>(null);
   const mascotRef = React.useRef<HTMLDivElement>(null);
-  const exitPhaseRef = React.useRef<MascotExitPhase>("idle");
-  const flyTimerRef = React.useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const setPhase = (phase: MascotExitPhase) => {
-      exitPhaseRef.current = phase;
-      setExitPhase(phase);
-    };
-
-    if (latest <= 0.035) {
-      if (flyTimerRef.current) window.clearTimeout(flyTimerRef.current);
-      flyTimerRef.current = null;
-      if (exitPhaseRef.current !== "idle") setPhase("idle");
-      return;
-    }
-
-    if (reduceMotion) {
-      if (exitPhaseRef.current !== "flying") setPhase("flying");
-      return;
-    }
-
-    if (exitPhaseRef.current === "idle") {
-      setPhase("floating");
-      flyTimerRef.current = window.setTimeout(() => {
-        exitPhaseRef.current = "flying";
-        setExitPhase("flying");
-        flyTimerRef.current = null;
-      }, 1050);
-    }
-  });
+  const decorOpacity = useTransform(scrollYProgress, [0.08, 0.3], [1, 0]);
 
   React.useEffect(() => {
     const reveal = () => setReady(true);
@@ -113,13 +83,6 @@ export function Hero() {
       window.clearTimeout(failsafe);
     };
   }, []);
-
-  React.useEffect(
-    () => () => {
-      if (flyTimerRef.current) window.clearTimeout(flyTimerRef.current);
-    },
-    []
-  );
 
   const followPointer = (event: React.PointerEvent<HTMLDivElement>) => {
     const stage = mascotRef.current;
@@ -139,7 +102,9 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="hero-top-bun relative min-h-[100svh] w-full overflow-hidden"
+      id="inicio"
+      tabIndex={-1}
+      className="hero-top-bun relative min-h-[100svh] w-full overflow-hidden outline-none"
       style={{ paddingTop: "calc(5rem + var(--promo-bar-height, 0px))" }}
       aria-label="Carne Viva — hamburguesería de autor en CDMX"
     >
@@ -199,32 +164,35 @@ export function Hero() {
             transition={{ type: "spring", stiffness: 175, damping: 14, delay: 0.35 }}
             className="hero-character-stage relative z-10 mx-auto w-full max-w-[560px]"
             data-ready={ready ? "true" : "false"}
-            data-exit-phase={exitPhase}
             onPointerMove={followPointer}
             onPointerLeave={resetPointer}
           >
-            <div className="hero-comic-burst absolute inset-[4%]" aria-hidden="true" />
-            <CartoonBurger active={ready} exitPhase={exitPhase} />
-
-            <motion.div
-              initial={false}
-              animate={ready ? { opacity: 1, scale: 1, rotate: -12 } : { opacity: 0, scale: 0, rotate: -28 }}
-              transition={{ type: "spring", stiffness: 280, damping: 13, delay: 1.35 }}
-              className="absolute left-0 top-[9%] sm:left-3"
-            >
-              <Sticker rotate={-12} variant="red" className="text-xl sm:text-2xl">
-                ¡CHISSS!
-              </Sticker>
+            <motion.div style={reduceMotion ? undefined : { opacity: decorOpacity }} className="absolute inset-[4%]" aria-hidden="true">
+              <div className="hero-comic-burst absolute inset-0" />
             </motion.div>
-            <motion.div
-              initial={false}
-              animate={ready ? { opacity: 1, scale: 1, rotate: 11 } : { opacity: 0, scale: 0, rotate: 25 }}
-              transition={{ type: "spring", stiffness: 280, damping: 13, delay: 1.5 }}
-              className="absolute right-0 top-[16%] sm:right-2"
-            >
-              <Sticker rotate={11} variant="mustard-dark" className="text-lg sm:text-xl">
-                FUEGO<br />A LEÑA
-              </Sticker>
+            <CartoonBurger active={ready} scrollProgress={scrollYProgress} reducedMotion={Boolean(reduceMotion)} />
+
+            <motion.div style={reduceMotion ? undefined : { opacity: decorOpacity }} className="absolute inset-0 pointer-events-none">
+              <motion.div
+                initial={false}
+                animate={ready ? { opacity: 1, scale: 1, rotate: -12 } : { opacity: 0, scale: 0, rotate: -28 }}
+                transition={{ type: "spring", stiffness: 280, damping: 13, delay: 1.35 }}
+                className="absolute left-0 top-[9%] sm:left-3"
+              >
+                <Sticker rotate={-12} variant="red" className="text-xl sm:text-2xl">
+                  ¡CHISSS!
+                </Sticker>
+              </motion.div>
+              <motion.div
+                initial={false}
+                animate={ready ? { opacity: 1, scale: 1, rotate: 11 } : { opacity: 0, scale: 0, rotate: 25 }}
+                transition={{ type: "spring", stiffness: 280, damping: 13, delay: 1.5 }}
+                className="absolute right-0 top-[16%] sm:right-2"
+              >
+                <Sticker rotate={11} variant="mustard-dark" className="text-lg sm:text-xl">
+                  FUEGO<br />A LEÑA
+                </Sticker>
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>

@@ -2,14 +2,13 @@
 
 import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Sticker, JellyWave } from "./primitives";
+import { Sticker } from "./primitives";
 
 const FAQS = [
   {
@@ -55,52 +54,57 @@ export function FAQSection() {
       className="relative scroll-mt-20 overflow-hidden bg-cream py-20 sm:py-24"
       aria-label="Preguntas frecuentes"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="faq-cartoon-header relative mb-10 text-center">
-          <div className="mb-4 flex justify-center">
-            <Sticker rotate={-7} variant="mustard-dark" className="text-2xl sm:text-3xl">
-              DUDAS
-            </Sticker>
+        <div className="faq-cartoon-header mb-10">
+          <div className="faq-heading-copy">
+            <div className="mb-4 flex justify-center sm:justify-start">
+              <Sticker rotate={-5} variant="mustard-dark" className="text-2xl sm:text-3xl">
+                DUDAS DE LA CASA
+              </Sticker>
+            </div>
+            <h2 className="faq-comic-title font-display text-blood stroke-white-md">
+              <span className="block">PREGUNTAS</span>
+              <span className="block text-mustard-dark">FRECUENTES.</span>
+            </h2>
+            <p className="faq-heading-copy-text">
+              Respuestas claras, sin ingredientes escondidos.
+            </p>
           </div>
-          <h2 className="faq-comic-title font-display text-blood stroke-white-md h-section">
-            <span className="block">PREGUNTAS</span>
-            <span className="block text-mustard-dark">FRECUENTES.</span>
-          </h2>
-          <motion.svg
-            viewBox="0 0 180 150"
-            className="faq-bottle-mascot"
-            role="img"
-            aria-label="Botella de mostaza preguntando"
-            initial={{ opacity: 0, scale: 0.7, rotate: 12 }}
-            whileInView={reduceMotion ? { opacity: 1, scale: 1, rotate: -4 } : {
-              opacity: 1,
-              scale: [1, 1, 0.96, 1.06, 1],
-              rotate: [-4, -4, -11, 7, -4],
-              y: [0, 0, 5, -10, 0],
-            }}
-            viewport={{ amount: 0.5 }}
-            transition={reduceMotion ? { duration: 0.3 } : { duration: 3.9, times: [0, 0.45, 0.55, 0.68, 0.82], repeat: Infinity }}
+
+          <motion.div
+            className="faq-mascot-card"
+            initial={reduceMotion ? false : { opacity: 0, y: 24, rotate: 5 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            viewport={{ once: true, amount: 0.45 }}
+            transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 190, damping: 16 }}
           >
-            <path d="M55 42 Q48 18 70 10 H106 Q127 19 119 42" fill="#f4a804" stroke="#1b1b1b" strokeWidth="8" strokeLinejoin="round" />
-            <rect x="48" y="38" width="80" height="98" rx="28" fill="#ffd750" stroke="#1b1b1b" strokeWidth="8" />
-            <ellipse cx="75" cy="77" rx="12" ry="16" fill="#fff" stroke="#1b1b1b" strokeWidth="6" />
-            <ellipse cx="103" cy="77" rx="12" ry="16" fill="#fff" stroke="#1b1b1b" strokeWidth="6" />
-            <circle cx="78" cy="81" r="5" fill="#1b1b1b" />
-            <circle cx="106" cy="81" r="5" fill="#1b1b1b" />
-            <path d="M78 111 Q89 99 100 111" fill="none" stroke="#1b1b1b" strokeWidth="6" strokeLinecap="round" />
-            <path d="M49 87 Q22 74 18 96 M127 87 Q153 75 157 91" fill="none" stroke="#1b1b1b" strokeWidth="7" strokeLinecap="round" />
-            <text x="139" y="42" className="faq-question-mark">?</text>
-            <text x="24" y="50" className="faq-question-mark">?</text>
-          </motion.svg>
+            <span className="faq-mascot-speech">¿QUÉ PASÓ?</span>
+            <svg
+              viewBox="0 0 180 150"
+              className="faq-bottle-mascot"
+              role="img"
+              aria-label="Botella de mostaza lista para responder"
+            >
+              <path d="M55 42 Q48 18 70 10 H106 Q127 19 119 42" fill="#f4a804" stroke="#1b1b1b" strokeWidth="8" strokeLinejoin="round" />
+              <rect x="48" y="38" width="80" height="98" rx="28" fill="#ffd750" stroke="#1b1b1b" strokeWidth="8" />
+              <ellipse cx="75" cy="77" rx="12" ry="16" fill="#fff" stroke="#1b1b1b" strokeWidth="6" />
+              <ellipse cx="103" cy="77" rx="12" ry="16" fill="#fff" stroke="#1b1b1b" strokeWidth="6" />
+              <circle cx="78" cy="81" r="5" fill="#1b1b1b" />
+              <circle cx="106" cy="81" r="5" fill="#1b1b1b" />
+              <path d="M78 108 Q89 118 100 108" fill="none" stroke="#1b1b1b" strokeWidth="6" strokeLinecap="round" />
+              <path d="M49 87 Q22 74 18 96 M127 87 Q153 75 157 91" fill="none" stroke="#1b1b1b" strokeWidth="7" strokeLinecap="round" />
+            </svg>
+          </motion.div>
         </div>
 
         {/* FAQ accordion */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          className="mx-auto max-w-4xl"
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: reduceMotion ? 0 : 0.6 }}
         >
           <Accordion type="single" collapsible className="faq-comic-accordion space-y-4">
             {FAQS.map((faq, i) => (
@@ -108,7 +112,6 @@ export function FAQSection() {
                 key={i}
                 value={`item-${i}`}
                 className="faq-comic-item overflow-hidden px-5"
-                style={{ transform: `rotate(${i % 2 === 0 ? -0.5 : 0.5}deg)` }}
               >
                 <AccordionTrigger className="py-5 text-left font-display text-lg text-blood no-underline hover:no-underline">
                   <span className="flex items-start gap-3 pr-4">
@@ -128,11 +131,11 @@ export function FAQSection() {
 
         {/* Contact prompt */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-10 rounded-2xl border-2 border-blood/20 bg-blood/5 p-6 text-center"
+          transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : 0.2 }}
+          className="faq-contact-ticket mx-auto mt-10 max-w-4xl p-6 text-center"
         >
           <p className="text-body-lg text-ink/80">
             ¿No encuentras tu respuesta?

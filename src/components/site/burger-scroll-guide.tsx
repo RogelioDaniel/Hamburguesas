@@ -36,8 +36,25 @@ export function BurgerScrollGuide() {
       { rootMargin: "-28% 0px -48% 0px", threshold: [0.05, 0.2, 0.45] }
     );
 
+    let scrollFrame = 0;
+    const syncHeroPosition = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const beforeFirstChapter = chapters[0].getBoundingClientRect().top > window.innerHeight * 0.32;
+        if (beforeFirstChapter) setActiveStep(1);
+      });
+    };
+
     chapters.forEach((chapter) => observer.observe(chapter));
-    return () => observer.disconnect();
+    syncHeroPosition();
+    window.addEventListener("scroll", syncHeroPosition, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", syncHeroPosition);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+    };
   }, []);
 
   const activeLayer = GUIDE_LAYERS[activeStep - 1];
