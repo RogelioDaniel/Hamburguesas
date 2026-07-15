@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 import { Sticker, JellyWave } from "./primitives";
 import { ReviewForm } from "./review-form";
@@ -21,6 +21,7 @@ interface Burger {
 }
 
 export function Testimonials() {
+  const reduceMotion = useReducedMotion();
   const [reviews, setReviews] = React.useState<Review[]>([]);
   const [burgers, setBurgers] = React.useState<Burger[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -50,7 +51,7 @@ export function Testimonials() {
     <section className="relative overflow-hidden bg-cream py-24 sm:py-32" aria-label="Reseñas">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between">
-          <div>
+          <div className="review-title-stage relative">
             <div className="mb-4">
               <Sticker rotate={-7} variant="red" className="text-2xl sm:text-3xl">
                 LA VOZ DE LA MESA
@@ -61,6 +62,26 @@ export function Testimonials() {
               <span className="block text-mustard-dark">HABLAN POR</span>
               <span className="block">NOSOTROS.</span>
             </h2>
+            <motion.svg
+              viewBox="0 0 180 140"
+              className="review-megaphone-mascot"
+              role="img"
+              aria-label="Megáfono caricatura anunciando reseñas"
+              initial={{ opacity: 0, scale: 0.75, rotate: 12 }}
+              whileInView={reduceMotion ? { opacity: 1, scale: 1, rotate: -5 } : {
+                opacity: 1,
+                scale: [1, 1, 1.08, 0.97, 1],
+                rotate: [-5, -5, 7, -9, -5],
+              }}
+              viewport={{ amount: 0.45 }}
+              transition={reduceMotion ? { duration: 0.3 } : { duration: 4.2, times: [0, 0.5, 0.62, 0.72, 0.84], repeat: Infinity }}
+            >
+              <path d="M25 63 H65 L131 28 V110 L65 84 H25Z" fill="#f91814" stroke="#1b1b1b" strokeWidth="8" strokeLinejoin="round" />
+              <path d="M56 84 L68 126 H101 L87 91" fill="#f4a804" stroke="#1b1b1b" strokeWidth="8" strokeLinejoin="round" />
+              <circle cx="54" cy="63" r="10" fill="#fff" stroke="#1b1b1b" strokeWidth="5" />
+              <circle cx="57" cy="64" r="4" fill="#1b1b1b" />
+              <path d="M142 45 L165 30 M145 68 H174 M142 91 L166 108" fill="none" stroke="#f4a804" strokeWidth="8" strokeLinecap="round" />
+            </motion.svg>
           </div>
           <div className="flex items-center gap-3">
             <div className="flex">
@@ -93,7 +114,8 @@ export function Testimonials() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.4) }}
-                    className="relative flex flex-col rounded-2xl border-2 border-ink/15 bg-white/50 p-6"
+                    whileHover={reduceMotion ? undefined : { y: -7, rotate: 0, scale: 1.015 }}
+                    className="review-comic-card relative flex flex-col p-6"
                     style={{ transform: `rotate(${i % 2 === 0 ? -1.5 : 1.5}deg)` }}
                   >
                     <Quote className="absolute right-5 top-5 h-10 w-10 text-blood/15" />

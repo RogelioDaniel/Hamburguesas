@@ -1,15 +1,15 @@
 interface CartoonBurgerProps {
   active: boolean;
-  leaving?: boolean;
+  exitPhase?: "idle" | "floating" | "flying";
 }
 
-export function CartoonBurger({ active, leaving = false }: CartoonBurgerProps) {
+export function CartoonBurger({ active, exitPhase = "idle" }: CartoonBurgerProps) {
   return (
     <svg
       viewBox="0 0 520 430"
       className="cartoon-burger-svg h-auto w-full"
       data-active={active ? "true" : "false"}
-      data-leaving={leaving ? "true" : "false"}
+      data-exit-phase={exitPhase}
       role="img"
       aria-label="Hamburguesa caricaturesca de Carne Viva saludando"
     >

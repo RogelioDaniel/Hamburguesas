@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { z } from "zod";
+import { fallbackReviewsFor } from "@/lib/catalog-fallback";
 
 export const dynamic = "force-dynamic";
 
@@ -14,12 +15,23 @@ const ReviewSchema = z.object({
 export async function GET(req: NextRequest) {
   const burgerId = req.nextUrl.searchParams.get("burgerId");
   const where = burgerId ? { burgerId, approved: true } : { approved: true };
-  const reviews = await db.review.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-    take: 50,
-  });
-  return NextResponse.json({ reviews });
+  try {
+    const reviews = await db.review.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      take: 50,
+    });
+    const result = reviews.length > 0 ? reviews : fallbackReviewsFor(burgerId);
+    return NextResponse.json(
+      { reviews: result },
+      { headers: { "x-carne-viva-source": reviews.length > 0 ? "database" : "catalog" } }
+    );
+  } catch {
+    return NextResponse.json(
+      { reviews: fallbackReviewsFor(burgerId) },
+      { headers: { "x-carne-viva-source": "catalog" } }
+    );
+  }
 }
 
 export async function POST(req: NextRequest) {

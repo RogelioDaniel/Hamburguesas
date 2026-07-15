@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import {
   Accordion,
@@ -47,24 +47,52 @@ const FAQS = [
 ];
 
 export function FAQSection() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="faq"
       className="relative scroll-mt-20 overflow-hidden bg-cream py-20 sm:py-24"
       aria-label="Preguntas frecuentes"
     >
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="mb-10 text-center">
+        <div className="faq-cartoon-header relative mb-10 text-center">
           <div className="mb-4 flex justify-center">
             <Sticker rotate={-7} variant="mustard-dark" className="text-2xl sm:text-3xl">
               DUDAS
             </Sticker>
           </div>
-          <h2 className="font-display text-blood stroke-white-md h-section">
+          <h2 className="faq-comic-title font-display text-blood stroke-white-md h-section">
             <span className="block">PREGUNTAS</span>
             <span className="block text-mustard-dark">FRECUENTES.</span>
           </h2>
+          <motion.svg
+            viewBox="0 0 180 150"
+            className="faq-bottle-mascot"
+            role="img"
+            aria-label="Botella de mostaza preguntando"
+            initial={{ opacity: 0, scale: 0.7, rotate: 12 }}
+            whileInView={reduceMotion ? { opacity: 1, scale: 1, rotate: -4 } : {
+              opacity: 1,
+              scale: [1, 1, 0.96, 1.06, 1],
+              rotate: [-4, -4, -11, 7, -4],
+              y: [0, 0, 5, -10, 0],
+            }}
+            viewport={{ amount: 0.5 }}
+            transition={reduceMotion ? { duration: 0.3 } : { duration: 3.9, times: [0, 0.45, 0.55, 0.68, 0.82], repeat: Infinity }}
+          >
+            <path d="M55 42 Q48 18 70 10 H106 Q127 19 119 42" fill="#f4a804" stroke="#1b1b1b" strokeWidth="8" strokeLinejoin="round" />
+            <rect x="48" y="38" width="80" height="98" rx="28" fill="#ffd750" stroke="#1b1b1b" strokeWidth="8" />
+            <ellipse cx="75" cy="77" rx="12" ry="16" fill="#fff" stroke="#1b1b1b" strokeWidth="6" />
+            <ellipse cx="103" cy="77" rx="12" ry="16" fill="#fff" stroke="#1b1b1b" strokeWidth="6" />
+            <circle cx="78" cy="81" r="5" fill="#1b1b1b" />
+            <circle cx="106" cy="81" r="5" fill="#1b1b1b" />
+            <path d="M78 111 Q89 99 100 111" fill="none" stroke="#1b1b1b" strokeWidth="6" strokeLinecap="round" />
+            <path d="M49 87 Q22 74 18 96 M127 87 Q153 75 157 91" fill="none" stroke="#1b1b1b" strokeWidth="7" strokeLinecap="round" />
+            <text x="139" y="42" className="faq-question-mark">?</text>
+            <text x="24" y="50" className="faq-question-mark">?</text>
+          </motion.svg>
         </div>
 
         {/* FAQ accordion */}
@@ -74,12 +102,12 @@ export function FAQSection() {
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6 }}
         >
-          <Accordion type="single" collapsible className="space-y-3">
+          <Accordion type="single" collapsible className="faq-comic-accordion space-y-4">
             {FAQS.map((faq, i) => (
               <AccordionItem
                 key={i}
                 value={`item-${i}`}
-                className="overflow-hidden rounded-2xl border-2 border-ink/15 bg-white/50 px-5"
+                className="faq-comic-item overflow-hidden px-5"
                 style={{ transform: `rotate(${i % 2 === 0 ? -0.5 : 0.5}deg)` }}
               >
                 <AccordionTrigger className="py-5 text-left font-display text-lg text-blood no-underline hover:no-underline">
@@ -91,7 +119,7 @@ export function FAQSection() {
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 text-body-lg text-ink/75">
-                  {faq.a}
+                  <span className="faq-comic-answer">{faq.a}</span>
                 </AccordionContent>
               </AccordionItem>
             ))}

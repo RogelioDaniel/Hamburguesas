@@ -19,6 +19,7 @@ interface BurgerChapterProps {
 export function BurgerChapter({ children, layer, label, step }: BurgerChapterProps) {
   return (
     <div
+      id={`capa-${step}`}
       className={`burger-chapter burger-chapter-${layer}`}
       data-burger-layer={layer}
       data-burger-step={step}

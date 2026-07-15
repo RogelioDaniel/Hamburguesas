@@ -63,9 +63,12 @@ Supporting responses:
 | Opening title card | Intro completion | The split hero title, cartoon burger, stickers, and order ticket enter with short squash-and-stretch reactions | Carry the 90s-cartoon energy into the first section |
 | Ingredient journey | Scroll between chapters | Each content group becomes a recognizable burger layer while a small desktop stack marks progress | Turn ordinary page depth into the act of assembling and eating through a burger |
 | Hero mascot idle | While the hero is visible | The burger hops, waves, steams, and lets its ingredients lag behind with light squash-and-stretch | Make the house mascot feel alive without animating the whole interface |
-| Hero mascot exit | Scroll leaves the hero | Its face turns scared and the recipe separates upward layer by layer before leaving the stage | Turn the first scroll into a playful continuation of the loading accident |
+| Hero mascot exit | Scroll leaves the hero | Its face turns scared, the recipe visibly separates and floats for about one second, then the pieces leave upward in a short stagger | Turn the first scroll into a playful continuation of the loading accident |
 | Ingredient cast | Pointer moves over the ingredient section | The illustrated chile, avocado, cheese, cilantro, and tomato follow the pointer with their pupils | Give the farm-to-table story a responsive cartoon cast |
 | Condiment boundaries | Scroll reaches tomato or cheese chapters | Ketchup or mustard stretches, hangs, and drains through uneven viscous paths | Make the burger-layer transitions read as real condiments instead of flat color waves |
+| Burger chapter guide | Scroll, hover, focus, or click | The current ingredient receives a high-contrast halo; every layer names its section and acts as a direct anchor | Make the progress mascot useful as navigation as well as decoration |
+| Sartén de filosofía | While the manifesto is visible | The pan periodically snaps and tosses its tomato and cheese with a readable `¡FLIP!` reaction | Keep the field-to-kitchen story alive after its entrance |
+| Questions and reviews | Section entry and interaction | A worried mustard bottle and a review megaphone react sparingly; open answers and review cards use comic speech-bubble framing | Give utility-heavy content the same cartoon authorship without harming readability |
 
 Rules:
 
@@ -79,6 +82,7 @@ Rules:
 - Hero reactions are finite and begin only after the loader has revealed the page; scroll is never hijacked.
 - Cartoon objects belong to the subject: the menu bottle, skillet, location pin, reservation calendar, ingredient characters, and burger guide replace decorative generic shapes.
 - Motion never carries meaning alone; keyboard and reduced-motion behavior remains equivalent.
+- Public catalog GET routes include deterministic house data when the deployed SQLite database is unavailable; Vercel must never render an empty menu, review wall, location list, or promotion block because of storage topology.
 
 ## Accessibility and QA
 

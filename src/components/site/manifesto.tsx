@@ -2,11 +2,13 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { JellyWave, Sticker, useReveal } from "./primitives";
 import { Reveal } from "./reveal";
 
 function SkilletCartoon() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.svg
       viewBox="0 0 240 180"
@@ -17,21 +19,60 @@ function SkilletCartoon() {
       transition={{ duration: 0.65, type: "spring", stiffness: 180, damping: 14 }}
       aria-hidden="true"
     >
-      <path d="M52 104 C52 145 82 162 126 162 C170 162 199 145 199 104Z" fill="#26201d" stroke="#1b1b1b" strokeWidth="9" />
-      <path d="M197 111 L231 91" fill="none" stroke="#1b1b1b" strokeWidth="18" strokeLinecap="round" />
-      <path d="M62 110 C91 129 163 129 190 110" fill="none" stroke="#f4a804" strokeWidth="8" strokeLinecap="round" />
       <motion.g
         initial={false}
-        whileInView={{ y: [0, -34, -6, 0], rotate: [0, -8, 6, 0] }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 1.15, delay: 0.35, ease: [0.34, 1.56, 0.64, 1], repeat: 2 }}
+        whileInView={reduceMotion ? undefined : {
+          x: [0, 0, -3, 8, -5, 0, 0],
+          y: [0, 0, 0, -5, 3, 0, 0],
+          rotate: [0, 0, -2, 9, -6, 0, 0],
+        }}
+        viewport={{ amount: 0.35 }}
+        transition={{ duration: 3.8, times: [0, 0.4, 0.48, 0.58, 0.68, 0.8, 1], repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "180px 123px" }}
+      >
+        <path d="M52 104 C52 145 82 162 126 162 C170 162 199 145 199 104Z" fill="#26201d" stroke="#1b1b1b" strokeWidth="9" />
+        <path d="M197 111 L231 91" fill="none" stroke="#1b1b1b" strokeWidth="18" strokeLinecap="round" />
+        <path d="M62 110 C91 129 163 129 190 110" fill="none" stroke="#f4a804" strokeWidth="8" strokeLinecap="round" />
+        <path d="M89 145 Q126 158 163 145" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      </motion.g>
+      <motion.path
+        d="M76 78 Q65 58 74 43 M118 58 Q111 38 122 26 M158 72 Q165 53 157 39"
+        fill="none"
+        stroke="#f91814"
+        strokeWidth="5"
+        strokeLinecap="round"
+        initial={false}
+        whileInView={reduceMotion ? undefined : { opacity: [0, 0, 0.8, 0.2, 0, 0], pathLength: [0, 0, 1, 1, 0, 0] }}
+        viewport={{ amount: 0.35 }}
+        transition={{ duration: 3.8, times: [0, 0.42, 0.54, 0.66, 0.76, 1], repeat: Infinity }}
+      />
+      <motion.g
+        initial={false}
+        whileInView={reduceMotion ? undefined : {
+          x: [0, 0, -8, 7, -3, 0, 0],
+          y: [0, 0, -12, -67, -78, -18, 0],
+          rotate: [0, 0, -10, 18, -14, 5, 0],
+        }}
+        viewport={{ amount: 0.35 }}
+        transition={{ duration: 3.8, times: [0, 0.4, 0.48, 0.58, 0.65, 0.79, 0.9], repeat: Infinity, ease: "easeInOut" }}
         style={{ transformOrigin: "126px 92px" }}
       >
         <circle cx="96" cy="89" r="17" fill="#f91814" stroke="#1b1b1b" strokeWidth="6" />
         <path d="M88 72 L96 61 L104 73" fill="#72aa35" stroke="#1b1b1b" strokeWidth="5" strokeLinejoin="round" />
         <path d="M130 73 L165 87 L135 109 L109 88Z" fill="#ffd750" stroke="#1b1b1b" strokeWidth="6" strokeLinejoin="round" />
       </motion.g>
-      <path d="M89 145 Q126 158 163 145" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      <motion.text
+        x="126"
+        y="18"
+        textAnchor="middle"
+        className="manifesto-skillet-sfx"
+        initial={false}
+        whileInView={reduceMotion ? undefined : { opacity: [0, 0, 1, 0, 0], scale: [0.7, 0.7, 1.16, 1.3, 0.7] }}
+        viewport={{ amount: 0.35 }}
+        transition={{ duration: 3.8, times: [0, 0.48, 0.58, 0.72, 1], repeat: Infinity }}
+      >
+        ¡FLIP!
+      </motion.text>
     </motion.svg>
   );
 }

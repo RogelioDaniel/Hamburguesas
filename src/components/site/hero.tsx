@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { ChefHat, Flame, Zap } from "lucide-react";
 import { CartoonBurger } from "./cartoon-burger";
 import { Sticker } from "./primitives";
@@ -16,6 +16,7 @@ const INGREDIENTS = [
 ];
 
 const INTRO_COMPLETE_EVENT = "carneviva:intro-complete";
+type MascotExitPhase = "idle" | "floating" | "flying";
 
 function AnimatedWord({
   word,
@@ -64,17 +65,43 @@ function AnimatedWord({
 
 export function Hero() {
   const [ready, setReady] = React.useState(false);
-  const [leaving, setLeaving] = React.useState(false);
+  const [exitPhase, setExitPhase] = React.useState<MascotExitPhase>("idle");
   const sectionRef = React.useRef<HTMLElement>(null);
   const mascotRef = React.useRef<HTMLDivElement>(null);
+  const exitPhaseRef = React.useRef<MascotExitPhase>("idle");
+  const flyTimerRef = React.useRef<number | null>(null);
+  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const next = latest > 0.09;
-    setLeaving((current) => (current === next ? current : next));
+    const setPhase = (phase: MascotExitPhase) => {
+      exitPhaseRef.current = phase;
+      setExitPhase(phase);
+    };
+
+    if (latest <= 0.035) {
+      if (flyTimerRef.current) window.clearTimeout(flyTimerRef.current);
+      flyTimerRef.current = null;
+      if (exitPhaseRef.current !== "idle") setPhase("idle");
+      return;
+    }
+
+    if (reduceMotion) {
+      if (exitPhaseRef.current !== "flying") setPhase("flying");
+      return;
+    }
+
+    if (exitPhaseRef.current === "idle") {
+      setPhase("floating");
+      flyTimerRef.current = window.setTimeout(() => {
+        exitPhaseRef.current = "flying";
+        setExitPhase("flying");
+        flyTimerRef.current = null;
+      }, 1050);
+    }
   });
 
   React.useEffect(() => {
@@ -86,6 +113,13 @@ export function Hero() {
       window.clearTimeout(failsafe);
     };
   }, []);
+
+  React.useEffect(
+    () => () => {
+      if (flyTimerRef.current) window.clearTimeout(flyTimerRef.current);
+    },
+    []
+  );
 
   const followPointer = (event: React.PointerEvent<HTMLDivElement>) => {
     const stage = mascotRef.current;
@@ -165,12 +199,12 @@ export function Hero() {
             transition={{ type: "spring", stiffness: 175, damping: 14, delay: 0.35 }}
             className="hero-character-stage relative z-10 mx-auto w-full max-w-[560px]"
             data-ready={ready ? "true" : "false"}
-            data-leaving={leaving ? "true" : "false"}
+            data-exit-phase={exitPhase}
             onPointerMove={followPointer}
             onPointerLeave={resetPointer}
           >
             <div className="hero-comic-burst absolute inset-[4%]" aria-hidden="true" />
-            <CartoonBurger active={ready} leaving={leaving} />
+            <CartoonBurger active={ready} exitPhase={exitPhase} />
 
             <motion.div
               initial={false}
